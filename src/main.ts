@@ -1,11 +1,31 @@
-import './assets/main.css'
+// import './assets/main.css'
 
-import { createApp } from 'vue'
-import App from './App.vue'
-import router from './router'
+// import { createApp } from 'vue'
+// import App from './App.vue'
+// import router from './router'
 
-const app = createApp(App)
+// const app = createApp(App)
 
-app.use(router)
+// app.use(router)
 
-app.mount('#app')
+// app.mount('#app')
+
+import { Simulator } from './models/Simulator'
+import { Instruction } from './models/Instruction'
+import { Address } from './models/Block'
+import { CacheL1, Associativity } from './models/Cache'
+import { WriteAllocate } from './models/Policies'
+import { MainMemory } from './models/MainMemory'
+
+const instructions = [
+  new Instruction('READ', new Address(0)),
+  new Instruction('WRITE', new Address(1))
+]
+
+const cacheL1 = new CacheL1(32, new WriteAllocate(), new WriteAllocate(), Associativity.DIRECT)
+
+const mainMemory = new MainMemory(1024)
+
+const s1 = new Simulator(instructions, cacheL1, mainMemory)
+
+s1.run()
