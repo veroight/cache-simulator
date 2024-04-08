@@ -16,4 +16,4 @@ class MainMemory {
   }
 }
 
-export { MainMemory }
+export { MainMemory, MemoryBlock }

@@ -7,38 +7,30 @@ const props = defineProps<{
 }>()
 </script>
 <template>
-  <div class="cache">
-    <h1 class="green">Cache L1</h1>
-    <h2>Associativity: {{ props.associativity }}</h2>
-
-    <table class="main-table">
-      <thead>
-        <tr>
-          <th>Set</th>
-          <th>Blocks</th>
-          <th colspan="-2">asd</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="set in props.sets" :key="set.getIndex()">
-          <td>Set {{ set.getIndex() }}</td>
-          <td>
-            <table class="sub-table">
-              <tbody>
-                <tr v-for="block in set.getBlocks()" :key="block.getTag()">
-                  <td>{{ block.getTag() }}</td>
-                  <td>{{ block.getValid() }}</td>
-                  <td>{{ block.getDirty() }}</td>
-                  <td>{{ block.getData() }}</td>
-                </tr>
-              </tbody>
-            </table>
+  <table class="main-table">
+    <thead>
+      <tr>
+        <th>Set</th>
+        <th>Valid</th>
+        <th>Dirty</th>
+        <th>Data</th>
+      </tr>
+    </thead>
+    <tbody>
+      <template v-for="set in props.sets" :key="set.getIndex()">
+        <tr v-for="(block, index) in set.getBlocks()" :key="block.getTag()">
+          <td :rowspan="props.associativity" v-if="index % props.associativity == 0">
+            Set {{ set.getIndex() }}
           </td>
+          <td>{{ block.getValid() }}</td>
+          <td>{{ block.getDirty() }}</td>
+          <td class="data">{{ block.getData() }}</td>
         </tr>
-      </tbody>
-    </table>
+      </template>
+    </tbody>
+  </table>
 
-    <table class="main-table">
+  <!-- <table class="main-table">
       <thead>
         <tr>
           <th colspan="2">Set</th>
@@ -60,51 +52,51 @@ const props = defineProps<{
           </td>
         </tr>
       </tbody>
-    </table>
-  </div>
+    </table> -->
 </template>
 
 <style>
-.cache {
-  padding: 16px; /* Espaço ao redor da tabela dentro do contêiner .cache */
-}
-
-h1.green {
-  text-align: center;
-  color: green; /* ou a cor exata do texto do cabeçalho */
-}
-
 table {
-  width: 100%;
-  border-collapse: collapse; /* Remover espaçamento entre bordas das células */
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 350px;
+}
+table tr th,
+table tr td {
+  border-right: 1px solid #bbb;
+  border-bottom: 1px solid #bbb;
+  padding: 5px;
+}
+table tr th:first-child,
+table tr td:first-child {
+  border-left: 1px solid #bbb;
+}
+table tr th {
+  background: #eee;
+  border-top: 1px solid #bbb;
   text-align: left;
-  margin-top: 16px; /* Espaço acima da tabela */
-  background-color: #ffa07a; /* Cor de fundo da área ao redor da tabela */
 }
 
-table thead {
-  background-color: #d3d3d3; /* Cor de fundo do cabeçalho */
+/* top-left border-radius */
+table tr:first-child th:first-child {
+  border-top-left-radius: 6px;
 }
 
-table thead th {
-  border: 1px solid black;
+/* top-right border-radius */
+table tr:first-child th:last-child {
+  border-top-right-radius: 6px;
 }
 
-table td,
-table th {
-  border: 1px solid black;
-  padding: 8px; /* Espaço dentro das células */
+/* bottom-left border-radius */
+table tr:last-child td:first-child {
+  border-bottom-left-radius: 6px;
 }
 
-/* Estilos adicionais para o cabeçalho e título da tabela */
-table th {
-  background-color: #f9c0c0; /* Cor de fundo das células do cabeçalho */
-  color: black; /* Cor do texto do cabeçalho */
+/* bottom-right border-radius */
+table tr:last-child td:last-child {
+  border-bottom-right-radius: 6px;
 }
-
-/* Estilos para o rodapé caso exista */
-table tfoot td {
-  background-color: #d3d3d3; /* Cor de fundo do rodapé */
-  border: 1px solid black;
-}
+/* table .data {
+  background-color: white;
+} */
 </style>
