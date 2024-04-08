@@ -1,8 +1,10 @@
 class Address {
   private address: number
+  private width: number
 
-  constructor(address: number) {
+  constructor(address: number, width: number) {
     this.address = address
+    this.width = width
   }
 
   getAddress() {
@@ -35,6 +37,14 @@ abstract class Block {
     this.size = size
     this.data = data
     this.address = address
+  }
+
+  getSize() {
+    return this.size
+  }
+
+  getData() {
+    return this.data
   }
 }
 
