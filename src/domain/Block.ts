@@ -30,7 +30,7 @@ class Address {
 
 abstract class Block {
   private size: number
-  private data: number[]
+  private data: number[] | null
   private address: Address
 
   constructor(size: number, data: number[], address: Address) {
@@ -45,6 +45,10 @@ abstract class Block {
 
   getData() {
     return this.data
+  }
+
+  getAdress() {
+    return this.address
   }
 }
 

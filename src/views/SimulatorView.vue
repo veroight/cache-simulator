@@ -7,32 +7,36 @@ import { Address } from '@/domain/Block'
 import { WriteAllocate } from '@/domain/Policies'
 import { MainMemory } from '@/domain/MainMemory'
 import Cache from '@/components/CacheL1.vue'
+import Ram from '@/components/Ram.vue'
+import { Operation } from '@/domain/Instruction'
 
 const cacheL1 = reactive(
-  new CacheL1(32, new WriteAllocate(), new WriteAllocate(), Associativity.EIGHT_WAY, 2 ** 4)
+  new CacheL1(32, new WriteAllocate(), new WriteAllocate(), Associativity.TWO_WAY, 2 ** 4)
 )
+const ram = reactive(new MainMemory(2 ** 4, 2 ** 4))
 
-// setInterval(() => {
-//   cacheL1.deleteSet(0)
-// }, 6000)
+const instructions = [
+  new Instruction(Operation.READ, new Address(0, 2)),
+  new Instruction(Operation.READ, new Address(1, 2))
+]
 
-// cacheL1.value.display()
+const simulator = reactive(new Simulator(instructions, cacheL1 as CacheL1, ram as MainMemory))
 </script>
 
 <template>
   <div class="parent">
-    <div class="div1"></div>
+    <div class="div1">
+      <button @click="() => simulator.runNextInstruction()">run instruction</button>
+    </div>
     <div class="div2">
-      <Cache :associativity="cacheL1.getAssociativity()" :sets="cacheL1.getSets()" />
+      <Cache :cache="cacheL1 as CacheL1" />
     </div>
     <div class="div3">
-      <Cache :associativity="cacheL1.getAssociativity()" :sets="cacheL1.getSets()" />
+      <Ram :blocks="ram.getBlocks()" />
     </div>
     <div class="div4"></div>
     <div class="div5"></div>
   </div>
-
-  ola
 </template>
 
 <style scoped>

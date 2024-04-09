@@ -75,7 +75,7 @@ class CacheL1 {
     for (let i = 0; i < nSets; i++) {
       const blocks = []
       for (let j = 0; j < associativity; j++) {
-        blocks.push(new CacheBlock([1, 2, 3, 3, 3, 3], size, new Address(0, 0)))
+        blocks.push(new CacheBlock(null, size, new Address(0, 0)))
       }
       this.sets.push(new CacheSet(blocks, associativity, i))
     }
@@ -92,6 +92,25 @@ class CacheL1 {
 
   getAssociativity() {
     return this.associativity
+  }
+
+  read(address: Address): Boolean {
+    const index = address.getIndex()
+    const tag = address.getTag()
+    const offset = address.getOffset()
+
+    const set = this.sets[index]
+    const blocks = set.getBlocks()
+
+    for (let i = 0; i < blocks.length; i++) {
+      if (blocks[i].getTag() === tag && blocks[i].getValid()) {
+        console.log('HIT')
+        return true
+      }
+    }
+
+    console.log('MISS')
+    return false
   }
 
   display() {
