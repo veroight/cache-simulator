@@ -29,15 +29,16 @@ const cacheL1 = reactive(
     addressWidth
   )
 )
-const ram = reactive(new MainMemory(2 ** 4, 2 ** 2, blockSize, addressWidth))
+const ram = reactive(new MainMemory(2 ** 4, 2 ** 4, blockSize, addressWidth))
 
 const nBitsOffset = Math.log2(blockSize)
 const nSets = nBlocksCache / cacheL1.getAssociativity()
 const nBitsIndex = Math.log2(nSets)
 
 const instructions = [
-  new Instruction(Operation.READ, new Address(0b00000001, addressWidth, nBitsOffset, nBitsIndex)),
-  new Instruction(Operation.DMA, new Address(1, addressWidth, nBitsOffset, nBitsIndex))
+  new Instruction(Operation.READ, new Address(0b01111011, addressWidth, nBitsOffset, nBitsIndex)),
+  new Instruction(Operation.READ, new Address(0b01001011, addressWidth, nBitsOffset, nBitsIndex)),
+  new Instruction(Operation.READ, new Address(0b00111011, addressWidth, nBitsOffset, nBitsIndex))
 ]
 
 const simulator = reactive(new Simulator(instructions, cacheL1 as CacheL1, ram as MainMemory))
@@ -54,20 +55,20 @@ console.log('index', a.getIndex())
 console.log('blockaddress', a.getBlockAddress())
 console.log('offset', a.getOffset())
 
-setTimeout(() => {
-  cacheL1.setBlock(new Address(0b00000000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
-}, 2000)
-setTimeout(() => {
-  cacheL1.setBlock(new Address(0b00110000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
-}, 4000)
+// setTimeout(() => {
+//   cacheL1.setBlock(new Address(0b00000000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
+// }, 2000)
+// setTimeout(() => {
+//   cacheL1.setBlock(new Address(0b00110000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
+// }, 4000)
 
-setTimeout(() => {
-  cacheL1.setBlock(new Address(0b00111000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
-}, 5000)
+// setTimeout(() => {
+//   cacheL1.setBlock(new Address(0b00111000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
+// }, 5000)
 
-setTimeout(() => {
-  cacheL1.setBlock(new Address(0b00001000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
-}, 6000)
+// setTimeout(() => {
+//   cacheL1.setBlock(new Address(0b00001000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
+// }, 6000)
 </script>
 
 <template>

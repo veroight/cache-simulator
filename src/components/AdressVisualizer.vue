@@ -19,9 +19,9 @@ const props = defineProps<{
       </thead>
       <tbody>
         <tr>
-          <td>{{ address.getTag() }}</td>
-          <td>{{ address.getIndex() }}</td>
-          <td>{{ address.getOffset() }}</td>
+          <td>{{ address.getTag().toString(2).padStart(address.getNBitsTag(), '0') }}</td>
+          <td>{{ address.getIndex().toString(2).padStart(address.getNBitsIndex(), '0') }}</td>
+          <td>{{ address.getOffset().toString(2).padStart(address.getNBitsOffset(), '0') }}</td>
         </tr>
       </tbody>
     </table>

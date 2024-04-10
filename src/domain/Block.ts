@@ -40,14 +40,26 @@ class Address {
   getWidth() {
     return this.width
   }
+
+  getNBitsOffset() {
+    return this.nBitsOffset
+  }
+
+  getNBitsIndex() {
+    return this.nBitsIndex
+  }
+
+  getNBitsTag() {
+    return this.nBitsTag
+  }
 }
 
 abstract class Block {
   private size: number
-  private data: number[] | null
+  private data: number[] | null | [string, string]
   private address: Address | null
 
-  constructor(size: number, data: number[] | null, address: Address | null) {
+  constructor(size: number, data: number[] | null | [string, string], address: Address | null) {
     this.size = size
     this.data = data
     this.address = address

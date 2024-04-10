@@ -11,9 +11,9 @@ const props = defineProps<{
       <tr>
         <th>Set</th>
         <th>pos</th>
-        <th>tag</th>
         <th>Valid</th>
         <th>Dirty</th>
+        <th>tag</th>
         <th>Data</th>
       </tr>
     </thead>
@@ -27,10 +27,21 @@ const props = defineProps<{
             Set {{ set.getIndex() }}
           </td>
           <td>{{ index % props.cache.getAssociativity() }}</td>
-          <td>{{ block.getTag() }}</td>
-          <td>{{ block.getValid() }}</td>
-          <td>{{ block.getDirty() }}</td>
-          <td class="data">{{ block.getData() || '----' }}</td>
+
+          <td>{{ block.getValid() ? '1' : '0' }}</td>
+          <td>{{ block.getDirty() ? '1' : '0' }}</td>
+          <td>
+            {{
+              block
+                .getTag()
+                ?.toString(2)
+                .padStart(block.getAddress()?.getNBitsTag() ?? 0, '0') ?? '----'
+            }}
+          </td>
+          <!-- <td class="data">{{ block.getData() || '----' }}</td> -->
+          <td class="data" :style="{ backgroundColor: `#${block.getData()?.[1]}` }">
+            {{ block.getData()?.[0] || '----' }}
+          </td>
         </tr>
       </template>
     </tbody>

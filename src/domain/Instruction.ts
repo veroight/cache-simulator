@@ -34,6 +34,10 @@ class Instruction {
   getResult(): Result | null {
     return this.result
   }
+
+  setResult(result: Result) {
+    this.result = result
+  }
 }
 
 export { Instruction, Operation, Result }

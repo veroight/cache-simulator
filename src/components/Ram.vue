@@ -28,7 +28,7 @@ const props = defineProps<{
               .padStart(props.addressWidth - props.nBitsOffset, '0')
           }}
         </td>
-        <td>{{ block.getData() }}</td>
+        <td :style="{ backgroundColor: `#${block.getData()?.[1]}` }">{{ block.getData()?.[0] }}</td>
       </tr>
     </tbody>
   </table>
