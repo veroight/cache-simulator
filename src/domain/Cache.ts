@@ -15,6 +15,10 @@ class CacheBlock extends Block {
 
   constructor(data: number[] | null, size: number, address: Address | null) {
     super(size, data, address)
+
+    if (address) {
+      this.tag = address.getTag()
+    }
   }
 
   getTag() {
@@ -27,6 +31,14 @@ class CacheBlock extends Block {
 
   getDirty() {
     return this.dirty
+  }
+
+  setValid(valid: boolean) {
+    this.valid = valid
+  }
+
+  setDirty(dirty: boolean) {
+    this.dirty = dirty
   }
 }
 
@@ -135,6 +147,26 @@ class CacheL1 {
     }
 
     return null
+  }
+
+  setBlock(address: Address, data: number[]): Boolean {
+    const index = address.getIndex()
+    const tag = address.getTag()
+    const offset = address.getOffset()
+
+    const set = this.sets[index]
+    const blocks = set.getBlocks()
+
+    //todo verificar politica de substituição
+    for (let i = 0; i < blocks.length; i++) {
+      if (!blocks[i].getValid()) {
+        blocks[i] = new CacheBlock(data, this.blockSize, address)
+        blocks[i].setValid(true)
+        return true
+      }
+    }
+
+    return false
   }
 
   display() {

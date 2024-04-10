@@ -31,7 +31,7 @@ class Simulator {
     }
 
     if (this.currentInstructionIndex !== this.instructions.length - 1) {
-      this.currentInstructionIndex++
+      // this.currentInstructionIndex++
     }
   }
 

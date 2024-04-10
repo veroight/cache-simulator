@@ -3,6 +3,7 @@ import { Instruction } from '@/domain/Instruction'
 
 const props = defineProps<{
   instruction: Instruction
+  addressWidth: number
 }>()
 </script>
 
@@ -19,7 +20,15 @@ const props = defineProps<{
       </head>
       <tbody>
         <tr>
-          <td>{{ props.instruction.getAddress().getAddress() }}</td>
+          <td>
+            {{
+              props.instruction
+                .getAddress()
+                .getAddress()
+                .toString(2)
+                .padStart(props.addressWidth, '0')
+            }}
+          </td>
           <td>{{ props.instruction.getOperation() }}</td>
           <td>{{ props.instruction.getResult() || '?' }}</td>
         </tr>

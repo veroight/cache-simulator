@@ -1,7 +1,11 @@
 <script setup lang="ts">
 import { MemoryBlock } from '@/domain/MainMemory'
 
-const props = defineProps<{ blocks: MemoryBlock[] }>()
+const props = defineProps<{
+  blocks: MemoryBlock[]
+  nBitsOffset: number
+  addressWidth: number
+}>()
 </script>
 
 <template>
@@ -15,7 +19,15 @@ const props = defineProps<{ blocks: MemoryBlock[] }>()
     </thead>
     <tbody>
       <tr v-for="block in props.blocks" :key="block.id">
-        <td>{{ block.getAddress()?.getBlockAddress().toString(2).padStart(10, '0') }}</td>
+        <td>
+          {{
+            block
+              .getAddress()
+              ?.getBlockAddress()
+              .toString(2)
+              .padStart(props.addressWidth - props.nBitsOffset, '0')
+          }}
+        </td>
         <td>{{ block.getData() }}</td>
       </tr>
     </tbody>

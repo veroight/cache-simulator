@@ -11,6 +11,7 @@ const props = defineProps<{
       <tr>
         <th>Set</th>
         <th>pos</th>
+        <th>tag</th>
         <th>Valid</th>
         <th>Dirty</th>
         <th>Data</th>
@@ -26,6 +27,7 @@ const props = defineProps<{
             Set {{ set.getIndex() }}
           </td>
           <td>{{ index % props.cache.getAssociativity() }}</td>
+          <td>{{ block.getTag() }}</td>
           <td>{{ block.getValid() }}</td>
           <td>{{ block.getDirty() }}</td>
           <td class="data">{{ block.getData() || '----' }}</td>

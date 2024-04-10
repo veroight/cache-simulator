@@ -10,6 +10,7 @@ import Cache from '@/components/CacheL1.vue'
 import Ram from '@/components/Ram.vue'
 import { Operation } from '@/domain/Instruction'
 import NextInstruction from '@/components/NextInstruction.vue'
+import AdressVisualizer from '@/components/AdressVisualizer.vue'
 
 const addressWidth = 2 ** 3
 
@@ -35,8 +36,8 @@ const nSets = nBlocksCache / cacheL1.getAssociativity()
 const nBitsIndex = Math.log2(nSets)
 
 const instructions = [
-  new Instruction(Operation.READ, new Address(0b00000000, 2, nBitsOffset, nBitsIndex)),
-  new Instruction(Operation.DMA, new Address(1, 2, nBitsOffset, nBitsIndex))
+  new Instruction(Operation.READ, new Address(0b00000001, addressWidth, nBitsOffset, nBitsIndex)),
+  new Instruction(Operation.DMA, new Address(1, addressWidth, nBitsOffset, nBitsIndex))
 ]
 
 const simulator = reactive(new Simulator(instructions, cacheL1 as CacheL1, ram as MainMemory))
@@ -52,19 +53,35 @@ console.log('tag', a.getTag())
 console.log('index', a.getIndex())
 console.log('blockaddress', a.getBlockAddress())
 console.log('offset', a.getOffset())
+
+setTimeout(() => {
+  cacheL1.setBlock(new Address(0b00000000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
+}, 2000)
+setTimeout(() => {
+  cacheL1.setBlock(new Address(0b00110000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
+}, 4000)
+
+setTimeout(() => {
+  cacheL1.setBlock(new Address(0b00111000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
+}, 5000)
+
+setTimeout(() => {
+  cacheL1.setBlock(new Address(0b00001000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
+}, 6000)
 </script>
 
 <template>
   <div class="parent">
     <div class="div1">
       <button @click="() => simulator.runNextInstruction()">run instruction</button>
-      <NextInstruction :instruction="simulator.getNextInstruction()" />
+      <NextInstruction :addressWidth="addressWidth" :instruction="simulator.getNextInstruction()" />
+      <AdressVisualizer :address="simulator.getNextInstruction().getAddress()" />
     </div>
     <div class="div2">
       <Cache :cache="cacheL1 as CacheL1" />
     </div>
     <div class="div3">
-      <Ram :blocks="ram.getBlocks()" />
+      <Ram :nBitsOffset="nBitsOffset" :addressWidth="addressWidth" :blocks="ram.getBlocks()" />
     </div>
     <div class="div4"></div>
     <div class="div5"></div>

@@ -21,7 +21,7 @@ class MainMemory {
     this.blocks = []
     for (let i = 0; i < nBlocks; i++) {
       const nBitsOffset = Math.log2(blockSize)
-      const address = new Address(i, addressWidth, nBitsOffset, 0) //todo
+      const address = new Address(i << nBitsOffset, addressWidth, nBitsOffset, 0) //todo
       const data = new Array(blockSize).fill(0)
       this.blocks.push(new MemoryBlock(data, blockSize, address))
     }
