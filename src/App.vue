@@ -15,7 +15,6 @@ import HelloWorld from './components/HelloWorld.vue'
       </nav>
     </div>
   </header> -->
-  ola
   <RouterView />
 </template>
 

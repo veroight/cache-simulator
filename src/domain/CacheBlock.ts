@@ -6,8 +6,12 @@ class CacheBlock extends Block {
   private valid: boolean = false
   private dirty: boolean = false
 
-  constructor(data: number[], size: number, address: Address) {
+  constructor(data: number[] | null, size: number, address: Address | null) {
     super(size, data, address)
+
+    if (address) {
+      this.tag = address.getTag()
+    }
   }
 
   getTag() {
@@ -20,6 +24,14 @@ class CacheBlock extends Block {
 
   getDirty() {
     return this.dirty
+  }
+
+  setValid(valid: boolean) {
+    this.valid = valid
+  }
+
+  setDirty(dirty: boolean) {
+    this.dirty = dirty
   }
 }
 

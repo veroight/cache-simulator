@@ -7,32 +7,86 @@ import { Address } from '@/domain/Address'
 import { WriteAllocate } from '@/domain/Policies'
 import { MainMemory } from '@/domain/MainMemory'
 import Cache from '@/components/CacheL1.vue'
+import Ram from '@/components/Ram.vue'
+import { Operation } from '@/domain/Instruction'
+import NextInstruction from '@/components/NextInstruction.vue'
+import AdressVisualizer from '@/components/AdressVisualizer.vue'
+
+const addressWidth = 2 ** 3
+
+const nBlocksCache = 2 ** 2
+
+const blockSize = 2 ** 3
 
 const cacheL1 = reactive(
-  new CacheL1(32, new WriteAllocate(), new WriteAllocate(), Associativity.EIGHT_WAY, 2 ** 4)
+  new CacheL1(
+    32,
+    new WriteAllocate(),
+    new WriteAllocate(),
+    Associativity.TWO_WAY,
+    nBlocksCache,
+    2 ** 4,
+    addressWidth
+  )
 )
+const ram = reactive(new MainMemory(2 ** 4, 2 ** 4, blockSize, addressWidth))
 
-// setInterval(() => {
-//   cacheL1.deleteSet(0)
+const nBitsOffset = Math.log2(blockSize)
+const nSets = nBlocksCache / cacheL1.getAssociativity()
+const nBitsIndex = Math.log2(nSets)
+
+const instructions = [
+  new Instruction(Operation.READ, new Address(0b01111011, addressWidth, nBitsOffset, nBitsIndex)),
+  new Instruction(Operation.READ, new Address(0b01001011, addressWidth, nBitsOffset, nBitsIndex)),
+  new Instruction(Operation.READ, new Address(0b00111011, addressWidth, nBitsOffset, nBitsIndex))
+]
+
+const simulator = reactive(new Simulator(instructions, cacheL1 as CacheL1, ram as MainMemory))
+
+console.log('nBitsTag', addressWidth - nBitsOffset - nBitsIndex)
+console.log('nBitsIndex', nBitsIndex)
+console.log('nBitsOffset', nBitsOffset)
+
+const a = new Address(0b00011001, addressWidth, nBitsOffset, nBitsIndex)
+
+console.log('address', a.getAddress().toString(2).padStart(addressWidth, '0'))
+console.log('tag', a.getTag())
+console.log('index', a.getIndex())
+console.log('blockaddress', a.getBlockAddress())
+console.log('offset', a.getOffset())
+
+// setTimeout(() => {
+//   cacheL1.setBlock(new Address(0b00000000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
+// }, 2000)
+// setTimeout(() => {
+//   cacheL1.setBlock(new Address(0b00110000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
+// }, 4000)
+
+// setTimeout(() => {
+//   cacheL1.setBlock(new Address(0b00111000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
+// }, 5000)
+
+// setTimeout(() => {
+//   cacheL1.setBlock(new Address(0b00001000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
 // }, 6000)
-
-// cacheL1.value.display()
 </script>
 
 <template>
   <div class="parent">
-    <div class="div1"></div>
+    <div class="div1">
+      <button @click="() => simulator.runNextInstruction()">run instruction</button>
+      <NextInstruction :addressWidth="addressWidth" :instruction="simulator.getNextInstruction()" />
+      <AdressVisualizer :address="simulator.getNextInstruction().getAddress()" />
+    </div>
     <div class="div2">
-      <Cache :associativity="cacheL1.getAssociativity()" :sets="cacheL1.getSets()" />
+      <Cache :cache="cacheL1 as CacheL1" />
     </div>
     <div class="div3">
-      <Cache :associativity="cacheL1.getAssociativity()" :sets="cacheL1.getSets()" />
+      <Ram :nBitsOffset="nBitsOffset" :addressWidth="addressWidth" :blocks="ram.getBlocks()" />
     </div>
     <div class="div4"></div>
     <div class="div5"></div>
   </div>
-
-  ola
 </template>
 
 <style scoped>

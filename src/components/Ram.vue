@@ -1,0 +1,81 @@
+<script setup lang="ts">
+import { MemoryBlock } from '@/domain/MainMemory'
+
+const props = defineProps<{
+  blocks: MemoryBlock[]
+  nBitsOffset: number
+  addressWidth: number
+}>()
+</script>
+
+<template>
+  <!-- tabela de blocos -->
+  <table>
+    <thead>
+      <tr>
+        <th>Block</th>
+        <th>Content</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr v-for="block in props.blocks" :key="block.id">
+        <td>
+          {{
+            block
+              .getAddress()
+              ?.getBlockAddress()
+              .toString(2)
+              .padStart(props.addressWidth - props.nBitsOffset, '0')
+          }}
+        </td>
+        <td :style="{ backgroundColor: `#${block.getData()?.[1]}` }">{{ block.getData()?.[0] }}</td>
+      </tr>
+    </tbody>
+  </table>
+</template>
+
+<style scoped>
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 350px;
+}
+table tr th,
+table tr td {
+  border-right: 1px solid #bbb;
+  border-bottom: 1px solid #bbb;
+  padding: 5px;
+}
+table tr th:first-child,
+table tr td:first-child {
+  border-left: 1px solid #bbb;
+}
+table tr th {
+  background: #eee;
+  border-top: 1px solid #bbb;
+  text-align: left;
+}
+
+/* top-left border-radius */
+table tr:first-child th:first-child {
+  border-top-left-radius: 6px;
+}
+
+/* top-right border-radius */
+table tr:first-child th:last-child {
+  border-top-right-radius: 6px;
+}
+
+/* bottom-left border-radius */
+table tr:last-child td:first-child {
+  border-bottom-left-radius: 6px;
+}
+
+/* bottom-right border-radius */
+table tr:last-child td:last-child {
+  border-bottom-right-radius: 6px;
+}
+/* table .data {
+  background-color: white;
+} */
+</style>

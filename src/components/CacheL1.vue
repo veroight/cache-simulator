@@ -1,9 +1,8 @@
 <script setup lang="ts">
-import { CacheSet } from '@/domain/Cache'
+import { CacheL1 } from '@/domain/Cache'
 
 const props = defineProps<{
-  associativity: number
-  sets: CacheSet[]
+  cache: CacheL1
 }>()
 </script>
 <template>
@@ -11,51 +10,45 @@ const props = defineProps<{
     <thead>
       <tr>
         <th>Set</th>
+        <th>pos</th>
         <th>Valid</th>
         <th>Dirty</th>
+        <th>tag</th>
         <th>Data</th>
       </tr>
     </thead>
     <tbody>
-      <template v-for="set in props.sets" :key="set.getIndex()">
+      <template v-for="set in props.cache.getSets()" :key="set.getIndex()">
         <tr v-for="(block, index) in set.getBlocks()" :key="block.getTag()">
-          <td :rowspan="props.associativity" v-if="index % props.associativity == 0">
+          <td
+            :rowspan="props.cache.getAssociativity()"
+            v-if="index % props.cache.getAssociativity() == 0"
+          >
             Set {{ set.getIndex() }}
           </td>
-          <td>{{ block.getValid() }}</td>
-          <td>{{ block.getDirty() }}</td>
-          <td class="data">{{ block.getData() }}</td>
+          <td>{{ index % props.cache.getAssociativity() }}</td>
+
+          <td>{{ block.getValid() ? '1' : '0' }}</td>
+          <td>{{ block.getDirty() ? '1' : '0' }}</td>
+          <td>
+            {{
+              block
+                .getTag()
+                ?.toString(2)
+                .padStart(block.getAddress()?.getNBitsTag() ?? 0, '0') ?? '----'
+            }}
+          </td>
+          <!-- <td class="data">{{ block.getData() || '----' }}</td> -->
+          <td class="data" :style="{ backgroundColor: `#${block.getData()?.[1]}` }">
+            {{ block.getData()?.[0] || '----' }}
+          </td>
         </tr>
       </template>
     </tbody>
   </table>
-
-  <!-- <table class="main-table">
-      <thead>
-        <tr>
-          <th colspan="2">Set</th>
-          <th>Blocks</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="set in props.sets" :key="set.getIndex()">
-          <td>Set {{ set.getIndex() }}</td>
-          <td>
-            <tbody>
-              <tr v-for="block in set.getBlocks()" :key="block.getTag()">
-                <td>{{ block.getTag() }}</td>
-                <td>{{ block.getValid() }}</td>
-                <td>{{ block.getDirty() }}</td>
-                <td>{{ block.getData() }}</td>
-              </tr>
-            </tbody>
-          </td>
-        </tr>
-      </tbody>
-    </table> -->
 </template>
 
-<style>
+<style scoped>
 table {
   border-collapse: separate;
   border-spacing: 0;

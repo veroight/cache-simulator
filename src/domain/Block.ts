@@ -2,10 +2,10 @@ import { Address } from './Address'
 
 abstract class Block {
   private size: number
-  private data: number[]
-  private address: Address
+  private data: number[] | null | [string, string]
+  private address: Address | null
 
-  constructor(size: number, data: number[], address: Address) {
+  constructor(size: number, data: number[] | null | [string, string], address: Address | null) {
     this.size = size
     this.data = data
     this.address = address
@@ -17,6 +17,10 @@ abstract class Block {
 
   getData() {
     return this.data
+  }
+
+  getAddress() {
+    return this.address
   }
 }
 

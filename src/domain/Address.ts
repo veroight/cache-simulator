@@ -1,31 +1,57 @@
 class Address {
-    private address: number
-    private width: number
-  
-    constructor(address: number, width: number) {
-      this.address = address
-      this.width = width
-    }
-  
-    getAddress() {
-      return this.address
-    }
-  
-    getBlockAddress() {
-      return this.address
-    }
-  
-    getTag() {
-      return this.address
-    }
-  
-    getIndex() {
-      return this.address
-    }
-  
-    getOffset() {
-      return this.address
-    }
+  private address: number
+  private width: number
+  private nBitsOffset: number
+  private nBitsIndex: number
+  private nBitsTag: number
+
+  constructor(address: number, width: number, nBitsOffset: number, nBitsIndex: number) {
+    this.address = address
+    this.width = width
+    this.nBitsOffset = nBitsOffset
+    this.nBitsIndex = nBitsIndex
+    this.nBitsTag = width - nBitsOffset - nBitsIndex
   }
-  
-  export { Address }
+
+  getAddress() {
+    return this.address
+  }
+
+  getBlockAddress() {
+    // tag + index
+    return this.address >>> this.nBitsOffset
+  }
+
+  getTag() {
+    // tag
+    return this.address >>> (this.nBitsOffset + this.nBitsIndex)
+  }
+
+  getIndex() {
+    // index
+    return (this.address >>> this.nBitsOffset) & ((1 << this.nBitsIndex) - 1)
+  }
+
+  getOffset() {
+    // offset
+    return this.address & ((1 << this.nBitsOffset) - 1)
+  }
+
+  getWidth() {
+    return this.width
+  }
+
+  getNBitsOffset() {
+    return this.nBitsOffset
+  }
+
+  getNBitsIndex() {
+    return this.nBitsIndex
+  }
+
+  getNBitsTag() {
+    return this.nBitsTag
+  }
+}
+
+export { Address }
