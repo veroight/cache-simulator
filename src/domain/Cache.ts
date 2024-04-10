@@ -13,8 +13,12 @@ class CacheBlock extends Block {
   private valid: boolean = false
   private dirty: boolean = false
 
-  constructor(data: number[], size: number, address: Address) {
+  constructor(data: number[] | null, size: number, address: Address | null) {
     super(size, data, address)
+
+    if (address) {
+      this.tag = address.getTag()
+    }
   }
 
   getTag() {
@@ -27,6 +31,14 @@ class CacheBlock extends Block {
 
   getDirty() {
     return this.dirty
+  }
+
+  setValid(valid: boolean) {
+    this.valid = valid
+  }
+
+  setDirty(dirty: boolean) {
+    this.dirty = dirty
   }
 }
 
@@ -56,18 +68,24 @@ class CacheL1 {
   private writeHitPolicy: WritePolicy
   private associativity: Associativity
   private sets: CacheSet[]
+  private blockSize: number
+  private addressWidth: number
 
   constructor(
     size: number,
     writeMissPolicy: WritePolicy,
     writeHitPolicy: WritePolicy,
     associativity: Associativity,
-    nBlocks: number
+    nBlocks: number,
+    blockSize: number,
+    addressWidth: number
   ) {
     this.size = size
     this.writeMissPolicy = writeMissPolicy
     this.writeHitPolicy = writeHitPolicy
     this.associativity = associativity
+    this.blockSize = blockSize
+    this.addressWidth = addressWidth
 
     const nSets = nBlocks / associativity
     //cria nSets conjuntos
@@ -75,7 +93,7 @@ class CacheL1 {
     for (let i = 0; i < nSets; i++) {
       const blocks = []
       for (let j = 0; j < associativity; j++) {
-        blocks.push(new CacheBlock([1, 2, 3, 3, 3, 3], size, new Address(0, 0)))
+        blocks.push(new CacheBlock(null, blockSize, null))
       }
       this.sets.push(new CacheSet(blocks, associativity, i))
     }
@@ -92,6 +110,63 @@ class CacheL1 {
 
   getAssociativity() {
     return this.associativity
+  }
+
+  read(address: Address): Boolean {
+    //todo, criar interface, cache e ram
+    const index = address.getIndex()
+    const tag = address.getTag()
+    const offset = address.getOffset()
+
+    const set = this.sets[index]
+    const blocks = set.getBlocks()
+
+    for (let i = 0; i < blocks.length; i++) {
+      if (blocks[i].getTag() === tag && blocks[i].getValid()) {
+        console.log('HIT')
+        return true
+      }
+    }
+
+    console.log('MISS')
+    return false
+  }
+
+  find(address: Address): CacheBlock | null {
+    const index = address.getIndex()
+    const tag = address.getTag()
+    const offset = address.getOffset()
+
+    const set = this.sets[index]
+    const blocks = set.getBlocks()
+
+    for (let i = 0; i < blocks.length; i++) {
+      if (blocks[i].getTag() === tag && blocks[i].getValid()) {
+        return blocks[i]
+      }
+    }
+
+    return null
+  }
+
+  setBlock(address: Address, data: number[]): Boolean {
+    const index = address.getIndex()
+    const tag = address.getTag()
+    const offset = address.getOffset()
+
+    const set = this.sets[index]
+    const blocks = set.getBlocks()
+
+    //todo verificar politica de substituição
+    for (let i = 0; i < blocks.length; i++) {
+      if (!blocks[i].getValid()) {
+        blocks[i] = new CacheBlock(data, this.blockSize, address)
+        blocks[i].setValid(true)
+        return true
+      }
+    }
+
+    return false
   }
 
   display() {

@@ -15,12 +15,28 @@ enum Result {
 
 class Instruction {
   private result: Result | null = null
-  private operation: string
+  private operation: Operation
   private address: Address
 
-  constructor(operation: string, address: Address) {
+  constructor(operation: Operation, address: Address) {
     this.operation = operation
     this.address = address
+  }
+
+  getOperation(): Operation {
+    return this.operation
+  }
+
+  getAddress(): Address {
+    return this.address
+  }
+
+  getResult(): Result | null {
+    return this.result
+  }
+
+  setResult(result: Result) {
+    this.result = result
   }
 }
 
