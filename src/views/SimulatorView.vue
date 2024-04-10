@@ -11,6 +11,7 @@ import Ram from '@/components/Ram.vue'
 import { Operation } from '@/domain/Instruction'
 import NextInstruction from '@/components/NextInstruction.vue'
 import AdressVisualizer from '@/components/AdressVisualizer.vue'
+import Statistics from '@/components/Statistics.vue'
 
 const addressWidth = 2 ** 3
 
@@ -38,7 +39,8 @@ const nBitsIndex = Math.log2(nSets)
 const instructions = [
   new Instruction(Operation.READ, new Address(0b01111011, addressWidth, nBitsOffset, nBitsIndex)),
   new Instruction(Operation.READ, new Address(0b01001011, addressWidth, nBitsOffset, nBitsIndex)),
-  new Instruction(Operation.READ, new Address(0b00111011, addressWidth, nBitsOffset, nBitsIndex))
+  new Instruction(Operation.READ, new Address(0b00111011, addressWidth, nBitsOffset, nBitsIndex)),
+  new Instruction(Operation.READ, new Address(0b01111011, addressWidth, nBitsOffset, nBitsIndex))
 ]
 
 const simulator = reactive(new Simulator(instructions, cacheL1 as CacheL1, ram as MainMemory))
@@ -85,7 +87,9 @@ console.log('offset', a.getOffset())
       <Ram :nBitsOffset="nBitsOffset" :addressWidth="addressWidth" :blocks="ram.getBlocks()" />
     </div>
     <div class="div4"></div>
-    <div class="div5"></div>
+    <div class="div5">
+      <Statistics :statistic="simulator.getStatistic()" />
+    </div>
   </div>
 </template>
 

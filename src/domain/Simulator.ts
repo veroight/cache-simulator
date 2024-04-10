@@ -1,18 +1,21 @@
 import { Instruction, Operation, Result } from './Instruction'
 import { CacheL1 } from './Cache'
 import { MainMemory } from './MainMemory'
+import { Statistic } from './Statistic'
 
 class Simulator {
   private instructions: Instruction[]
   private cacheL1: CacheL1
   private mainMemory: MainMemory
   private currentInstructionIndex: number
+  private statistic: Statistic
 
   constructor(instructions: Instruction[], cacheL1: CacheL1, mainMemory: MainMemory) {
     this.instructions = instructions
     this.cacheL1 = cacheL1
     this.mainMemory = mainMemory
     this.currentInstructionIndex = 0
+    this.statistic = new Statistic()
   }
 
   run() {
@@ -32,9 +35,11 @@ class Simulator {
       if (hit) {
         console.log('HIT')
         this.instructions[this.currentInstructionIndex].setResult(Result.HIT)
+        this.statistic.incrementHits()
       } else {
         console.log('MISS')
         this.instructions[this.currentInstructionIndex].setResult(Result.MISS)
+        this.statistic.incrementMisses()
         const block = this.mainMemory.find(currentInstruction.getAddress())
         if (block) {
           const data = block.getData()
@@ -52,6 +57,10 @@ class Simulator {
 
   getNextInstruction() {
     return this.instructions[this.currentInstructionIndex]
+  }
+
+  getStatistic() {
+    return this.statistic
   }
 }
 
