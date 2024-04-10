@@ -10,6 +10,7 @@ const props = defineProps<{
     <thead>
       <tr>
         <th>Set</th>
+        <th>pos</th>
         <th>Valid</th>
         <th>Dirty</th>
         <th>Data</th>
@@ -24,16 +25,17 @@ const props = defineProps<{
           >
             Set {{ set.getIndex() }}
           </td>
+          <td>{{ index % props.cache.getAssociativity() }}</td>
           <td>{{ block.getValid() }}</td>
           <td>{{ block.getDirty() }}</td>
-          <td class="data">{{ block.getData() }}</td>
+          <td class="data">{{ block.getData() || '----' }}</td>
         </tr>
       </template>
     </tbody>
   </table>
 </template>
 
-<style>
+<style scoped>
 table {
   border-collapse: separate;
   border-spacing: 0;

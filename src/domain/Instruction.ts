@@ -30,6 +30,10 @@ class Instruction {
   getAddress(): Address {
     return this.address
   }
+
+  getResult(): Result | null {
+    return this.result
+  }
 }
 
 export { Instruction, Operation, Result }

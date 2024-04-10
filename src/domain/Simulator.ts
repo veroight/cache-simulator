@@ -34,6 +34,10 @@ class Simulator {
       this.currentInstructionIndex++
     }
   }
+
+  getNextInstruction() {
+    return this.instructions[this.currentInstructionIndex]
+  }
 }
 
 export { Simulator }

@@ -13,7 +13,7 @@ class CacheBlock extends Block {
   private valid: boolean = false
   private dirty: boolean = false
 
-  constructor(data: number[], size: number, address: Address) {
+  constructor(data: number[] | null, size: number, address: Address | null) {
     super(size, data, address)
   }
 
@@ -56,18 +56,24 @@ class CacheL1 {
   private writeHitPolicy: WritePolicy
   private associativity: Associativity
   private sets: CacheSet[]
+  private blockSize: number
+  private addressWidth: number
 
   constructor(
     size: number,
     writeMissPolicy: WritePolicy,
     writeHitPolicy: WritePolicy,
     associativity: Associativity,
-    nBlocks: number
+    nBlocks: number,
+    blockSize: number,
+    addressWidth: number
   ) {
     this.size = size
     this.writeMissPolicy = writeMissPolicy
     this.writeHitPolicy = writeHitPolicy
     this.associativity = associativity
+    this.blockSize = blockSize
+    this.addressWidth = addressWidth
 
     const nSets = nBlocks / associativity
     //cria nSets conjuntos
@@ -75,7 +81,7 @@ class CacheL1 {
     for (let i = 0; i < nSets; i++) {
       const blocks = []
       for (let j = 0; j < associativity; j++) {
-        blocks.push(new CacheBlock(null, size, new Address(0, 0)))
+        blocks.push(new CacheBlock(null, blockSize, null))
       }
       this.sets.push(new CacheSet(blocks, associativity, i))
     }
@@ -95,6 +101,7 @@ class CacheL1 {
   }
 
   read(address: Address): Boolean {
+    //todo, criar interface, cache e ram
     const index = address.getIndex()
     const tag = address.getTag()
     const offset = address.getOffset()
@@ -111,6 +118,23 @@ class CacheL1 {
 
     console.log('MISS')
     return false
+  }
+
+  find(address: Address): CacheBlock | null {
+    const index = address.getIndex()
+    const tag = address.getTag()
+    const offset = address.getOffset()
+
+    const set = this.sets[index]
+    const blocks = set.getBlocks()
+
+    for (let i = 0; i < blocks.length; i++) {
+      if (blocks[i].getTag() === tag && blocks[i].getValid()) {
+        return blocks[i]
+      }
+    }
+
+    return null
   }
 
   display() {
