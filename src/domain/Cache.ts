@@ -1,66 +1,9 @@
 import type { WritePolicy } from './Policies'
-import { Block, Address } from './Block'
-
-enum Associativity {
-  DIRECT = 1,
-  TWO_WAY = 2,
-  FOUR_WAY = 4,
-  EIGHT_WAY = 8
-}
-
-class CacheBlock extends Block {
-  private tag: number | null = null
-  private valid: boolean = false
-  private dirty: boolean = false
-
-  constructor(data: number[] | null, size: number, address: Address | null) {
-    super(size, data, address)
-
-    if (address) {
-      this.tag = address.getTag()
-    }
-  }
-
-  getTag() {
-    return this.tag
-  }
-
-  getValid() {
-    return this.valid
-  }
-
-  getDirty() {
-    return this.dirty
-  }
-
-  setValid(valid: boolean) {
-    this.valid = valid
-  }
-
-  setDirty(dirty: boolean) {
-    this.dirty = dirty
-  }
-}
-
-class CacheSet {
-  private index: number
-  private blocks: CacheBlock[]
-  private associativity: Associativity
-
-  constructor(blocks: CacheBlock[], associativity: Associativity, index: number) {
-    this.blocks = blocks
-    this.associativity = associativity
-    this.index = index
-  }
-
-  getBlocks() {
-    return this.blocks
-  }
-
-  getIndex() {
-    return this.index
-  }
-}
+import { Address } from './Address'
+import { Block } from './Block'
+import { CacheBlock } from './CacheBlock'
+import { CacheSet } from './CacheSet'
+import { Associativity } from './enums/Associativity'
 
 class CacheL1 {
   private size: number
@@ -167,22 +110,6 @@ class CacheL1 {
     }
 
     return false
-  }
-
-  display() {
-    console.log('Cache L1')
-
-    for (let i = 0; i < this.sets.length; i++) {
-      console.log('Conjunto', i)
-      const blocks = this.sets[i].getBlocks()
-      for (let j = 0; j < blocks.length; j++) {
-        console.log('Bloco', j)
-        console.log('Tag:', blocks[j].getTag())
-        console.log('Valid:', blocks[j].getValid())
-        console.log('Dirty:', blocks[j].getDirty())
-        console.log('Data:', blocks[j].getData())
-      }
-    }
   }
 }
 

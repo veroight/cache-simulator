@@ -1,17 +1,6 @@
-import { Address } from './Block'
-
-enum Operation {
-  READ = 'READ',
-  WRITE = 'WRITE',
-  DMA = 'DMA'
-}
-
-enum Result {
-  HIT = 'HIT',
-  MISS = 'MISS',
-  SUCCESS = 'SUCCESS',
-  FAIL = 'FAIL'
-}
+import { Address } from './Address'
+import { Operation } from './enums/Operation'
+import { Result } from './enums/Result'
 
 class Instruction {
   private result: Result | null = null

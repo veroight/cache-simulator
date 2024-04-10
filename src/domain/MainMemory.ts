@@ -1,4 +1,5 @@
-import { Block, Address } from './Block'
+import { Block } from './Block'
+import { Address } from './Address'
 
 class MemoryBlock extends Block {
   constructor(data: number[] | [string, string], size: number, address: Address) {
