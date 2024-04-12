@@ -11,12 +11,13 @@ import Ram from '@/components/Ram.vue'
 import { Operation } from '@/domain/Instruction'
 import NextInstruction from '@/components/NextInstruction.vue'
 import AdressVisualizer from '@/components/AdressVisualizer.vue'
+import Statistics from '@/components/Statistics.vue'
 
-const addressWidth = 2 ** 3
+const addressWidth = 6
 
-const nBlocksCache = 2 ** 2
+const nBlocksCache = 2 ** 1
 
-const blockSize = 2 ** 3
+const blockSize = 2 ** 2
 
 const cacheL1 = reactive(
   new CacheL1(
@@ -36,9 +37,10 @@ const nSets = nBlocksCache / cacheL1.getAssociativity()
 const nBitsIndex = Math.log2(nSets)
 
 const instructions = [
-  new Instruction(Operation.READ, new Address(0b01111011, addressWidth, nBitsOffset, nBitsIndex)),
-  new Instruction(Operation.READ, new Address(0b01001011, addressWidth, nBitsOffset, nBitsIndex)),
-  new Instruction(Operation.READ, new Address(0b00111011, addressWidth, nBitsOffset, nBitsIndex))
+  new Instruction(Operation.READ, new Address(0b001011, addressWidth, nBitsOffset, nBitsIndex)),
+  new Instruction(Operation.READ, new Address(0b011010, addressWidth, nBitsOffset, nBitsIndex)),
+  new Instruction(Operation.READ, new Address(0b001001, addressWidth, nBitsOffset, nBitsIndex)),
+  new Instruction(Operation.READ, new Address(0b000100, addressWidth, nBitsOffset, nBitsIndex))
 ]
 
 const simulator = reactive(new Simulator(instructions, cacheL1 as CacheL1, ram as MainMemory))
@@ -74,9 +76,13 @@ console.log('offset', a.getOffset())
 <template>
   <div class="parent">
     <div class="div1">
-      <button @click="() => simulator.runNextInstruction()">run instruction</button>
-      <NextInstruction :addressWidth="addressWidth" :instruction="simulator.getNextInstruction()" />
-      <AdressVisualizer :address="simulator.getNextInstruction().getAddress()" />
+      <button @click="() => simulator.runCurrentInstruction()">run current instruction</button>
+      <button @click="() => simulator.nextInstruction()">Next instruction</button>
+      <NextInstruction
+        :addressWidth="addressWidth"
+        :instruction="simulator.getCurrentInstruction()"
+      />
+      <AdressVisualizer :address="simulator.getCurrentInstruction().getAddress()" />
     </div>
     <div class="div2">
       <Cache :cache="cacheL1 as CacheL1" />
@@ -85,7 +91,9 @@ console.log('offset', a.getOffset())
       <Ram :nBitsOffset="nBitsOffset" :addressWidth="addressWidth" :blocks="ram.getBlocks()" />
     </div>
     <div class="div4"></div>
-    <div class="div5"></div>
+    <div class="div5">
+      <Statistics :statistics="simulator.getStatistics()" />
+    </div>
   </div>
 </template>
 

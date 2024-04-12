@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Address } from '@/domain/Block'
+import { Address } from '@/domain/Address'
 import { ref, reactive } from 'vue'
 
 const props = defineProps<{
@@ -20,7 +20,13 @@ const props = defineProps<{
       <tbody>
         <tr>
           <td>{{ address.getTag().toString(2).padStart(address.getNBitsTag(), '0') }}</td>
-          <td>{{ address.getIndex().toString(2).padStart(address.getNBitsIndex(), '0') }}</td>
+          <td>
+            {{
+              address.getNBitsIndex() > 0
+                ? address.getIndex().toString(2).padStart(address.getNBitsIndex(), '0')
+                : '---'
+            }}
+          </td>
           <td>{{ address.getOffset().toString(2).padStart(address.getNBitsOffset(), '0') }}</td>
         </tr>
       </tbody>

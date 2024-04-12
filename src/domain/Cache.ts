@@ -92,7 +92,7 @@ class CacheL1 {
     return null
   }
 
-  setBlock(address: Address, data: number[]): Boolean {
+  setBlock(address: Address, data: number[] | [string, string]): Boolean {
     const index = address.getIndex()
     const tag = address.getTag()
     const offset = address.getOffset()
