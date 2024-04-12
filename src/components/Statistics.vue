@@ -44,3 +44,4 @@ table tr td {
   padding: 5px;
 }
 </style>
+@/domain/Statistics

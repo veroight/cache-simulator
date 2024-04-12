@@ -11,6 +11,7 @@ import Ram from '@/components/Ram.vue'
 import { Operation } from '@/domain/Instruction'
 import NextInstruction from '@/components/NextInstruction.vue'
 import AdressVisualizer from '@/components/AdressVisualizer.vue'
+import Statistics from '@/components/Statistics.vue'
 
 const addressWidth = 6
 
@@ -90,7 +91,9 @@ console.log('offset', a.getOffset())
       <Ram :nBitsOffset="nBitsOffset" :addressWidth="addressWidth" :blocks="ram.getBlocks()" />
     </div>
     <div class="div4"></div>
-    <div class="div5"></div>
+    <div class="div5">
+      <Statistics :statistic="simulator.getStatistics()" />
+    </div>
   </div>
 </template>
 
