@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { Statistic } from '@/domain/Statistic'
+import { Statistics } from '@/domain/Statistics'
 
 const props = defineProps<{
-  statistic: Statistic
+  statistics: Statistics
 }>()
 </script>
 
@@ -20,10 +20,10 @@ const props = defineProps<{
       </thead>
       <tbody>
         <tr>
-          <td>{{ props.statistic.getHits() }}</td>
-          <td>{{ props.statistic.getMisses() }}</td>
-          <td>{{ (props.statistic.getHitRate() * 100).toFixed(2) }}%</td>
-          <td>{{ (props.statistic.getMissRate() * 100).toFixed(2) }}%</td>
+          <td>{{ props.statistics.getHits() }}</td>
+          <td>{{ props.statistics.getMisses() }}</td>
+          <td>{{ (props.statistics.getHitRate() * 100).toFixed(2) }}%</td>
+          <td>{{ (props.statistics.getMissRate() * 100).toFixed(2) }}%</td>
         </tr>
       </tbody>
     </table>

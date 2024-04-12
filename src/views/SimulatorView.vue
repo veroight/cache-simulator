@@ -92,7 +92,7 @@ console.log('offset', a.getOffset())
     </div>
     <div class="div4"></div>
     <div class="div5">
-      <Statistics :statistic="simulator.getStatistics()" />
+      <Statistics :statistics="simulator.getStatistics()" />
     </div>
   </div>
 </template>

@@ -18,7 +18,7 @@ const props = defineProps<{
       </tr>
     </thead>
     <tbody>
-      <tr v-for="block in props.blocks" :key="block.id">
+      <tr v-for="(block, index) in props.blocks" :key="index">
         <td>
           {{
             block

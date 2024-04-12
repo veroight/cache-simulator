@@ -6,7 +6,7 @@ class CacheBlock extends Block {
   private valid: boolean = false
   private dirty: boolean = false
 
-  constructor(data: number[] | null, size: number, address: Address | null) {
+  constructor(data: number[] | null | [string, string], size: number, address: Address | null) {
     super(size, data, address)
 
     if (address) {

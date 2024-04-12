@@ -19,7 +19,7 @@ const props = defineProps<{
     </thead>
     <tbody>
       <template v-for="set in props.cache.getSets()" :key="set.getIndex()">
-        <tr v-for="(block, index) in set.getBlocks()" :key="block.getTag()">
+        <tr v-for="(block, index) in set.getBlocks()" :key="index">
           <td
             :rowspan="props.cache.getAssociativity()"
             v-if="index % props.cache.getAssociativity() == 0"
