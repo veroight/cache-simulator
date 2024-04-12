@@ -21,8 +21,11 @@ class Simulator {
     })
   }
 
-  runNextInstruction() {
-    console.log(this.instructions[this.currentInstructionIndex])
+  runCurrentInstruction() {
+    if (this.instructions[this.currentInstructionIndex].getResult() !== null) {
+      // If the instruction has already been executed
+      return
+    }
 
     const currentInstruction = this.instructions[this.currentInstructionIndex]
 
@@ -44,14 +47,16 @@ class Simulator {
         }
       }
     }
+  }
 
+  getCurrentInstruction() {
+    return this.instructions[this.currentInstructionIndex]
+  }
+
+  nextInstruction() {
     if (this.currentInstructionIndex !== this.instructions.length - 1) {
       this.currentInstructionIndex++
     }
-  }
-
-  getNextInstruction() {
-    return this.instructions[this.currentInstructionIndex]
   }
 }
 
