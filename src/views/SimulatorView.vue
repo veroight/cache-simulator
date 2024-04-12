@@ -15,7 +15,7 @@ import Statistics from '@/components/Statistics.vue'
 
 const addressWidth = 6
 
-const nBlocksCache = 2 ** 1
+const nBlocksCache = 2 ** 3
 
 const blockSize = 2 ** 2
 
