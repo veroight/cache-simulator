@@ -6,7 +6,7 @@ const addressWidth = 12
 const nBitsOffset = 4
 const nBitsIndex = 4
 
-const mockAddress = new Address(0b001011, addressWidth, nBitsOffset, nBitsIndex)
+const mockAddress = new Address(0b001011010101, addressWidth, nBitsOffset, nBitsIndex)
 
 describe('Block', () => {
   it('should be able to create a Block', () => {
