@@ -1,6 +1,6 @@
 import { Address } from './Address'
 
-abstract class Block {
+class Block {
   private size: number
   private data: number[] | null | [string, string]
   private address: Address | null
