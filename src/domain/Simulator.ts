@@ -51,6 +51,10 @@ class Simulator {
           }
         }
       }
+      // set the visit index to the block visited indexes
+      this.cacheL1
+        .find(currentInstruction.getAddress())
+        ?.addAccess(this.currentInstructionIndex + 1)
     }
   }
 

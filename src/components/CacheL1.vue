@@ -15,6 +15,7 @@ const props = defineProps<{
         <th>Dirty</th>
         <th>tag</th>
         <th>Data</th>
+        <th>Access</th>
       </tr>
     </thead>
     <tbody>
@@ -41,6 +42,11 @@ const props = defineProps<{
           <!-- <td class="data">{{ block.getData() || '----' }}</td> -->
           <td class="data" :style="{ backgroundColor: `#${block.getData()?.[1]}` }">
             {{ block.getData()?.[0] || '----' }}
+          </td>
+          <td v-if="block">
+            <p v-for="(blockAccess, index) in block.getAccesses()" :key="index">
+              {{ blockAccess }}.
+            </p>
           </td>
         </tr>
       </template>
