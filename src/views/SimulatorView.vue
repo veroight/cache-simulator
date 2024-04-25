@@ -4,7 +4,7 @@ import { CacheL1, Associativity } from '@/domain/Cache'
 import { Simulator } from '@/domain/Simulator'
 import { Instruction } from '@/domain/Instruction'
 import { Address } from '@/domain/Address'
-import { WriteAllocate } from '@/domain/Policies'
+import { FIFO, LRU, WriteAllocate } from '@/domain/Policies'
 import { MainMemory } from '@/domain/MainMemory'
 import Cache from '@/components/CacheL1.vue'
 import Ram from '@/components/Ram.vue'
@@ -24,6 +24,7 @@ const cacheL1 = reactive(
     32,
     new WriteAllocate(),
     new WriteAllocate(),
+    new LRU(),
     Associativity.TWO_WAY,
     nBlocksCache,
     2 ** 4,
@@ -40,7 +41,11 @@ const instructions = [
   new Instruction(Operation.READ, new Address(0b001011, addressWidth, nBitsOffset, nBitsIndex)),
   new Instruction(Operation.READ, new Address(0b011010, addressWidth, nBitsOffset, nBitsIndex)),
   new Instruction(Operation.READ, new Address(0b001001, addressWidth, nBitsOffset, nBitsIndex)),
-  new Instruction(Operation.READ, new Address(0b000100, addressWidth, nBitsOffset, nBitsIndex))
+  new Instruction(Operation.READ, new Address(0b000100, addressWidth, nBitsOffset, nBitsIndex)),
+  new Instruction(Operation.READ, new Address(0b101011, addressWidth, nBitsOffset, nBitsIndex)),
+  new Instruction(Operation.READ, new Address(0b001000, addressWidth, nBitsOffset, nBitsIndex)),
+  new Instruction(Operation.READ, new Address(0b000110, addressWidth, nBitsOffset, nBitsIndex)),
+  new Instruction(Operation.READ, new Address(0b011010, addressWidth, nBitsOffset, nBitsIndex))
 ]
 
 const simulator = reactive(new Simulator(instructions, cacheL1 as CacheL1, ram as MainMemory))
@@ -82,7 +87,7 @@ console.log('offset', a.getOffset())
         :addressWidth="addressWidth"
         :instruction="simulator.getCurrentInstruction()"
       />
-      <AdressVisualizer :address="simulator.getCurrentInstruction().getAddress()" />
+      <AdressVisualizer :address="simulator.getCurrentInstruction()[0].getAddress()" />
     </div>
     <div class="div2">
       <Cache :cache="cacheL1 as CacheL1" />

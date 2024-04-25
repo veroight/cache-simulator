@@ -45,7 +45,7 @@ const props = defineProps<{
           </td>
           <td v-if="block">
             <p v-for="(blockAccess, index) in block.getAccesses()" :key="index">
-              {{ blockAccess }}.
+              {{ blockAccess + 1 }}.
             </p>
           </td>
         </tr>

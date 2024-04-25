@@ -52,14 +52,12 @@ class Simulator {
         }
       }
       // set the visit index to the block visited indexes
-      this.cacheL1
-        .find(currentInstruction.getAddress())
-        ?.addAccess(this.currentInstructionIndex + 1)
+      this.cacheL1.find(currentInstruction.getAddress())?.addAccess(this.currentInstructionIndex)
     }
   }
 
-  getCurrentInstruction() {
-    return this.instructions[this.currentInstructionIndex]
+  getCurrentInstruction(): [Instruction, number] {
+    return [this.instructions[this.currentInstructionIndex], this.currentInstructionIndex]
   }
 
   nextInstruction() {
