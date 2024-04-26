@@ -1,4 +1,4 @@
-import type { WritePolicy, SubsPolicy } from './Policies'
+import { type WritePolicy, type SubsPolicy, Random } from './Policies'
 import { Address } from './Address'
 import { Block } from './Block'
 import { CacheBlock } from './CacheBlock'
@@ -121,7 +121,21 @@ class CacheL1 {
 
     if (!found) {
       //todo verificar politica de substituição
-      const indexToReplace = this.replacementPolicy.getBlockIndex(blocks)
+      let indexToReplace = this.replacementPolicy.getBlockIndex(blocks)
+      if (this.replacementPolicy instanceof Random) {
+        let isValidIndex = false
+        do {
+          indexToReplace = parseInt(
+            prompt('The random generated access block is: ', indexToReplace.toString()) || '0'
+          )
+          if (indexToReplace < 0 || indexToReplace >= blocks.length) {
+            alert('Invalid block index')
+          } else {
+            isValidIndex = true
+          }
+        } while (!isValidIndex)
+      }
+
       blocks[indexToReplace].setAddress(address)
       blocks[indexToReplace].setData(data)
       blocks[indexToReplace].setValid(true)

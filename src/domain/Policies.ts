@@ -38,6 +38,13 @@ class FIFO implements SubsPolicy {
   }
 }
 
+class Random implements SubsPolicy {
+  getBlockIndex(block: CacheBlock[]): number {
+    // generate a random value between 0 and the length of the block
+    return Math.floor(Math.random() * block.length)
+  }
+}
+
 class WriteBack implements WritePolicy {
   getBlockIndex(): number {
     throw new Error('Method not implemented.')
@@ -63,6 +70,6 @@ class WriteNoAllocate implements WritePolicy {
 }
 
 export { WriteBack, WriteThrough, WriteAllocate, WriteNoAllocate }
-export { FIFO, LRU }
+export { FIFO, LRU, Random }
 
 export type { WritePolicy, SubsPolicy }

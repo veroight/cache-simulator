@@ -4,7 +4,7 @@ import { CacheL1, Associativity } from '@/domain/Cache'
 import { Simulator } from '@/domain/Simulator'
 import { Instruction } from '@/domain/Instruction'
 import { Address } from '@/domain/Address'
-import { FIFO, LRU, WriteAllocate } from '@/domain/Policies'
+import { FIFO, LRU, Random, WriteAllocate } from '@/domain/Policies'
 import { MainMemory } from '@/domain/MainMemory'
 import Cache from '@/components/CacheL1.vue'
 import Ram from '@/components/Ram.vue'
@@ -24,7 +24,7 @@ const cacheL1 = reactive(
     32,
     new WriteAllocate(),
     new WriteAllocate(),
-    new LRU(),
+    new Random(),
     Associativity.TWO_WAY,
     nBlocksCache,
     2 ** 4,
