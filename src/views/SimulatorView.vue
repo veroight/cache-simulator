@@ -24,7 +24,7 @@ const cacheL1 = reactive(
     32,
     new WriteAllocate(),
     new WriteAllocate(),
-    new Random(),
+    new Random([0.11, 0.03, 0.55]),
     Associativity.TWO_WAY,
     nBlocksCache,
     2 ** 4,

@@ -39,8 +39,20 @@ class FIFO implements SubsPolicy {
 }
 
 class Random implements SubsPolicy {
+  private index = 0
+  private randomValues: number[] | null = []
+
+  constructor(aleatorios: number[] | null = null) {
+    this.randomValues = aleatorios
+  }
+
   getBlockIndex(block: CacheBlock[]): number {
-    // generate a random value between 0 and the length of the block
+    if (this.randomValues !== null) {
+      if (this.index >= this.randomValues.length) {
+        this.index = 0
+      }
+      return Math.floor(this.randomValues[this.index++] * block.length)
+    }
     return Math.floor(Math.random() * block.length)
   }
 }
