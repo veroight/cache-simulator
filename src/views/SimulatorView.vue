@@ -12,6 +12,8 @@ import { Operation } from '@/domain/Instruction'
 import NextInstruction from '@/components/NextInstruction.vue'
 import AdressVisualizer from '@/components/AdressVisualizer.vue'
 import Statistics from '@/components/Statistics.vue'
+import Properties from '@/components/Properties.vue'
+import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
 
 const addressWidth = 6
 
@@ -62,6 +64,10 @@ console.log('index', a.getIndex())
 console.log('blockaddress', a.getBlockAddress())
 console.log('offset', a.getOffset())
 
+const handleProperties = (properties: PropertiesDTO) => {
+  console.log('Properties', properties)
+}
+
 // setTimeout(() => {
 //   cacheL1.setBlock(new Address(0b00000000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
 // }, 2000)
@@ -79,6 +85,9 @@ console.log('offset', a.getOffset())
 </script>
 
 <template>
+  <div>
+    <Properties @properties="handleProperties" />
+  </div>
   <div class="parent">
     <div class="div1">
       <button @click="() => simulator.runCurrentInstruction()">run current instruction</button>
