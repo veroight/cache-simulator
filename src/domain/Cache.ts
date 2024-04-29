@@ -1,4 +1,4 @@
-import type { WritePolicy } from './Policies'
+import type { WritePolicy, SubsPolicy } from './Policies'
 import { Address } from './Address'
 import { Block } from './Block'
 import { CacheBlock } from './CacheBlock'
@@ -9,6 +9,7 @@ class CacheL1 {
   private size: number
   private writeMissPolicy: WritePolicy
   private writeHitPolicy: WritePolicy
+  private replacementPolicy: SubsPolicy
   private associativity: Associativity
   private sets: CacheSet[]
   private blockSize: number
@@ -18,6 +19,7 @@ class CacheL1 {
     size: number,
     writeMissPolicy: WritePolicy,
     writeHitPolicy: WritePolicy,
+    replacementPolicy: SubsPolicy,
     associativity: Associativity,
     nBlocks: number,
     blockSize: number,
@@ -26,6 +28,7 @@ class CacheL1 {
     this.size = size
     this.writeMissPolicy = writeMissPolicy
     this.writeHitPolicy = writeHitPolicy
+    this.replacementPolicy = replacementPolicy
     this.associativity = associativity
     this.blockSize = blockSize
     this.addressWidth = addressWidth
@@ -67,6 +70,7 @@ class CacheL1 {
     for (let i = 0; i < blocks.length; i++) {
       if (blocks[i].getTag() === tag && blocks[i].getValid()) {
         console.log('HIT')
+        blocks[i].setLastAccess()
         return true
       }
     }
@@ -101,15 +105,29 @@ class CacheL1 {
     const blocks = set.getBlocks()
 
     //todo verificar politica de substituição
+
+    //coloca bloco na primeira posição vazia
+    let found = false
     for (let i = 0; i < blocks.length; i++) {
       if (!blocks[i].getValid()) {
-        blocks[i] = new CacheBlock(data, this.blockSize, address)
+        // blocks[i] = new CacheBlock(data, this.blockSize, address)
+        found = true
+        blocks[i].setAddress(address)
+        blocks[i].setData(data)
         blocks[i].setValid(true)
-        return true
+        break
       }
     }
 
-    return false
+    if (!found) {
+      //todo verificar politica de substituição
+      const indexToReplace = this.replacementPolicy.getBlockIndex(blocks)
+      blocks[indexToReplace].setAddress(address)
+      blocks[indexToReplace].setData(data)
+      blocks[indexToReplace].setValid(true)
+    }
+
+    return true
   }
 }
 

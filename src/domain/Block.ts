@@ -22,6 +22,14 @@ class Block {
   getAddress() {
     return this.address
   }
+
+  setData(data: number[] | [string, string]) {
+    this.data = data
+  }
+
+  setAddress(address: Address) {
+    this.address = address
+  }
 }
 
 export { Block }
