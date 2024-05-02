@@ -5,8 +5,8 @@ class PropertiesDTO {
   private cacheSize: number
   private associativity: number
   private replacementPolicy: string
-  private writePolicy: string
-  private writeMiss: string
+  private writeHitPolicy: string
+  private writeMissPolicy: string
 
   constructor(
     addressSize: number,
@@ -15,8 +15,8 @@ class PropertiesDTO {
     cacheSize: number,
     associativity: number,
     replacementPolicy: string,
-    writePolicy: string,
-    writeMiss: string
+    writeHitPolicy: string,
+    writeMissPolicy: string
   ) {
     this.addressSize = addressSize
     this.blockSize = blockSize
@@ -24,8 +24,8 @@ class PropertiesDTO {
     this.cacheSize = cacheSize
     this.associativity = associativity
     this.replacementPolicy = replacementPolicy
-    this.writePolicy = writePolicy
-    this.writeMiss = writeMiss
+    this.writeHitPolicy = writeHitPolicy
+    this.writeMissPolicy = writeMissPolicy
   }
 
   getAddressSize() {
@@ -52,12 +52,12 @@ class PropertiesDTO {
     return this.replacementPolicy
   }
 
-  getWritePolicy() {
-    return this.writePolicy
+  getWriteHitPolicy() {
+    return this.writeHitPolicy
   }
 
-  getWriteMiss() {
-    return this.writeMiss
+  getWriteMissPolicy() {
+    return this.writeMissPolicy
   }
 }
 
