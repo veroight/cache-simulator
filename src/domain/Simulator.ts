@@ -2,6 +2,10 @@ import { Instruction, Operation, Result } from './Instruction'
 import { CacheL1 } from './Cache'
 import { MainMemory } from './MainMemory'
 import { Statistics } from './Statistics'
+import { PropertiesDTO } from './dtos/PropertiesDTO'
+import { SubsPolicyFactory } from './factories/SubsPolicyFactory'
+import { Associativity } from './enums/Associativity'
+import { WritePolicyFactory } from './factories/WritePolicyFactory'
 
 class Simulator {
   private instructions: Instruction[]
@@ -10,10 +14,35 @@ class Simulator {
   private currentInstructionIndex: number
   private statistics: Statistics
 
-  constructor(instructions: Instruction[], cacheL1: CacheL1, mainMemory: MainMemory) {
+  constructor(instructions: Instruction[], properties: PropertiesDTO) {
+    const nBitsOffset = Math.log2(properties.getBlockSize())
+    const nSets = properties.getBlockNumber() / 2
+    const nBitsIndex = Math.log2(nSets)
+
+    const cacheL1 = new CacheL1(
+      // properties.getCacheSize(),
+      properties.getBlockNumber() * properties.getBlockSize(),
+      WritePolicyFactory.create(properties.getWriteMissPolicy()),
+      WritePolicyFactory.create(properties.getWriteHitPolicy()),
+      SubsPolicyFactory.create(properties.getReplacementPolicy()),
+      properties.getAssociativity(),
+      properties.getBlockNumber(),
+      properties.getBlockSize(),
+      properties.getAddressSize()
+    )
+
+    //last block in memory is equal to all 1s in tag and index
+    const blockAdressBits = properties.getAddressSize() - nBitsOffset
+
+    const ram = new MainMemory(
+      2 ** blockAdressBits,
+      properties.getBlockSize(),
+      properties.getAddressSize()
+    )
+
     this.instructions = instructions
     this.cacheL1 = cacheL1
-    this.mainMemory = mainMemory
+    this.mainMemory = ram
     this.currentInstructionIndex = 0
     this.statistics = new Statistics()
   }
@@ -68,6 +97,22 @@ class Simulator {
 
   getStatistics() {
     return this.statistics
+  }
+
+  getCache() {
+    return this.cacheL1
+  }
+
+  getMainMemory() {
+    return this.mainMemory
+  }
+
+  getInstructions() {
+    return this.instructions
+  }
+
+  getCurrentInstructionIndex() {
+    return this.currentInstructionIndex
   }
 }
 

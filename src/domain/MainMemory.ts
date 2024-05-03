@@ -8,13 +8,11 @@ class MemoryBlock extends Block {
 }
 
 class MainMemory {
-  private size: number
   private blocks: MemoryBlock[]
   private blockSize: number
   private addressWidth: number
 
-  constructor(size: number, nBlocks: number, blockSize: number, addressWidth: number) {
-    this.size = size
+  constructor(nBlocks: number, blockSize: number, addressWidth: number) {
     this.blockSize = blockSize
     this.addressWidth = addressWidth
 
@@ -28,10 +26,13 @@ class MainMemory {
       // const data = new Array(blockSize).fill(0).map(() => Math.floor(Math.random() * 256))
 
       //generate [letter, hexadecimalcolor]
-      const data: [string, string] = [
-        String.fromCharCode(65 + Math.floor(Math.random() * 26)),
-        Math.floor(Math.random() * 16777215).toString(16)
-      ]
+      // const data: [string, string] = [
+      //   String.fromCharCode(65 + Math.floor(Math.random() * 26)),
+      //   Math.floor(Math.random() * 16777215).toString(16)
+      // ]
+
+      //generate random data
+      const data = new Array(blockSize).fill(0).map(() => Math.floor(Math.random() * 256))
 
       this.blocks.push(new MemoryBlock(data, blockSize, address))
     }
