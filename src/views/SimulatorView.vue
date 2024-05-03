@@ -61,21 +61,6 @@ console.log('tag', a.getTag())
 console.log('index', a.getIndex())
 console.log('blockaddress', a.getBlockAddress())
 console.log('offset', a.getOffset())
-
-// setTimeout(() => {
-//   cacheL1.setBlock(new Address(0b00000000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
-// }, 2000)
-// setTimeout(() => {
-//   cacheL1.setBlock(new Address(0b00110000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
-// }, 4000)
-
-// setTimeout(() => {
-//   cacheL1.setBlock(new Address(0b00111000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
-// }, 5000)
-
-// setTimeout(() => {
-//   cacheL1.setBlock(new Address(0b00001000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
-// }, 6000)
 </script>
 
 <template>
