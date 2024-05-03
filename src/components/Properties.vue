@@ -47,6 +47,23 @@ const update = () => {
   )
   console.log('update')
 
+  // validate properties
+  //calculate tag, index, offset
+
+  const nBitsOffset = Math.log2(blockSize.value)
+  const nSets = blockNumber.value / associativity.value
+  const nBitsIndex = Math.log2(nSets)
+  const nBitsTag = addressSize.value - nBitsOffset - nBitsIndex
+
+  console.log('nBitsTag', nBitsTag)
+  console.log('nBitsIndex', nBitsIndex)
+  console.log('nBitsOffset', nBitsOffset)
+
+  if (nBitsTag < 0) {
+    alert('Invalid properties')
+    return
+  }
+
   emit('properties', props)
 }
 </script>
@@ -127,7 +144,7 @@ const update = () => {
           <td>
             <select v-model="writeMiss">
               <option value="WriteAllocate">Write-allocate</option>
-              <option value="NoWriteAllocate">No Write-allocate</option>
+              <option value="WriteNoAllocate">No Write-allocate</option>
             </select>
           </td>
         </tr>
