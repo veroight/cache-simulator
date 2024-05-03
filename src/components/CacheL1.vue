@@ -6,55 +6,79 @@ const props = defineProps<{
 }>()
 </script>
 <template>
-  <table class="main-table">
-    <thead>
-      <tr>
-        <th>Set</th>
-        <th>pos</th>
-        <th>Valid</th>
-        <th>Dirty</th>
-        <th>tag</th>
-        <th>Data</th>
-        <th>Access</th>
-      </tr>
-    </thead>
-    <tbody>
-      <template v-for="set in props.cache.getSets()" :key="set.getIndex()">
-        <tr v-for="(block, index) in set.getBlocks()" :key="index">
-          <td
-            :rowspan="props.cache.getAssociativity()"
-            v-if="index % props.cache.getAssociativity() == 0"
-          >
-            Set {{ set.getIndex() }}
-          </td>
-          <td>{{ index % props.cache.getAssociativity() }}</td>
-
-          <td>{{ block.getValid() ? '1' : '0' }}</td>
-          <td>{{ block.getDirty() ? '1' : '0' }}</td>
-          <td>
-            {{
-              block
-                .getTag()
-                ?.toString(2)
-                .padStart(block.getAddress()?.getNBitsTag() ?? 0, '0') ?? '----'
-            }}
-          </td>
-          <!-- <td class="data">{{ block.getData() || '----' }}</td> -->
-          <td class="data" :style="{ backgroundColor: `#${block.getData()?.[1]}` }">
-            {{ block.getData()?.[0] || '----' }}
-          </td>
-          <td v-if="block">
-            <span v-for="(blockAccess, index) in block.getAccesses()" :key="index">
-              {{ blockAccess + 1 }},
-            </span>
-          </td>
+  <div id="cache">
+    <table class="main-table">
+      <thead>
+        <tr>
+          <th>Set</th>
+          <th>pos</th>
+          <th>Valid</th>
+          <th>Dirty</th>
+          <th>tag</th>
+          <th>Data</th>
+          <th>Access</th>
         </tr>
-      </template>
-    </tbody>
-  </table>
+      </thead>
+      <tbody>
+        <template v-for="set in props.cache.getSets()" :key="set.getIndex()">
+          <tr v-for="(block, index) in set.getBlocks()" :key="index">
+            <td
+              :rowspan="props.cache.getAssociativity()"
+              v-if="index % props.cache.getAssociativity() == 0"
+            >
+              {{ set.getIndex().toString(2) }}
+            </td>
+            <td>{{ index % props.cache.getAssociativity() }}</td>
+
+            <td>{{ block.getValid() ? '1' : '0' }}</td>
+            <td>{{ block.getDirty() ? '1' : '0' }}</td>
+            <td>
+              {{
+                block
+                  .getTag()
+                  ?.toString(2)
+                  .padStart(block.getAddress()?.getNBitsTag() ?? 0, '0') ?? '----'
+              }}
+            </td>
+            <!-- <td class="data">{{ block.getData() || '----' }}</td> -->
+
+            <!-- <td class="data" :style="{ backgroundColor: `#${block.getData()?.[1]}` }">
+              {{ block.getData()?.map((data) => data.toString(16)) || '----' }}
+            </td> -->
+
+            <table id="data">
+              <tr>
+                <td v-for="(data, index) in block.getData()" :key="index">
+                  {{ data.toString(16) }}
+                </td>
+              </tr>
+            </table>
+
+            <!-- <td class="data">
+              {{ block.getData()?.map((data) => data.toString(16)) || '----' }}
+            </td> -->
+            <td v-if="block">
+              <span v-for="(blockAccess, index) in block.getAccesses()" :key="index">
+                {{ blockAccess + 1 }},
+              </span>
+            </td>
+          </tr>
+        </template>
+      </tbody>
+    </table>
+  </div>
 </template>
 
 <style scoped>
+#cache {
+  height: 400px;
+  overflow-y: auto;
+}
+
+#data td {
+  text-align: center;
+  max-width: 1px;
+}
 table {
   border-collapse: separate;
   border-spacing: 0;
@@ -98,4 +122,22 @@ table tr:last-child td:last-child {
 /* table .data {
   background-color: white;
 } */
+
+/* Estilizando a barra de rolagem para todos os elementos e para o viewport */
+::-webkit-scrollbar {
+  width: 12px; /* largura da barra de rolagem vertical */
+  height: 12px; /* altura da barra de rolagem horizontal */
+}
+
+::-webkit-scrollbar-track {
+  background-color: #f1f1f1; /* cor de fundo da trilha da barra de rolagem */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #888; /* cor da barra de rolagem */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #555; /* cor da barra de rolagem ao passar o mouse */
+}
 </style>

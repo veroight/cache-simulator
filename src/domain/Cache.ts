@@ -1,4 +1,4 @@
-import type { WritePolicy, SubsPolicy } from './Policies'
+import { type WritePolicy, type SubsPolicy, Random } from './Policies'
 import { Address } from './Address'
 import { Block } from './Block'
 import { CacheBlock } from './CacheBlock'
@@ -39,7 +39,7 @@ class CacheL1 {
     for (let i = 0; i < nSets; i++) {
       const blocks = []
       for (let j = 0; j < associativity; j++) {
-        blocks.push(new CacheBlock(null, blockSize, null))
+        blocks.push(new CacheBlock(Array(this.blockSize).fill('-'), blockSize, null))
       }
       this.sets.push(new CacheSet(blocks, associativity, i))
     }
