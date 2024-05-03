@@ -1,12 +1,12 @@
 import type { CacheBlock } from './CacheBlock'
 
-abstract class Policy {
-  abstract getBlockIndex(blocks: CacheBlock[]): number
-}
+abstract class Policy {}
 
 interface WritePolicy extends Policy {}
 
-interface SubsPolicy extends Policy {}
+interface SubsPolicy extends Policy {
+  getBlockIndex(blocks: CacheBlock[]): number
+}
 
 // •	Least Recently Used (LRU): Substitui o bloco que não foi utilizado há mais tempo.
 class LRU implements SubsPolicy {
@@ -57,29 +57,13 @@ class Random implements SubsPolicy {
   }
 }
 
-class WriteBack implements WritePolicy {
-  getBlockIndex(): number {
-    throw new Error('Method not implemented.')
-  }
-}
+class WriteBack implements WritePolicy {}
 
-class WriteThrough implements WritePolicy {
-  getBlockIndex(): number {
-    throw new Error('Method not implemented.')
-  }
-}
+class WriteThrough implements WritePolicy {}
 
-class WriteAllocate implements WritePolicy {
-  getBlockIndex(): number {
-    throw new Error('Method not implemented.')
-  }
-}
+class WriteAllocate implements WritePolicy {}
 
-class WriteNoAllocate implements WritePolicy {
-  getBlockIndex(): number {
-    throw new Error('Method not implemented.')
-  }
-}
+class WriteNoAllocate implements WritePolicy {}
 
 export { WriteBack, WriteThrough, WriteAllocate, WriteNoAllocate }
 export { FIFO, LRU, Random }

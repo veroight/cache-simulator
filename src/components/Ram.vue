@@ -10,32 +10,50 @@ const props = defineProps<{
 
 <template>
   <!-- tabela de blocos -->
-  <table>
-    <thead>
-      <tr>
-        <th>Block</th>
-        <th>Content</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr v-for="(block, index) in props.blocks" :key="index">
-        <td>
-          {{
-            block
-              .getAddress()
-              ?.getBlockAddress()
-              .toString(2)
-              .padStart(props.addressWidth - props.nBitsOffset, '0')
-          }}
-        </td>
-        <!-- <td :style="{ backgroundColor: `#${block.getData()?.[1]}` }">{{ block.getData()?.[0] }}</td> -->
-        <td>{{ block.getData()?.[0] }}</td>
-      </tr>
-    </tbody>
-  </table>
+  <div id="memory">
+    <table>
+      <thead>
+        <tr>
+          <th>Block</th>
+          <th>Data</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="(block, index) in props.blocks" :key="index">
+          <td>
+            {{
+              block
+                .getAddress()
+                ?.getBlockAddress()
+                .toString(2)
+                .padStart(props.addressWidth - props.nBitsOffset, '0')
+            }}
+          </td>
+          <!-- <td :style="{ backgroundColor: `#${block.getData()?.[1]}` }">{{ block.getData()?.[0] }}</td> -->
+          <table id="data">
+            <tr>
+              <td v-for="(data, index) in block.getData()" :key="index">
+                {{ data.toString(16) }}
+              </td>
+            </tr>
+          </table>
+          <!-- <td>{{ block.getData()?.map((data) => data.toString(16)) }}</td> -->
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </template>
 
 <style scoped>
+#memory {
+  height: 400px;
+  overflow-y: auto;
+}
+
+#data td {
+  text-align: center;
+  max-width: 1px;
+}
 table {
   border-collapse: separate;
   border-spacing: 0;
@@ -79,4 +97,22 @@ table tr:last-child td:last-child {
 /* table .data {
   background-color: white;
 } */
+
+/* Estilizando a barra de rolagem para todos os elementos e para o viewport */
+::-webkit-scrollbar {
+  width: 12px; /* largura da barra de rolagem vertical */
+  height: 12px; /* altura da barra de rolagem horizontal */
+}
+
+::-webkit-scrollbar-track {
+  background-color: #f1f1f1; /* cor de fundo da trilha da barra de rolagem */
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #888; /* cor da barra de rolagem */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #555; /* cor da barra de rolagem ao passar o mouse */
+}
 </style>
