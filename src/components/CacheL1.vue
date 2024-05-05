@@ -31,7 +31,9 @@ const showData = (block: CacheBlock) => {
               :rowspan="props.cache.getAssociativity()"
               v-if="index % props.cache.getAssociativity() == 0"
             >
-              {{ set.getIndex().toString(2) }}
+              {{
+                set.getIndex().toString(2).padStart(Math.log2(props.cache.getSets().length), '0')
+              }}
             </td>
             <td>{{ index % props.cache.getAssociativity() }}</td>
 

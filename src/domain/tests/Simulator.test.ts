@@ -1,4 +1,4 @@
-import { describe, test, expect, expectTypeOf } from 'vitest'
+import { describe, test, expect } from 'vitest'
 import { Simulator } from '@/domain/Simulator'
 import { Address } from '@/domain/Address'
 import { Instruction, Operation, Result } from '@/domain/Instruction'
