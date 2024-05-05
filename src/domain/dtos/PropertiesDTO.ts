@@ -59,6 +59,26 @@ class PropertiesDTO {
   getWriteMissPolicy() {
     return this.writeMissPolicy
   }
+
+  getOffsetBits() {
+    return Math.log2(this.blockSize)
+  }
+
+  getNumSets() {
+    return this.blockNumber / this.associativity
+  }
+
+  getIndexBits() {
+    return Math.log2(this.getNumSets())
+  }
+
+  getAddressBits() {
+    return this.addressSize - this.getOffsetBits()
+  }
+
+  getTagBits() {
+    return this.getAddressBits() - this.getIndexBits()
+  }
 }
 
 export { PropertiesDTO }
