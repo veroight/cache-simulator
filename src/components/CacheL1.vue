@@ -1,12 +1,17 @@
 <script setup lang="ts">
-import { CacheL1 } from '@/domain/Cache'
+import { CacheBlock, CacheL1 } from '@/domain/Cache'
 
 const props = defineProps<{
   cache: CacheL1
 }>()
+
+const showData = (block: CacheBlock) => {
+  alert(block.getData()?.map((data) => data.toString(16)))
+}
 </script>
 <template>
   <div id="cache">
+    <h1>Cache</h1>
     <table class="main-table">
       <thead>
         <tr>
@@ -46,13 +51,19 @@ const props = defineProps<{
               {{ block.getData()?.map((data) => data.toString(16)) || '----' }}
             </td> -->
 
-            <table id="data">
+            <!-- botao para mostrar os dados -->
+
+            <td>
+              <button @click="showData(block)">Show Data</button>
+            </td>
+
+            <!-- <table id="data">
               <tr>
                 <td v-for="(data, index) in block.getData()" :key="index">
                   {{ data.toString(16) }}
                 </td>
               </tr>
-            </table>
+            </table> -->
 
             <!-- <td class="data">
               {{ block.getData()?.map((data) => data.toString(16)) || '----' }}
@@ -82,7 +93,7 @@ const props = defineProps<{
 table {
   border-collapse: separate;
   border-spacing: 0;
-  min-width: 350px;
+  width: 100%;
 }
 table tr th,
 table tr td {

@@ -10,7 +10,7 @@ const props = defineProps<{
 
 <template>
   <div>
-    <h2>Next Instruction</h2>
+    <h2>Instructions</h2>
     <table>
       <thead>
         <tr>
@@ -44,7 +44,9 @@ const props = defineProps<{
 table {
   border-collapse: separate;
   border-spacing: 0;
-  min-width: 350px;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
 }
 
 table tr th,
