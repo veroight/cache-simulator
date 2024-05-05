@@ -98,14 +98,8 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
 </script>
 
 <template>
-  <Properties @properties="handleProperties" />
-
-  <div class="parent" v-if="state.simulator">
-    <div class="div1">
-      <button @click="() => state.simulator?.runCurrentInstruction()">
-        run current instruction
-      </button>
-      <button @click="() => state.simulator?.nextInstruction()">Next instruction</button>
+  <div class="parent">
+    <div class="div1" v-if="state.simulator">
       <!-- <NextInstruction
         :addressWidth="properties.getAddressSize()"
         :instruction="state.simulator.getCurrentInstruction()"
@@ -117,20 +111,34 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
         :currentInstructionIndex="state.simulator.getCurrentInstructionIndex()"
       />
 
-      <AdressVisualizer :address="state.simulator.getCurrentInstruction()[0].getAddress()" />
+      <button
+        @click="
+          () => {
+            state.simulator?.runCurrentInstruction()
+            state.simulator?.nextInstruction()
+          }
+        "
+      >
+        run current instruction
+      </button>
+      <!-- <button @click="() => state.simulator?.nextInstruction()">Next instruction</button> -->
+
+      <!-- <AdressVisualizer :address="state.simulator.getCurrentInstruction()[0].getAddress()" /> -->
     </div>
-    <div class="div2">
+    <div class="div2" v-if="state.simulator">
       <Cache :cache="state.simulator.getCache() as CacheL1" />
     </div>
-    <div class="div3">
+    <div class="div3" v-if="state.simulator">
       <Ram
         :nBitsOffset="properties.getBlockSize()"
         :addressWidth="properties.getAddressSize()"
         :blocks="state.simulator.getMainMemory().getBlocks()"
       />
     </div>
-    <div class="div4"></div>
-    <div class="div5">
+    <div class="div4">
+      <Properties @properties="handleProperties" />
+    </div>
+    <div class="div5" v-if="state.simulator">
       <Statistics :statistics="state.simulator.getStatistics()" />
     </div>
   </div>
@@ -138,27 +146,27 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
 
 <style scoped>
 .parent {
+  height: 100vh;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  grid-template-rows: repeat(5, 1fr);
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(4, 1fr);
   grid-column-gap: 0px;
   grid-row-gap: 0px;
-  max-height: 100vh;
 }
 
 .div1 {
-  grid-area: 1 / 1 / 2 / 4;
+  grid-area: 1 / 2 / 3 / 9;
 }
 .div2 {
-  grid-area: 3 / 2 / 4 / 3;
+  grid-area: 3 / 2 / 5 / 5;
 }
 .div3 {
-  grid-area: 3 / 4 / 4 / 5;
+  grid-area: 3 / 6 / 5 / 9;
 }
 .div4 {
-  grid-area: 5 / 2 / 6 / 5;
+  grid-area: 1 / 10 / 2 / 13;
 }
 .div5 {
-  grid-area: 1 / 5 / 2 / 6;
+  grid-area: 3 / 10 / 5 / 13;
 }
 </style>

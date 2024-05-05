@@ -6,11 +6,16 @@ const props = defineProps<{
   nBitsOffset: number
   addressWidth: number
 }>()
+
+const showData = (block: MemoryBlock) => {
+  alert(block.getData()?.map((data) => data.toString(16)))
+}
 </script>
 
 <template>
   <!-- tabela de blocos -->
   <div id="memory">
+    <h1>Memory</h1>
     <table>
       <thead>
         <tr>
@@ -30,13 +35,18 @@ const props = defineProps<{
             }}
           </td>
           <!-- <td :style="{ backgroundColor: `#${block.getData()?.[1]}` }">{{ block.getData()?.[0] }}</td> -->
-          <table id="data">
+
+          <td>
+            <button @click="showData(block)">Show Data</button>
+          </td>
+
+          <!-- <table id="data">
             <tr>
               <td v-for="(data, index) in block.getData()" :key="index">
                 {{ data.toString(16) }}
               </td>
             </tr>
-          </table>
+          </table> -->
           <!-- <td>{{ block.getData()?.map((data) => data.toString(16)) }}</td> -->
         </tr>
       </tbody>
@@ -57,7 +67,7 @@ const props = defineProps<{
 table {
   border-collapse: separate;
   border-spacing: 0;
-  min-width: 350px;
+  width: 100%;
 }
 table tr th,
 table tr td {

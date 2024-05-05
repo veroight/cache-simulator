@@ -64,6 +64,11 @@ const update = () => {
     return
   }
 
+  if (blockNumber.value % associativity.value !== 0) {
+    alert('Invalid properties')
+    return
+  }
+
   emit('properties', props)
 }
 </script>
