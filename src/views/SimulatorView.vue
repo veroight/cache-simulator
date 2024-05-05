@@ -123,7 +123,10 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
       </button>
       <!-- <button @click="() => state.simulator?.nextInstruction()">Next instruction</button> -->
 
-      <!-- <AdressVisualizer :address="state.simulator.getCurrentInstruction()[0].getAddress()" /> -->
+      <AdressVisualizer
+        :address="state.simulator.getCurrentInstruction()[0].getAddress()"
+        style="margin-top: 20px"
+      />
     </div>
     <div class="div2" v-if="state.simulator">
       <Cache :cache="state.simulator.getCache() as CacheL1" />
