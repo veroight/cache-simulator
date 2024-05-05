@@ -115,6 +115,7 @@ class CacheL1 {
         blocks[i].setAddress(address)
         blocks[i].setData(data)
         blocks[i].setValid(true)
+        blocks[i].setLastAccess()
         break
       }
     }
@@ -125,6 +126,7 @@ class CacheL1 {
       blocks[indexToReplace].setAddress(address)
       blocks[indexToReplace].setData(data)
       blocks[indexToReplace].setValid(true)
+      blocks[indexToReplace].setLastAccess()
     }
 
     return true
