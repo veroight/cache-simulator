@@ -14,41 +14,7 @@ import Statistics from '@/components/Statistics.vue'
 import Properties from '@/components/Properties.vue'
 import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
 
-// const addressWidth = 6
-
-// const nBlocksCache = 2 ** 3
-
-// const blockSize = 2 ** 2
-
-// const cacheL1 = reactive(
-//   new CacheL1(
-//     32,
-//     new WriteAllocate(),
-//     new WriteAllocate(),x
-//     new Random([0.11, 0.03, 0.55]),
-//     Associativity.TWO_WAY,
-//     nBlocksCache,
-//     2 ** 4,
-//     addressWidth
-//   )
-// )
-// const ram = reactive(new MainMemory(2 ** 4, 2 ** 4, blockSize, addressWidth))
-
-// const nBitsOffset = Math.log2(blockSize)
-// const nSets = nBlocksCache / 2
-// const nBitsIndex = Math.log2(nSets)
-
 let properties = ref(new PropertiesDTO(8, 8, 8, 0, 2, 'LRU', 'WriteAllocate', 'WriteAllocate'))
-
-// console.log('nBitsTag', addressWidth - nBitsOffset - nBitsIndex)
-// console.log('nBitsIndex', nBitsIndex)
-// console.log('nBitsOffset', nBitsOffset)
-
-// console.log('address', a.getAddress().toString(2).padStart(addressWidth, '0'))
-// console.log('tag', a.getTag())
-// console.log('index', a.getIndex())
-// console.log('blockaddress', a.getBlockAddress())
-// console.log('offset', a.getOffset())
 
 const state = reactive({
   simulator: null as Simulator | null
@@ -80,21 +46,6 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
 
   state.simulator = new Simulator(instructions, propertiesDto)
 }
-
-// setTimeout(() => {
-//   cacheL1.setBlock(new Address(0b00000000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
-// }, 2000)
-// setTimeout(() => {
-//   cacheL1.setBlock(new Address(0b00110000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
-// }, 4000)
-
-// setTimeout(() => {
-//   cacheL1.setBlock(new Address(0b00111000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
-// }, 5000)
-
-// setTimeout(() => {
-//   cacheL1.setBlock(new Address(0b00001000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
-// }, 6000)
 </script>
 
 <template>
