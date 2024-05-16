@@ -84,7 +84,7 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
     </div>
     <div class="div3" v-if="state.simulator">
       <Ram
-        :nBitsOffset="properties.getBlockSize()"
+        :nBitsOffset="properties.getOffsetBits()"
         :addressWidth="properties.getAddressSize()"
         :blocks="state.simulator.getMainMemory().getBlocks()"
       />
