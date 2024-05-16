@@ -13,6 +13,7 @@ import Instructions from '@/components/Instructions.vue'
 import Statistics from '@/components/Statistics.vue'
 import Properties from '@/components/Properties.vue'
 import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
+import { PlayIcon } from '@heroicons/vue/24/outline'
 
 let properties = ref(new PropertiesDTO(8, 8, 8, 0, 2, 'LRU', 'WriteAllocate', 'WriteAllocate'))
 
@@ -69,15 +70,18 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
             state.simulator?.nextInstruction()
           }
         "
+        type="button"
+        class="inline-flex items-center gap-x-1.5 rounded-md bg-indigo-600 px-2.5 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
       >
+        <PlayIcon class="-ml-0.5 h-5 w-5" aria-hidden="true" />
         run current instruction
       </button>
       <!-- <button @click="() => state.simulator?.nextInstruction()">Next instruction</button> -->
 
-      <AdressVisualizer
+      <!-- <AdressVisualizer
         :address="state.simulator.getCurrentInstruction()[0].getAddress()"
         style="margin-top: 20px"
-      />
+      /> -->
     </div>
     <div class="div2" v-if="state.simulator">
       <Cache :cache="state.simulator.getCache() as CacheL1" />
@@ -89,11 +93,12 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
         :blocks="state.simulator.getMainMemory().getBlocks()"
       />
     </div>
-    <div class="div4">
-      <Properties @properties="handleProperties" />
-    </div>
-    <div class="div5" v-if="state.simulator">
+
+    <div class="div4" v-if="state.simulator">
       <Statistics :statistics="state.simulator.getStatistics()" />
+    </div>
+    <div class="div5" v-if="!state.simulator">
+      <Properties @properties="handleProperties" />
     </div>
   </div>
 </template>
