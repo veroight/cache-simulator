@@ -14,7 +14,7 @@ const showData = (block: CacheBlock) => {
   <h1 class="text-xl font-bold">Cache</h1>
 
   <div id="cache">
-    <table class="min-w-full border-separate border-spacing-0">
+    <table class="min-w-full border-spacing-0">
       <thead>
         <tr>
           <th
@@ -132,14 +132,15 @@ const showData = (block: CacheBlock) => {
 <style scoped>
 #cache {
   height: 320px;
-  overflow-y: auto;
+  overflow-y: scroll;
+  overflow-x: hidden;
 }
 
 table tr th,
 table tr td {
   border-right: 1px solid #bbb;
   border-bottom: 1px solid #bbb;
-  padding: 5px;
+  padding: 9px;
 }
 table tr th:first-child,
 table tr td:first-child {
@@ -150,23 +151,5 @@ table tr th {
   background: #e0e0e061;
   border-top: 1px solid #bbb;
   text-align: left;
-}
-
-/* Estilizando a barra de rolagem para todos os elementos e para o viewport */
-::-webkit-scrollbar {
-  width: 12px; /* largura da barra de rolagem vertical */
-  height: 12px; /* altura da barra de rolagem horizontal */
-}
-
-::-webkit-scrollbar-track {
-  background-color: #f1f1f1; /* cor de fundo da trilha da barra de rolagem */
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: #888; /* cor da barra de rolagem */
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: #555; /* cor da barra de rolagem ao passar o mouse */
 }
 </style>

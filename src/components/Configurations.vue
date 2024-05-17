@@ -1,0 +1,114 @@
+<script setup lang="ts">
+import Stepper from 'primevue/stepper'
+import StepperPanel from 'primevue/stepperpanel'
+import Button from 'primevue/button'
+import Properties from './Properties.vue'
+import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
+import { ref } from 'vue'
+
+const properties = ref(null as PropertiesDTO | null)
+
+const emit = defineEmits(['success'])
+
+const handleProperties = (nextCallback: any) => {
+  return (propertiesDto: PropertiesDTO) => {
+    properties.value = propertiesDto
+    nextCallback()
+  }
+}
+
+const handleSuccess = () => {
+  emit('success', properties.value)
+}
+</script>
+
+<template>
+  <h1 class="text-2xl font-bold text-center">Configurações</h1>
+
+  <div class="flex justify-center">
+    <div class="w-1/2">
+      <Stepper>
+        <StepperPanel header="Parameters">
+          <template #content="{ nextCallback }">
+            <div class="flex flex-col h-[12rem]">
+              <div
+                class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium"
+              >
+                <Properties @properties="(() => handleProperties(nextCallback))()" />
+              </div>
+            </div>
+            <!-- <div class="flex pt-4 justify-end" v-if="properties">
+            <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="nextCallback" />
+          </div> -->
+          </template>
+        </StepperPanel>
+        <StepperPanel header="Explicação">
+          <template #content="{ prevCallback, nextCallback }">
+            <div class="flex flex-col h-[12rem]">
+              <div
+                class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium"
+              >
+                <div class="">
+                  Como o endereço possui {{ properties?.getAddressSize() }} bits, temos então:
+                  <ul class="list-disc list-inside">
+                    <li>{{ properties?.getOffsetBits() }} bits para o offset</li>
+                    <li>{{ properties?.getIndexBits() }} bits para o índice</li>
+                    <li>{{ properties?.getTagBits() }} bits para a tag</li>
+                    <!-- tamanho da cache -->
+                    <li>
+                      tamanho da cache: {{ properties?.getCacheSize() }} Bytes ({{
+                        properties?.getBlockNumber()
+                      }}
+                      <span>blocos *</span> {{ properties?.getBlockSize() }}B)
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="flex pt-4 justify-between">
+              <Button
+                label="Back"
+                severity="secondary"
+                icon="pi pi-arrow-left"
+                @click="prevCallback"
+              />
+              <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="nextCallback" />
+            </div>
+          </template>
+        </StepperPanel>
+        <StepperPanel header="Acessos">
+          <template #content="{ prevCallback }">
+            <div class="flex flex-col h-[12rem]">
+              <div
+                class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium"
+              >
+                <h1>Configurar acessos(todo)</h1>
+              </div>
+            </div>
+            <div class="flex pt-4 justify-between">
+              <Button
+                label="Back"
+                severity="secondary"
+                icon="pi pi-arrow-left"
+                @click="prevCallback"
+              />
+              <Button
+                v-if="properties"
+                label="Finish"
+                icon="pi pi-arrow-right"
+                iconPos="right"
+                @click="handleSuccess"
+              />
+            </div>
+          </template>
+        </StepperPanel>
+      </Stepper>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.p-stepper {
+  flex-basis: 50rem;
+}
+</style>

@@ -2,7 +2,6 @@ class PropertiesDTO {
   private addressSize: number
   private blockSize: number
   private blockNumber: number
-  private cacheSize: number
   private associativity: number
   private replacementPolicy: string
   private writeHitPolicy: string
@@ -12,7 +11,6 @@ class PropertiesDTO {
     addressSize: number,
     blockSize: number,
     blockNumber: number,
-    cacheSize: number,
     associativity: number,
     replacementPolicy: string,
     writeHitPolicy: string,
@@ -21,7 +19,6 @@ class PropertiesDTO {
     this.addressSize = addressSize
     this.blockSize = blockSize
     this.blockNumber = blockNumber
-    this.cacheSize = cacheSize
     this.associativity = associativity
     this.replacementPolicy = replacementPolicy
     this.writeHitPolicy = writeHitPolicy
@@ -41,7 +38,7 @@ class PropertiesDTO {
   }
 
   getCacheSize() {
-    return this.cacheSize
+    return this.blockNumber * this.blockSize
   }
 
   getAssociativity() {

@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import { MemoryBlock } from '@/domain/MainMemory'
 import { MagnifyingGlassCircleIcon } from '@heroicons/vue/24/outline'
+import { ref, computed } from 'vue'
+import VirtualScroller from 'primevue/virtualscroller'
+import DataTable from 'primevue/datatable'
+import Column from 'primevue/column'
 
 const props = defineProps<{
   blocks: MemoryBlock[]
@@ -11,11 +15,19 @@ const props = defineProps<{
 const showData = (block: MemoryBlock) => {
   alert(block.getData()?.map((data) => data.toString(16)))
 }
+
+const blockAddress = (block: MemoryBlock) => {
+  return block
+    .getAddress()
+    ?.getBlockAddress()
+    .toString(2)
+    .padStart(props.addressWidth - props.nBitsOffset, '0')
+}
 </script>
 
 <template>
   <!-- tabela de blocos -->
-  <h1 class="text-xl font-bold">Memory</h1>
+  <!-- <h1 class="text-xl font-bold">Memory</h1>
 
   <div id="memory">
     <table class="min-w-full border-separate border-spacing-0">
@@ -60,19 +72,46 @@ const showData = (block: MemoryBlock) => {
       </tbody>
     </table>
   </div>
+  -->
+  <div id="memory">
+    <h1 class="text-xl font-bold">Memory</h1>
+
+    <DataTable
+      scrollable
+      :value="props.blocks"
+      showGridlines
+      scrollHeight="320px"
+      resizableColumns
+      columnResizeMode="fit"
+      :virtualScrollerOptions="{ itemSize: 40 }"
+    >
+      <Column field="id" header="Block" :style="{ width: '50%' }">
+        <template #body="slotProps">
+          <span>{{ blockAddress(slotProps.data) }}</span>
+        </template>
+      </Column>
+      <Column header="Data" :style="{ width: '50%' }">
+        <template #body="slotProps">
+          <button @click="showData(slotProps.data)" class="inline-flex">
+            <span><MagnifyingGlassCircleIcon class="h-5 w-5" /></span>
+            View
+          </button>
+        </template>
+      </Column>
+    </DataTable>
+  </div>
 </template>
 
 <style scoped>
 #memory {
-  height: 320px;
-  overflow-y: auto;
+  margin-left: 50px;
 }
 
 table tr th,
 table tr td {
   border-right: 1px solid #bbb;
   border-bottom: 1px solid #bbb;
-  padding: 5px;
+  padding: 1px;
 }
 table tr th:first-child,
 table tr td:first-child {
@@ -85,20 +124,20 @@ table tr th {
 }
 
 /* Estilizando a barra de rolagem para todos os elementos e para o viewport */
-::-webkit-scrollbar {
+table::-webkit-scrollbar {
   width: 12px; /* largura da barra de rolagem vertical */
   height: 12px; /* altura da barra de rolagem horizontal */
 }
 
-::-webkit-scrollbar-track {
+table::-webkit-scrollbar-track {
   background-color: #f1f1f1; /* cor de fundo da trilha da barra de rolagem */
 }
 
-::-webkit-scrollbar-thumb {
+table::-webkit-scrollbar-thumb {
   background-color: #888; /* cor da barra de rolagem */
 }
 
-::-webkit-scrollbar-thumb:hover {
+table::-webkit-scrollbar-thumb:hover {
   background-color: #555; /* cor da barra de rolagem ao passar o mouse */
 }
 </style>

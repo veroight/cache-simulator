@@ -9,6 +9,8 @@ import Ram from '@/components/Ram.vue'
 import { Operation } from '@/domain/Instruction'
 import NextInstruction from '@/components/NextInstruction.vue'
 import AdressVisualizer from '@/components/AdressVisualizer.vue'
+import Configurations from '@/components/Configurations.vue'
+import Header from '@/components/Header.vue'
 import Instructions from '@/components/Instructions.vue'
 import Statistics from '@/components/Statistics.vue'
 import Properties from '@/components/Properties.vue'
@@ -20,6 +22,15 @@ let properties = ref(new PropertiesDTO(8, 8, 8, 0, 2, 'LRU', 'WriteAllocate', 'W
 const state = reactive({
   simulator: null as Simulator | null
 })
+
+const handleSuccess = (propertiesDto: PropertiesDTO) => {
+  handleProperties(propertiesDto)
+}
+
+const handleRestartSimulator = () => {
+  console.log('handleRestartSimulator')
+  state.simulator = null
+}
 
 const handleProperties = (propertiesDto: PropertiesDTO) => {
   console.log('handleProperties', propertiesDto)
@@ -50,13 +61,16 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
 </script>
 
 <template>
+  <Header @restartSimulator="handleRestartSimulator" v-if="state.simulator" />
+
+  <Configurations v-if="!state.simulator" @success="handleSuccess" />
+
   <div class="parent">
     <div class="div1" v-if="state.simulator">
       <!-- <NextInstruction
         :addressWidth="properties.getAddressSize()"
         :instruction="state.simulator.getCurrentInstruction()"
       /> -->
-
       <Instructions
         :instructions="state.simulator.getInstructions()"
         :addressWidth="properties.getAddressSize()"
@@ -77,11 +91,6 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
         run current instruction
       </button>
       <!-- <button @click="() => state.simulator?.nextInstruction()">Next instruction</button> -->
-
-      <!-- <AdressVisualizer
-        :address="state.simulator.getCurrentInstruction()[0].getAddress()"
-        style="margin-top: 20px"
-      /> -->
     </div>
     <div class="div2" v-if="state.simulator">
       <Cache :cache="state.simulator.getCache() as CacheL1" />
@@ -97,15 +106,18 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
     <div class="div4" v-if="state.simulator">
       <Statistics :statistics="state.simulator.getStatistics()" />
     </div>
-    <div class="div5" v-if="!state.simulator">
-      <Properties @properties="handleProperties" />
+    <div class="div5" v-if="state.simulator">
+      <AdressVisualizer
+        :address="state.simulator.getCurrentInstruction()[0].getAddress()"
+        style="margin-top: 20px"
+      />
     </div>
   </div>
 </template>
 
 <style scoped>
 .parent {
-  height: 100vh;
+  max-height: 100vh;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   grid-template-rows: repeat(4, 1fr);
