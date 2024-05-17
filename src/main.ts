@@ -5,13 +5,15 @@ import App from './App.vue'
 import router from './router'
 
 import PrimeVue from 'primevue/config'
-import Lara from '@/aura'
+
+// @ts-ignore
+import Aura from '@/presets/aura'
 
 const app = createApp(App)
 
 app.use(PrimeVue, {
   unstyled: true,
-  pt: Lara
+  pt: Aura
 })
 
 app.use(router)
