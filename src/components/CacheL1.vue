@@ -133,7 +133,7 @@ const showData = (block: CacheBlock) => {
 #cache {
   height: 320px;
   overflow-y: scroll;
-  overflow-x: hidden;
+  overflow-x: scroll;
 }
 
 table tr th,
