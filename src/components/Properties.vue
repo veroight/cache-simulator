@@ -2,17 +2,10 @@
 <script setup lang="ts">
 import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
 import { ref } from 'vue'
-
-const addressSize = ref(6)
-const blockSize = ref(8)
-const blockNumber = ref(8)
-const cacheSize = ref(0)
-const associativity = ref(2)
-const replacement = ref('FIFO')
-const writeHit = ref('WriteBack')
-const writeMiss = ref('WriteAllocate')
-
-const emit = defineEmits(['properties'])
+import InputNumber from 'primevue/inputnumber'
+import FloatLabel from 'primevue/floatlabel'
+import Dropdown from 'primevue/dropdown'
+import Button from 'primevue/button'
 
 const blockSizeOptions = [
   { value: 1, text: '1 bytes' },
@@ -32,14 +25,23 @@ const blockNumberOptions = [
   { value: 32, text: '32 blocks' }
 ]
 
+const addressSize = ref(6)
+const blockSize = ref(blockSizeOptions[3])
+const blockNumber = ref(blockNumberOptions[3])
+const associativity = ref(2)
+const replacement = ref('FIFO')
+const writeHit = ref('WriteBack')
+const writeMiss = ref('WriteAllocate')
+
+const emit = defineEmits(['properties'])
+
 //todo usar enum para associativity
 
 const update = () => {
   const props = new PropertiesDTO(
     addressSize.value,
-    blockSize.value,
-    blockNumber.value,
-    cacheSize.value,
+    blockSize.value.value,
+    blockNumber.value.value,
     associativity.value,
     replacement.value,
     writeHit.value,
@@ -50,8 +52,8 @@ const update = () => {
   // validate properties
   //calculate tag, index, offset
 
-  const nBitsOffset = Math.log2(blockSize.value)
-  const nSets = blockNumber.value / associativity.value
+  const nBitsOffset = Math.log2(blockSize.value.value)
+  const nSets = blockNumber.value.value / associativity.value
   const nBitsIndex = Math.log2(nSets)
   const nBitsTag = addressSize.value - nBitsOffset - nBitsIndex
 
@@ -64,98 +66,80 @@ const update = () => {
     return
   }
 
-  if (blockNumber.value % associativity.value !== 0) {
+  if (blockNumber.value.value % associativity.value !== 0) {
     alert('Invalid properties')
     return
   }
+
+  console.log('aqui')
 
   emit('properties', props)
 }
 </script>
 <template>
   <div class="props">
-    <table>
-      <tbody>
-        <tr>
-          <th>Address Width:</th>
-          <td>
-            <input type="text" v-model="addressSize" />
-          </td>
-        </tr>
-        <tr>
-          <th>Block Size:</th>
-          <td>
-            <select v-model="blockSize">
-              <option v-for="option in blockSizeOptions" :key="option.value" :value="option.value">
-                {{ option.text }}
-              </option>
-            </select>
-          </td>
-        </tr>
-        <tr>
-          <th>Block Number:</th>
-          <td>
-            <select v-model="blockNumber">
-              <option
-                v-for="option in blockNumberOptions"
-                :key="option.value"
-                :value="option.value"
-              >
-                {{ option.text }}
-              </option>
-            </select>
-          </td>
-        </tr>
-        <!-- <tr>
-        <th>Cache Size:</th>
-        <td>
-          <input type="text" v-model="cacheSize" />
-        </td>
-      </tr> -->
-        <tr>
-          <th>Associativity:</th>
-          <td>
-            <input type="radio" id="one" name="associativity" value="1" v-model="associativity" />
-            <label for="one">1</label>
-            <input type="radio" id="two" name="associativity" value="2" v-model="associativity" />
-            <label for="two">2</label>
-            <input type="radio" id="four" name="associativity" value="4" v-model="associativity" />
-            <label for="four">4</label>
-            <input type="radio" id="eight" name="associativity" value="8" v-model="associativity" />
-            <label for="eight">8-way</label>
-          </td>
-        </tr>
-        <tr>
-          <th>Replacement:</th>
-          <td>
-            <select v-model="replacement">
-              <option value="LRU">LRU</option>
-              <option value="FIFO">FIFO</option>
-              <option value="Random">Random</option>
-            </select>
-          </td>
-        </tr>
-        <tr>
-          <th>Write Hit:</th>
-          <td>
-            <select v-model="writeHit">
-              <option value="WriteBack">Write back</option>
-              <option value="WriteThrough">Write through</option>
-            </select>
-          </td>
-        </tr>
-        <tr>
-          <th>Write Miss:</th>
-          <td>
-            <select v-model="writeMiss">
-              <option value="WriteAllocate">Write-allocate</option>
-              <option value="WriteNoAllocate">No Write-allocate</option>
-            </select>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-    <button @click="update()">Reset</button>
+    <div class="flex flex-col gap-2">
+      <label for="username">Address Width:</label>
+      <InputNumber v-model="addressSize" inputId="integeronly" :min="1" :max="20" />
+
+      <!-- <small id="username-help">Enter your username to reset your password.</small> -->
+    </div>
+    <div class="flex flex-col gap-2">
+      <label for="username">Block Size:</label>
+      <Dropdown
+        v-model="blockSize"
+        :options="blockSizeOptions"
+        optionLabel="text"
+        placeholder="Select a City"
+      />
+      <!-- <small id="username-help">Enter your username to reset your password.</small> -->
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="username">Block Number:</label>
+      <Dropdown
+        v-model="blockNumber"
+        :options="blockNumberOptions"
+        optionLabel="text"
+        placeholder="Select a City"
+      />
+      <!-- <small id="username-help">Enter your username to reset your password.</small> -->
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="username">Associativity:</label>
+      <div class="flex gap-2">
+        <input type="radio" id="one" name="associativity" value="1" v-model="associativity" />
+        <label for="one">1</label>
+        <input type="radio" id="two" name="associativity" value="2" v-model="associativity" />
+        <label for="two">2</label>
+        <input type="radio" id="four" name="associativity" value="4" v-model="associativity" />
+        <label for="four">4</label>
+        <input type="radio" id="eight" name="associativity" value="8" v-model="associativity" />
+        <label for="eight">8-way</label>
+      </div>
+      <!-- <small id="username-help">Enter your username to reset your password.</small> -->
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="username">Replacement:</label>
+      <Dropdown v-model="replacement" :options="['LRU', 'FIFO', 'Random']" />
+      <!-- <small id="username-help">Enter your username to reset your password.</small> -->
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="username">Write Hit:</label>
+      <Dropdown v-model="writeHit" :options="['WriteBack', 'WriteThrough']" />
+      <!-- <small id="username-help">Enter your username to reset your password.</small> -->
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="username">Write Miss:</label>
+      <Dropdown v-model="writeMiss" :options="['WriteAllocate', 'WriteNoAllocate']" />
+      <!-- <small id="username-help">Enter your username to reset your password.</small> -->
+    </div>
+
+    <Button @click="update()" label="Confirm" class="mt-2" />
   </div>
 </template>
 <style scoped>

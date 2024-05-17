@@ -15,10 +15,6 @@ class Simulator {
   private statistics: Statistics
 
   constructor(instructions: Instruction[], properties: PropertiesDTO) {
-    const nBitsOffset = Math.log2(properties.getBlockSize())
-    const nSets = properties.getBlockNumber() / 2
-    const nBitsIndex = Math.log2(nSets)
-
     const cacheL1 = new CacheL1(
       // properties.getCacheSize(),
       properties.getBlockNumber() * properties.getBlockSize(),
@@ -32,7 +28,7 @@ class Simulator {
     )
 
     //last block in memory is equal to all 1s in tag and index
-    const blockAdressBits = properties.getAddressSize() - nBitsOffset
+    const blockAdressBits = properties.getAddressSize() - properties.getOffsetBits()
 
     const ram = new MainMemory(
       2 ** blockAdressBits,

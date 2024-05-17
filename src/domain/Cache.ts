@@ -96,6 +96,7 @@ class CacheL1 {
     return null
   }
 
+  //depois de alterar o bloco, atualiza o lastAccess
   setBlock(address: Address, data: number[] | [string, string]): Boolean {
     const index = address.getIndex()
     const tag = address.getTag()

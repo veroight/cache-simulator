@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
+import Header from '@/components/Header.vue'
 </script>
 
 <template>
@@ -14,11 +15,17 @@ import { RouterLink, RouterView } from 'vue-router'
       </nav>
     </div>
   </header> -->
-  <RouterView />
+  <div class="page">
+    <RouterView />
+  </div>
 </template>
 
 <style scoped>
-header {
+.page {
+  height: 100vh;
+  max-height: 100vh;
+}
+/* header {
   line-height: 1.5;
   max-height: 100vh;
 }
@@ -51,9 +58,9 @@ nav a {
 
 nav a:first-of-type {
   border: 0;
-}
+} */
 
-@media (min-width: 1024px) {
+/* @media (min-width: 1024px) {
   header {
     display: flex;
     place-items: center;
@@ -77,6 +84,5 @@ nav a:first-of-type {
 
     padding: 1rem 0;
     margin-top: 1rem;
-  }
-}
+  } */
 </style>
