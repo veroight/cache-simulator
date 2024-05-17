@@ -17,7 +17,7 @@ import Properties from '@/components/Properties.vue'
 import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
 import { PlayIcon } from '@heroicons/vue/24/outline'
 
-let properties = ref(new PropertiesDTO(8, 8, 8, 0, 2, 'LRU', 'WriteAllocate', 'WriteAllocate'))
+let properties = ref(null as PropertiesDTO | null)
 
 const state = reactive({
   simulator: null as Simulator | null
@@ -72,6 +72,7 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
         :instruction="state.simulator.getCurrentInstruction()"
       /> -->
       <Instructions
+        v-if="properties"
         :instructions="state.simulator.getInstructions()"
         :addressWidth="properties.getAddressSize()"
         :currentInstructionIndex="state.simulator.getCurrentInstructionIndex()"
@@ -95,7 +96,7 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
     <div class="div2" v-if="state.simulator">
       <Cache :cache="state.simulator.getCache() as CacheL1" />
     </div>
-    <div class="div3" v-if="state.simulator">
+    <div class="div3" v-if="state.simulator && properties">
       <Ram
         :nBitsOffset="properties.getOffsetBits()"
         :addressWidth="properties.getAddressSize()"
