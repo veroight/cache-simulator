@@ -23,12 +23,12 @@ const handleSuccess = () => {
 </script>
 
 <template>
-  <h1 class="text-2xl font-bold text-center">Configurações</h1>
+  <h1 class="text-2xl font-bold text-center">{{ $t('configs.title') }}</h1>
 
   <div class="flex justify-center">
     <div class="w-1/2">
       <Stepper>
-        <StepperPanel header="Parameters">
+        <StepperPanel :header="$t('configs.parameters')">
           <template #content="{ nextCallback }">
             <div class="flex flex-col h-[12rem]">
               <div
@@ -42,7 +42,7 @@ const handleSuccess = () => {
           </div> -->
           </template>
         </StepperPanel>
-        <StepperPanel header="Explicação">
+        <StepperPanel :header="$t('configs.explainer')">
           <template #content="{ prevCallback, nextCallback }">
             <div class="flex flex-col h-[12rem]">
               <div
@@ -67,16 +67,21 @@ const handleSuccess = () => {
             </div>
             <div class="flex pt-4 justify-between">
               <Button
-                label="Back"
+                :label="$t('global.btn_back')"
                 severity="secondary"
                 icon="pi pi-arrow-left"
                 @click="prevCallback"
               />
-              <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="nextCallback" />
+              <Button
+                :label="$t('global.btn_next')"
+                icon="pi pi-arrow-right"
+                iconPos="right"
+                @click="nextCallback"
+              />
             </div>
           </template>
         </StepperPanel>
-        <StepperPanel header="Acessos">
+        <StepperPanel :header="$t('configs.accesses')">
           <template #content="{ prevCallback }">
             <div class="flex flex-col h-[12rem]">
               <div
@@ -87,14 +92,14 @@ const handleSuccess = () => {
             </div>
             <div class="flex pt-4 justify-between">
               <Button
-                label="Back"
+                :label="$t('global.btn_back')"
                 severity="secondary"
                 icon="pi pi-arrow-left"
                 @click="prevCallback"
               />
               <Button
                 v-if="properties"
-                label="Finish"
+                :label="$t('global.btn_finish')"
                 icon="pi pi-arrow-right"
                 iconPos="right"
                 @click="handleSuccess"

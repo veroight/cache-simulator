@@ -10,14 +10,14 @@ const props = defineProps<{
 
 <template>
   <div>
-    <h2>Instructions</h2>
+    <h2>{{ $t('instructions.title') }}</h2>
     <table>
       <thead>
         <tr>
-          <th>Access</th>
-          <th>Address</th>
-          <th>Instruction</th>
-          <th>Result</th>
+          <th>{{ $t('instructions.header_access') }}</th>
+          <th>{{ $t('instructions.header_address') }}</th>
+          <th>{{ $t('instructions.header_instruction') }}</th>
+          <th>{{ $t('instructions.header_result') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -32,8 +32,12 @@ const props = defineProps<{
               instruction.getAddress().getAddress().toString(2).padStart(props.addressWidth, '0')
             }}
           </td>
-          <td>{{ instruction.getOperation() }}</td>
-          <td>{{ instruction.getResult() || '?' }}</td>
+          <td>
+            {{ $t(`operation.${instruction.getOperation()}`) }}
+          </td>
+          <td>
+            {{ instruction.getResult() != null ? $t(`result.${instruction.getResult()}`) : '?' }}
+          </td>
         </tr>
       </tbody>
     </table>

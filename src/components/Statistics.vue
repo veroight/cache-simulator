@@ -8,14 +8,14 @@ const props = defineProps<{
 
 <template>
   <div class="stats">
-    <h2>Statistics</h2>
+    <h2>{{ $t('statistics.title') }}</h2>
     <table>
       <thead>
         <tr>
-          <th>Cache Hits</th>
-          <th>Cache Misses</th>
-          <th>Hit Rate</th>
-          <th>Miss Rate</th>
+          <th>{{ $t('statistics.header_hit') }}</th>
+          <th>{{ $t('statistics.header_miss') }}</th>
+          <th>{{ $t('statistics.header_hit_rate') }}</th>
+          <th>{{ $t('statistics.header_miss_rate') }}</th>
         </tr>
       </thead>
       <tbody>

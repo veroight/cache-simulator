@@ -1,0 +1,67 @@
+{
+  "global": {
+    "btn_confirm": "Confirm",
+    "btn_next": "Next",
+    "btn_back": "Previous",
+    "btn_finish": "Finish",
+    "btn_view": "View"
+  },
+  "operation": {
+    "READ": "Read",
+    "WRITE": "Write",
+    "DMA": "DMA"
+  },
+  "result": {
+    "HIT": "Hit",
+    "MISS": "Miss"
+  },
+  "configs": {
+    "title": "Configurations",
+    "parameters": "Parameters",
+    "explainer": "Explanation",
+    "accesses": "Accesses"
+  },
+  "property": {
+    "address_width": "Address Width",
+    "block_size": "Block Size",
+    "num_blocks": "Number of Blocks",
+    "associativity": "Associativity",
+    "replacement_policy": "Replacement Policy",
+    "write_hit": "Write Hit",
+    "write_miss": "Write Miss",
+    "write_back": "Write Back",
+    "write_through": "Write Through",
+    "write_allocate": "Write Allocate",
+    "write_no_allocate": "Write No Allocate"
+  },
+  "instructions": {
+    "title": "Instructions",
+    "header_access": "Access",
+    "header_address": "Address",
+    "header_instruction": "Instruction",
+    "header_result": "Result",
+    "btn_run_instruction": "Run current instruction"
+  },
+  "cache": {
+    "title": "Cache",
+    "header_set": "Set",
+    "header_data": "Data",
+    "header_access": "Accesses",
+    "header_pos": "Pos",
+    "header_valid": "Valid",
+    "header_dirty": "Dirty",
+    "header_tag": "Tag"
+  },
+  "ram": {
+    "title": "Memory",
+    "header_block": "Block",
+    "header_data": "Data"
+  },
+  "statistics": {
+    "title": "Statistics",
+    "header_hit": "Cache Hits",
+    "header_miss": "Cache Misses",
+    "header_hit_rate": "Hit Rate",
+    "header_miss_rate": "Miss Rate"
+  }
+}

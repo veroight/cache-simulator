@@ -6,6 +6,9 @@ import InputNumber from 'primevue/inputnumber'
 import FloatLabel from 'primevue/floatlabel'
 import Dropdown from 'primevue/dropdown'
 import Button from 'primevue/button'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const blockSizeOptions = [
   { value: 1, text: '1 bytes' },
@@ -24,6 +27,16 @@ const blockNumberOptions = [
   { value: 16, text: '16 blocks' },
   { value: 32, text: '32 blocks' }
 ]
+
+const writeHitOptions = ref([
+  { text: t('property.write_back'), value: 'WriteBack' },
+  { text: t('property.write_through'), value: 'WriteThrough' }
+])
+
+const writeMissOptions = ref([
+  { text: t('property.write_allocate'), value: 'WriteAllocate' },
+  { text: t('property.write_no_allocate'), value: 'WriteNoAllocate' }
+])
 
 const addressSize = ref(6)
 const blockSize = ref(blockSizeOptions[3])
@@ -79,13 +92,13 @@ const update = () => {
 <template>
   <div class="props">
     <div class="flex flex-col gap-2">
-      <label for="username">Address Width:</label>
+      <label for="username">{{ $t('property.address_width') }}:</label>
       <InputNumber v-model="addressSize" inputId="integeronly" :min="1" :max="20" />
 
       <!-- <small id="username-help">Enter your username to reset your password.</small> -->
     </div>
     <div class="flex flex-col gap-2">
-      <label for="username">Block Size:</label>
+      <label for="username">{{ $t('property.block_size') }}:</label>
       <Dropdown
         v-model="blockSize"
         :options="blockSizeOptions"
@@ -96,7 +109,7 @@ const update = () => {
     </div>
 
     <div class="flex flex-col gap-2">
-      <label for="username">Block Number:</label>
+      <label for="username">{{ $t('property.num_blocks') }}:</label>
       <Dropdown
         v-model="blockNumber"
         :options="blockNumberOptions"
@@ -107,7 +120,7 @@ const update = () => {
     </div>
 
     <div class="flex flex-col gap-2">
-      <label for="username">Associativity:</label>
+      <label for="username">{{ $t('property.associativity') }}:</label>
       <div class="flex gap-2">
         <input type="radio" id="one" name="associativity" value="1" v-model="associativity" />
         <label for="one">1</label>
@@ -122,24 +135,34 @@ const update = () => {
     </div>
 
     <div class="flex flex-col gap-2">
-      <label for="username">Replacement:</label>
+      <label for="username">{{ $t('property.replacement_policy') }}:</label>
       <Dropdown v-model="replacement" :options="['LRU', 'FIFO', 'Random']" />
       <!-- <small id="username-help">Enter your username to reset your password.</small> -->
     </div>
 
     <div class="flex flex-col gap-2">
-      <label for="username">Write Hit:</label>
-      <Dropdown v-model="writeHit" :options="['WriteBack', 'WriteThrough']" />
+      <label for="username">{{ $t('property.write_hit') }}:</label>
+      <Dropdown
+        v-model="writeHit"
+        :options="writeHitOptions"
+        optionLabel="text"
+        optionValue="value"
+      />
       <!-- <small id="username-help">Enter your username to reset your password.</small> -->
     </div>
 
     <div class="flex flex-col gap-2">
-      <label for="username">Write Miss:</label>
-      <Dropdown v-model="writeMiss" :options="['WriteAllocate', 'WriteNoAllocate']" />
+      <label for="username">{{ $t('property.write_miss') }}:</label>
+      <Dropdown
+        v-model="writeMiss"
+        :options="writeMissOptions"
+        optionLabel="text"
+        optionValue="value"
+      />
       <!-- <small id="username-help">Enter your username to reset your password.</small> -->
     </div>
 
-    <Button @click="update()" label="Confirm" class="mt-2" />
+    <Button @click="update()" :label="t('global.btn_confirm')" class="mt-2" />
   </div>
 </template>
 <style scoped>
