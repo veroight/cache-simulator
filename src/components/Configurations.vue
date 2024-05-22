@@ -6,8 +6,14 @@ import FileUpload from 'primevue/fileupload'
 import Properties from './Properties.vue'
 import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
 import { ref } from 'vue'
+import { PropertiesFile } from '@/domain/JsonFile'
+import { useI18n } from 'vue-i18n'
+
+const { t } = useI18n()
 
 const properties = ref(null as PropertiesDTO | null)
+
+const showProperties = ref(false)
 
 const emit = defineEmits(['success'])
 
@@ -22,45 +28,20 @@ const handleSuccess = () => {
   emit('success', properties.value)
 }
 
-const jsonData = ref(null)
+const handleFileUpload = async (event: any) => {
+  const file = event.files[0]
+  if (!file) {
+    alert(t('error.file_not_found'))
+    return
+  }
 
-const handleFileUpload = (event: any) => {
-  const file = event.target.files[0]
-  if (file && file.type === 'application/json') {
-    const reader = new FileReader()
-    reader.onload = (e: any) => {
-      try {
-        jsonData.value = JSON.parse(e.target.result)
-
-        // TODO: extract the validation to a dedicated function
-        // validate if the json has the correct structure
-        if (!jsonData.value || !jsonData.value.properties) {
-          throw new Error('Invalid JSON structure')
-        }
-
-        // convert the properties object to a PropertiesDTO instance
-        properties.value = new PropertiesDTO(
-          jsonData.value.properties.address_size,
-          jsonData.value.properties.block_size,
-          jsonData.value.properties.num_blocks,
-          jsonData.value.properties.associativity,
-          jsonData.value.properties.replacement,
-          jsonData.value.properties.write_hit,
-          jsonData.value.properties.write_miss
-        )
-
-        console.log('properties', properties.value)
-
-        // jsonData.value.properties = new PropertiesDTO(jsonData.value.properties)
-        alert('File uploaded successfully!')
-      } catch (error) {
-        console.error('Error parsing JSON:', error)
-        jsonData.value = null
-      }
-    }
-    reader.readAsText(file)
-  } else {
-    alert('Please upload a valid JSON file.')
+  try {
+    const propertiesFile = new PropertiesFile()
+    properties.value = await propertiesFile.readFromFile(file)
+    console.log('properties', properties.value)
+    showProperties.value = true
+  } catch (error: any) {
+    alert(t(error.message))
   }
 }
 </script>
@@ -77,27 +58,30 @@ const handleFileUpload = (event: any) => {
               <div
                 class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium"
               >
-                <Properties @properties="(() => handleProperties(nextCallback))()" />
+                <div v-if="showProperties">
+                  <Properties
+                    :fileProperties="properties"
+                    @properties="(() => handleProperties(nextCallback))()"
+                  />
+                </div>
+
+                <div v-if="!showProperties" class="card flex justify-center">
+                  <FileUpload
+                    mode="basic"
+                    name="properties"
+                    accept=".json"
+                    :maxFileSize="1000000"
+                    :chooseLabel="$t('global.btn_upload')"
+                    :auto="true"
+                    @uploader="handleFileUpload"
+                    customUpload
+                  />
+                </div>
               </div>
             </div>
             <!-- <div class="flex pt-4 justify-end" v-if="properties">
             <Button label="Next" icon="pi pi-arrow-right" iconPos="right" @click="nextCallback" />
           </div> -->
-            <!-- <div class="card flex justify-center">
-              <FileUpload
-                mode="basic"
-                name="propertiesFile"
-                accept=".json"
-                label="Escolher arquivo"
-                :maxFileSize="1000000"
-                @upload="onUpload"
-              />
-            </div> -->
-            <div>
-              <h1>Upload a JSON File</h1>
-              <input type="file" @change="handleFileUpload" accept=".json" />
-              <pre v-if="jsonData">{{ jsonData }}</pre>
-            </div>
           </template>
         </StepperPanel>
         <StepperPanel :header="$t('configs.explainer')">

@@ -1,9 +1,8 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <script setup lang="ts">
 import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import InputNumber from 'primevue/inputnumber'
-import FloatLabel from 'primevue/floatlabel'
 import Dropdown from 'primevue/dropdown'
 import Button from 'primevue/button'
 import { useI18n } from 'vue-i18n'
@@ -46,12 +45,18 @@ const replacement = ref('FIFO')
 const writeHit = ref('WriteBack')
 const writeMiss = ref('WriteAllocate')
 
+const props = defineProps<{
+  fileProperties: PropertiesDTO[]
+}>()
+
 const emit = defineEmits(['properties'])
+
+console.log('props', props.fileProperties)
 
 //todo usar enum para associativity
 
 const update = () => {
-  const props = new PropertiesDTO(
+  const properties = new PropertiesDTO(
     addressSize.value,
     blockSize.value.value,
     blockNumber.value.value,
@@ -84,43 +89,44 @@ const update = () => {
     return
   }
 
-  console.log('aqui')
-
-  emit('properties', props)
+  emit('properties', properties)
 }
+
+// onMounted(() => {
+//   if (props.fileProperties) {
+//     addressSize.value = props.fileProperties[0].getAddressSize()
+//     blockSize.value = blockSizeOptions.find(
+//       (option) => option.value === props.fileProperties[0].getBlockSize()
+//     )!
+//     blockNumber.value = blockNumberOptions.find(
+//       (option) => option.value === props.fileProperties[0].getBlockNumber()
+//     )!
+//     associativity.value = props.fileProperties[0].getAssociativity()
+//     replacement.value = props.fileProperties[0].getReplacementPolicy()
+//     writeHit.value = props.fileProperties[0].getWriteHitPolicy()
+//     writeMiss.value = props.fileProperties[0].getWriteMissPolicy()
+//   }
+// })
 </script>
 <template>
   <div class="props">
     <div class="flex flex-col gap-2">
-      <label for="username">{{ $t('property.address_width') }}:</label>
+      <label for="address_size">{{ $t('property.address_width') }}:</label>
       <InputNumber v-model="addressSize" inputId="integeronly" :min="1" :max="20" />
-
-      <!-- <small id="username-help">Enter your username to reset your password.</small> -->
-    </div>
-    <div class="flex flex-col gap-2">
-      <label for="username">{{ $t('property.block_size') }}:</label>
-      <Dropdown
-        v-model="blockSize"
-        :options="blockSizeOptions"
-        optionLabel="text"
-        placeholder="Select a City"
-      />
-      <!-- <small id="username-help">Enter your username to reset your password.</small> -->
     </div>
 
     <div class="flex flex-col gap-2">
-      <label for="username">{{ $t('property.num_blocks') }}:</label>
-      <Dropdown
-        v-model="blockNumber"
-        :options="blockNumberOptions"
-        optionLabel="text"
-        placeholder="Select a City"
-      />
-      <!-- <small id="username-help">Enter your username to reset your password.</small> -->
+      <label for="block_size">{{ $t('property.block_size') }}:</label>
+      <Dropdown v-model="blockSize" :options="blockSizeOptions" optionLabel="text" />
     </div>
 
     <div class="flex flex-col gap-2">
-      <label for="username">{{ $t('property.associativity') }}:</label>
+      <label for="num_blocks">{{ $t('property.num_blocks') }}:</label>
+      <Dropdown v-model="blockNumber" :options="blockNumberOptions" optionLabel="text" />
+    </div>
+
+    <div class="flex flex-col gap-2">
+      <label for="associativity">{{ $t('property.associativity') }}:</label>
       <div class="flex gap-2">
         <input type="radio" id="one" name="associativity" value="1" v-model="associativity" />
         <label for="one">1</label>
@@ -131,38 +137,34 @@ const update = () => {
         <input type="radio" id="eight" name="associativity" value="8" v-model="associativity" />
         <label for="eight">8-way</label>
       </div>
-      <!-- <small id="username-help">Enter your username to reset your password.</small> -->
     </div>
 
     <div class="flex flex-col gap-2">
-      <label for="username">{{ $t('property.replacement_policy') }}:</label>
+      <label for="replacement_policy">{{ $t('property.replacement_policy') }}:</label>
       <Dropdown v-model="replacement" :options="['LRU', 'FIFO', 'Random']" />
-      <!-- <small id="username-help">Enter your username to reset your password.</small> -->
     </div>
 
     <div class="flex flex-col gap-2">
-      <label for="username">{{ $t('property.write_hit') }}:</label>
+      <label for="write_hit">{{ $t('property.write_hit') }}:</label>
       <Dropdown
         v-model="writeHit"
         :options="writeHitOptions"
         optionLabel="text"
         optionValue="value"
       />
-      <!-- <small id="username-help">Enter your username to reset your password.</small> -->
     </div>
 
     <div class="flex flex-col gap-2">
-      <label for="username">{{ $t('property.write_miss') }}:</label>
+      <label for="write_miss">{{ $t('property.write_miss') }}:</label>
       <Dropdown
         v-model="writeMiss"
         :options="writeMissOptions"
         optionLabel="text"
         optionValue="value"
       />
-      <!-- <small id="username-help">Enter your username to reset your password.</small> -->
     </div>
 
-    <Button @click="update()" :label="t('global.btn_confirm')" class="mt-2" />
+    <Button @click="update()" :label="t('global.btn_confirm')" class="mt-2" icon="pi pi-check" />
   </div>
 </template>
 <style scoped>

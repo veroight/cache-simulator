@@ -4,7 +4,8 @@
     "btn_next": "Next",
     "btn_back": "Previous",
     "btn_finish": "Finish",
-    "btn_view": "View"
+    "btn_view": "View",
+    "btn_upload": "Upload file"
   },
   "operation": {
     "READ": "Read",
@@ -63,5 +64,12 @@
     "header_miss": "Cache Misses",
     "header_hit_rate": "Hit Rate",
     "header_miss_rate": "Miss Rate"
+  },
+  "error": {
+    "file_not_found": "File not found",
+    "file_not_supported": "File not supported",
+    "properties_file": {
+      "invalid_structure": "Invalid file structure"
+    }
   }
 }
