@@ -33,7 +33,7 @@
     "write_back": "Write Back",
     "write_through": "Write Through",
     "write_allocate": "Write Allocate",
-    "write_no_allocate": "Write No Allocate"
+    "write_no_allocate": "No Write Allocate"
   },
   "instructions": {
     "title": "Instructions",

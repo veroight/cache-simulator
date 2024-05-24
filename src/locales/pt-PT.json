@@ -5,7 +5,8 @@
     "btn_back": "Anterior",
     "btn_finish": "Finalizar",
     "btn_view": "Ver",
-    "btn_upload": "Carregar ficheiro"
+    "btn_upload": "Carregar parâmetros",
+    "btn_export": "Exportar parâmetros"
   },
   "operation": {
     "READ": "Leitura",

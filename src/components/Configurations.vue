@@ -13,7 +13,7 @@ const { t } = useI18n()
 
 const properties = ref(null as PropertiesDTO | null)
 
-const showProperties = ref(false)
+const showProperties = ref(true)
 
 const emit = defineEmits(['success'])
 
@@ -56,16 +56,9 @@ const handleFileUpload = async (event: any) => {
           <template #content="{ nextCallback }">
             <div class="flex flex-col h-[12rem]">
               <div
-                class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium"
+                class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950"
               >
-                <div v-if="showProperties">
-                  <Properties
-                    :fileProperties="properties"
-                    @properties="(() => handleProperties(nextCallback))()"
-                  />
-                </div>
-
-                <div v-if="!showProperties" class="card flex justify-center">
+                <div class="card flex justify-end">
                   <FileUpload
                     mode="basic"
                     name="properties"
@@ -76,6 +69,14 @@ const handleFileUpload = async (event: any) => {
                     @uploader="handleFileUpload"
                     customUpload
                   />
+                </div>
+                <div class="font-medium">
+                  <div>
+                    <Properties
+                      :fileProperties="properties as PropertiesDTO"
+                      @properties="(() => handleProperties(nextCallback))()"
+                    />
+                  </div>
                 </div>
               </div>
             </div>

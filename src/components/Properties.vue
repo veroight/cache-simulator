@@ -1,12 +1,13 @@
 <!-- eslint-disable vue/multi-word-component-names -->
 <script setup lang="ts">
 import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, watch } from 'vue'
 import InputNumber from 'primevue/inputnumber'
 import Dropdown from 'primevue/dropdown'
 import Button from 'primevue/button'
 import { useI18n } from 'vue-i18n'
 
+import { ArrowDownTrayIcon } from '@heroicons/vue/24/outline'
 const { t } = useI18n()
 
 const blockSizeOptions = [
@@ -46,12 +47,51 @@ const writeHit = ref('WriteBack')
 const writeMiss = ref('WriteAllocate')
 
 const props = defineProps<{
-  fileProperties: PropertiesDTO[]
+  fileProperties: PropertiesDTO
 }>()
+
+watch(
+  () => props.fileProperties,
+  (value: PropertiesDTO) => {
+    if (value) {
+      addressSize.value = value.getAddressSize()
+      blockSize.value = blockSizeOptions.find((option) => option.value === value.getBlockSize())!
+      blockNumber.value = blockNumberOptions.find(
+        (option) => option.value === value.getBlockNumber()
+      )!
+      associativity.value = value.getAssociativity()
+      replacement.value = value.getReplacementPolicy()
+      writeHit.value = value.getWriteHitPolicy()
+      writeMiss.value = value.getWriteMissPolicy()
+    }
+  }
+)
 
 const emit = defineEmits(['properties'])
 
 console.log('props', props.fileProperties)
+
+function downloadObjectAsJson() {
+  const properties = new PropertiesDTO(
+    addressSize.value,
+    blockSize.value.value,
+    blockNumber.value.value,
+    associativity.value,
+    replacement.value,
+    writeHit.value,
+    writeMiss.value
+  )
+
+  const exportObj = { properties: { ...properties } }
+
+  const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(exportObj))
+  const downloadAnchorNode = document.createElement('a')
+  downloadAnchorNode.setAttribute('href', dataStr)
+  downloadAnchorNode.setAttribute('download', 'properties' + '.json')
+  document.body.appendChild(downloadAnchorNode) // required for firefox
+  downloadAnchorNode.click()
+  downloadAnchorNode.remove()
+}
 
 //todo usar enum para associativity
 
@@ -69,6 +109,7 @@ const update = () => {
 
   // validate properties
   //calculate tag, index, offset
+  //todo , validate properties in dto
 
   const nBitsOffset = Math.log2(blockSize.value.value)
   const nSets = blockNumber.value.value / associativity.value
@@ -91,79 +132,71 @@ const update = () => {
 
   emit('properties', properties)
 }
-
-// onMounted(() => {
-//   if (props.fileProperties) {
-//     addressSize.value = props.fileProperties[0].getAddressSize()
-//     blockSize.value = blockSizeOptions.find(
-//       (option) => option.value === props.fileProperties[0].getBlockSize()
-//     )!
-//     blockNumber.value = blockNumberOptions.find(
-//       (option) => option.value === props.fileProperties[0].getBlockNumber()
-//     )!
-//     associativity.value = props.fileProperties[0].getAssociativity()
-//     replacement.value = props.fileProperties[0].getReplacementPolicy()
-//     writeHit.value = props.fileProperties[0].getWriteHitPolicy()
-//     writeMiss.value = props.fileProperties[0].getWriteMissPolicy()
-//   }
-// })
 </script>
 <template>
-  <div class="props">
-    <div class="flex flex-col gap-2">
-      <label for="address_size">{{ $t('property.address_width') }}:</label>
-      <InputNumber v-model="addressSize" inputId="integeronly" :min="1" :max="20" />
-    </div>
+  <div class="flex justify-end">
+    <Button @click="downloadObjectAsJson" class="mt-2">
+      <ArrowDownTrayIcon class="mr-1.5 h-5 w-5" aria-hidden="true" />
+      {{ t('global.btn_export') }}
+    </Button>
+  </div>
 
-    <div class="flex flex-col gap-2">
-      <label for="block_size">{{ $t('property.block_size') }}:</label>
-      <Dropdown v-model="blockSize" :options="blockSizeOptions" optionLabel="text" />
-    </div>
+  <div class="props flex flex-col justify-center items-center">
+    <div>
+      <div class="flex flex-col gap-2">
+        <label for="address_size">{{ $t('property.address_width') }}:</label>
+        <InputNumber v-model="addressSize" inputId="integeronly" :min="1" :max="20" />
+      </div>
 
-    <div class="flex flex-col gap-2">
-      <label for="num_blocks">{{ $t('property.num_blocks') }}:</label>
-      <Dropdown v-model="blockNumber" :options="blockNumberOptions" optionLabel="text" />
-    </div>
+      <div class="flex flex-col gap-2">
+        <label for="block_size">{{ $t('property.block_size') }}:</label>
+        <Dropdown v-model="blockSize" :options="blockSizeOptions" optionLabel="text" />
+      </div>
 
-    <div class="flex flex-col gap-2">
-      <label for="associativity">{{ $t('property.associativity') }}:</label>
-      <div class="flex gap-2">
-        <input type="radio" id="one" name="associativity" value="1" v-model="associativity" />
-        <label for="one">1</label>
-        <input type="radio" id="two" name="associativity" value="2" v-model="associativity" />
-        <label for="two">2</label>
-        <input type="radio" id="four" name="associativity" value="4" v-model="associativity" />
-        <label for="four">4</label>
-        <input type="radio" id="eight" name="associativity" value="8" v-model="associativity" />
-        <label for="eight">8-way</label>
+      <div class="flex flex-col gap-2">
+        <label for="num_blocks">{{ $t('property.num_blocks') }}:</label>
+        <Dropdown v-model="blockNumber" :options="blockNumberOptions" optionLabel="text" />
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="associativity">{{ $t('property.associativity') }}:</label>
+        <div class="flex gap-2">
+          <input type="radio" id="one" name="associativity" value="1" v-model="associativity" />
+          <label for="one">1</label>
+          <input type="radio" id="two" name="associativity" value="2" v-model="associativity" />
+          <label for="two">2</label>
+          <input type="radio" id="four" name="associativity" value="4" v-model="associativity" />
+          <label for="four">4</label>
+          <input type="radio" id="eight" name="associativity" value="8" v-model="associativity" />
+          <label for="eight">8-way</label>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="replacement_policy">{{ $t('property.replacement_policy') }}:</label>
+        <Dropdown v-model="replacement" :options="['LRU', 'FIFO', 'Random']" />
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="write_hit">{{ $t('property.write_hit') }}:</label>
+        <Dropdown
+          v-model="writeHit"
+          :options="writeHitOptions"
+          optionLabel="text"
+          optionValue="value"
+        />
+      </div>
+
+      <div class="flex flex-col gap-2">
+        <label for="write_miss">{{ $t('property.write_miss') }}:</label>
+        <Dropdown
+          v-model="writeMiss"
+          :options="writeMissOptions"
+          optionLabel="text"
+          optionValue="value"
+        />
       </div>
     </div>
-
-    <div class="flex flex-col gap-2">
-      <label for="replacement_policy">{{ $t('property.replacement_policy') }}:</label>
-      <Dropdown v-model="replacement" :options="['LRU', 'FIFO', 'Random']" />
-    </div>
-
-    <div class="flex flex-col gap-2">
-      <label for="write_hit">{{ $t('property.write_hit') }}:</label>
-      <Dropdown
-        v-model="writeHit"
-        :options="writeHitOptions"
-        optionLabel="text"
-        optionValue="value"
-      />
-    </div>
-
-    <div class="flex flex-col gap-2">
-      <label for="write_miss">{{ $t('property.write_miss') }}:</label>
-      <Dropdown
-        v-model="writeMiss"
-        :options="writeMissOptions"
-        optionLabel="text"
-        optionValue="value"
-      />
-    </div>
-
     <Button @click="update()" :label="t('global.btn_confirm')" class="mt-2" icon="pi pi-check" />
   </div>
 </template>

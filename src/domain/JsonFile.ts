@@ -59,17 +59,19 @@ export class PropertiesFile extends JsonFile {
 
     const data = this.getData()
 
+    // todo - add validations in dto
+
     if (!data || !data.properties) throw new Error('error.properties_file.invalid_structure')
 
-    if (data.properties.address_size < 0 || data.properties.address_size > 32) {
+    if (data.properties.addressSize < 0 || data.properties.addressSize > 32) {
       throw new Error('Invalid JSON structure: Invalid address size')
     }
 
-    if (data.properties.block_size < 0 || data.properties.block_size > 32) {
+    if (data.properties.blockSize < 0 || data.properties.blockSize > 32) {
       throw new Error('Invalid JSON structure: Invalid block size')
     }
 
-    if (data.properties.num_blocks < 0 || data.properties.num_blocks > 32) {
+    if (data.properties.blockNumber < 0 || data.properties.blockNumber > 32) {
       throw new Error('Invalid JSON structure: Invalid number of blocks')
     }
 
@@ -77,21 +79,40 @@ export class PropertiesFile extends JsonFile {
       throw new Error('Invalid JSON structure: Invalid associativity')
     }
 
-    // if (data.properties.replacement !== 'FIFO' && data.properties.replacement !== 'LRU') {
-    //   throw new Error('Invalid JSON structure: Invalid replacement policy')
-    // }
+    if (
+      data.properties.replacementPolicy !== 'FIFO' &&
+      data.properties.replacementPolicy !== 'LRU' &&
+      data.properties.replacementPolicy !== 'Random'
+    ) {
+      throw new Error('Invalid JSON structure: Invalid replacement policy')
+    }
+
+    if (
+      data.properties.writeHitPolicy !== 'WriteBack' &&
+      data.properties.writeHitPolicy !== 'WriteThrough'
+    ) {
+      throw new Error('Invalid JSON structure: Invalid write hit policy')
+    }
+
+    if (
+      data.properties.writeMissPolicy !== 'WriteAllocate' &&
+      data.properties.writeMissPolicy !== 'WriteNoAllocate'
+    ) {
+      throw new Error('Invalid JSON structure: Invalid write miss policy')
+    }
+
     return true
   }
 
   getProperties(): PropertiesDTO {
     return new PropertiesDTO(
-      this.getData().properties.address_size,
-      this.getData().properties.block_size,
-      this.getData().properties.num_blocks,
+      this.getData().properties.addressSize,
+      this.getData().properties.blockSize,
+      this.getData().properties.blockNumber,
       this.getData().properties.associativity,
-      this.getData().properties.replacement,
-      this.getData().properties.write_hit,
-      this.getData().properties.write_miss
+      this.getData().properties.replacementPolicy,
+      this.getData().properties.writeHitPolicy,
+      this.getData().properties.writeMissPolicy
     )
   }
 }
