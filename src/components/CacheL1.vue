@@ -11,7 +11,7 @@ const showData = (block: CacheBlock) => {
 }
 </script>
 <template>
-  <h1 class="text-xl font-bold">Cache</h1>
+  <h1 class="text-xl font-bold">{{ $t('cache.title') }}</h1>
 
   <div id="cache">
     <table class="min-w-full border-spacing-0">
@@ -21,43 +21,43 @@ const showData = (block: CacheBlock) => {
             scope="col"
             class="sticky top-0 z-10 border-b border-gray-300 bg-white bg-opacity-75 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:pl-6 lg:pl-8"
           >
-            Set
+            {{ $t('cache.header_set') }}
           </th>
           <th
             scope="col"
             class="sticky top-0 z-10 hidden border-b border-gray-300 bg-white bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:table-cell"
           >
-            Pos
+            {{ $t('cache.header_pos') }}
           </th>
           <th
             scope="col"
             class="sticky top-0 z-10 hidden border-b border-gray-300 bg-white bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:table-cell"
           >
-            Valid
+            {{ $t('cache.header_valid') }}
           </th>
           <th
             scope="col"
             class="sticky top-0 z-10 hidden border-b border-gray-300 bg-white bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:table-cell"
           >
-            Dirty
+            {{ $t('cache.header_dirty') }}
           </th>
           <th
             scope="col"
             class="sticky top-0 z-10 hidden border-b border-gray-300 bg-white bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:table-cell"
           >
-            Tag
+            {{ $t('cache.header_tag') }}
           </th>
           <th
             scope="col"
             class="sticky top-0 z-10 hidden border-b border-gray-300 bg-white bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:table-cell"
           >
-            Data
+            {{ $t('cache.header_data') }}
           </th>
           <th
             scope="col"
             class="sticky top-0 z-10 hidden border-b border-gray-300 bg-white bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:table-cell"
           >
-            Access
+            {{ $t('cache.header_access') }}
           </th>
         </tr>
       </thead>
@@ -113,7 +113,7 @@ const showData = (block: CacheBlock) => {
             <td :class="['whitespace-nowrap hidden px-3 py-4 text-sm text-gray-500 sm:table-cell']">
               <button @click="showData(block)" class="inline-flex">
                 <span><MagnifyingGlassCircleIcon class="h-5 w-5" /></span>
-                View
+                {{ $t('global.btn_view') }}
               </button>
             </td>
 

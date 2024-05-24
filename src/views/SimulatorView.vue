@@ -61,7 +61,7 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
 </script>
 
 <template>
-  <Header @restartSimulator="handleRestartSimulator" v-if="state.simulator" />
+  <Header @restartSimulator="handleRestartSimulator" :simulator="state.simulator as Simulator" />
 
   <Configurations v-if="!state.simulator" @success="handleSuccess" />
 
@@ -78,19 +78,21 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
         :currentInstructionIndex="state.simulator.getCurrentInstructionIndex()"
       />
 
-      <button
-        @click="
-          () => {
-            state.simulator?.runCurrentInstruction()
-            state.simulator?.nextInstruction()
-          }
-        "
-        type="button"
-        class="inline-flex items-center gap-x-1.5 rounded-md bg-indigo-600 px-2.5 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-      >
-        <PlayIcon class="-ml-0.5 h-5 w-5" aria-hidden="true" />
-        run current instruction
-      </button>
+      <div>
+        <button
+          @click="
+            () => {
+              state.simulator?.runCurrentInstruction()
+              state.simulator?.nextInstruction()
+            }
+          "
+          type="button"
+          class="inline-flex items-center gap-x-1.5 rounded-md bg-indigo-600 px-2.5 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+        >
+          <PlayIcon class="-ml-0.5 h-5 w-5" aria-hidden="true" />
+          {{ $t('instructions.btn_run_instruction') }}
+        </button>
+      </div>
       <!-- <button @click="() => state.simulator?.nextInstruction()">Next instruction</button> -->
     </div>
     <div class="div2" v-if="state.simulator">

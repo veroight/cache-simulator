@@ -3,6 +3,9 @@ import { ref } from 'vue'
 import { Dialog, DialogPanel } from '@headlessui/vue'
 import { Bars3Icon, XMarkIcon } from '@heroicons/vue/24/outline'
 import Button from 'primevue/button'
+import SetLanguage from '@/components/SetLanguage.vue'
+import type { Simulator } from '@/domain/Simulator'
+import Logo from '@/assets/logo.png'
 
 const navigation = [
   { name: 'Product', href: '#' },
@@ -18,19 +21,19 @@ const emits = defineEmits(['restartSimulator'])
 const restart = () => {
   emits('restartSimulator')
 }
+
+const props = defineProps<{
+  simulator: Simulator
+}>()
 </script>
 
 <template>
   <header class="bg-white">
-    <nav class="flex items-center justify-between p-6 lg:px-8" aria-label="Global">
+    <nav class="flex items-center justify-between lg:px-8" aria-label="Global">
       <div class="flex lg:flex-1">
         <a href="#" class="-m-1.5 p-1.5">
-          <span class="sr-only">Your Company</span>
-          <img
-            class="h-8 w-auto"
-            src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600"
-            alt=""
-          />
+          <!-- <span class="sr-only">Your Company</span> -->
+          <img :src="Logo" class="h-[60px]" />
         </a>
       </div>
       <div class="flex lg:hidden">
@@ -43,7 +46,7 @@ const restart = () => {
           <Bars3Icon class="h-6 w-6" aria-hidden="true" />
         </button>
       </div>
-      <div class="hidden lg:flex lg:gap-x-12">
+      <!-- <div class="hidden lg:flex lg:gap-x-12">
         <a
           v-for="item in navigation"
           :key="item.name"
@@ -51,11 +54,16 @@ const restart = () => {
           class="text-sm font-semibold leading-6 text-gray-900"
           >{{ item.name }}</a
         >
+      </div> -->
+      <div class="flex flex-1 justify-end">
+        <SetLanguage />
       </div>
-      <div class="hidden lg:flex lg:flex-1 lg:justify-end">
+
+      <div class="hidden lg:flex lg:flex-1 lg:justify-end" v-if="props.simulator">
         <Button label="Restart" @click="restart" severity="danger" />
       </div>
     </nav>
+
     <Dialog class="lg:hidden" @close="mobileMenuOpen = false" :open="mobileMenuOpen">
       <div class="fixed inset-0 z-10" />
       <DialogPanel

@@ -74,7 +74,7 @@ const blockAddress = (block: MemoryBlock) => {
   </div>
   -->
   <div id="memory">
-    <h1 class="text-xl font-bold">Memory</h1>
+    <h1 class="text-xl font-bold">{{ $t('ram.title') }}</h1>
 
     <DataTable
       scrollable
@@ -85,16 +85,16 @@ const blockAddress = (block: MemoryBlock) => {
       columnResizeMode="fit"
       :virtualScrollerOptions="{ itemSize: 40 }"
     >
-      <Column field="id" header="Block" :style="{ width: '50%' }">
+      <Column field="id" :header="$t('ram.header_block')" :style="{ width: '50%' }">
         <template #body="slotProps">
           <span>{{ blockAddress(slotProps.data) }}</span>
         </template>
       </Column>
-      <Column header="Data" :style="{ width: '50%' }">
+      <Column :header="$t('ram.header_data')" :style="{ width: '50%' }">
         <template #body="slotProps">
           <button @click="showData(slotProps.data)" class="inline-flex">
             <span><MagnifyingGlassCircleIcon class="h-5 w-5" /></span>
-            View
+            {{ $t('global.btn_view') }}
           </button>
         </template>
       </Column>

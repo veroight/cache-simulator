@@ -1,0 +1,59 @@
+{
+  "global": {
+    "btn_confirm": "Confirmar",
+    "btn_next": "Próximo",
+    "btn_back": "Anterior",
+    "btn_finish": "Finalizar",
+    "btn_view": "Ver",
+    "btn_upload": "Carregar parâmetros",
+    "btn_export": "Exportar parâmetros"
+  },
+  "operation": {
+    "READ": "Leitura",
+    "WRITE": "Escrita"
+  },
+  "configs": {
+    "title": "Configurações",
+    "parameters": "Parâmetros",
+    "explainer": "Explicação",
+    "accesses": "Acessos"
+  },
+  "property": {
+    "address_width": "Tamanho do Endereço",
+    "block_size": "Tamanho do Bloco",
+    "num_blocks": "Número de Blocos",
+    "associativity": "Associatividade",
+    "replacement_policy": "Política de Substituição"
+  },
+  "instructions": {
+    "title": "Instruções",
+    "header_access": "Acesso",
+    "header_address": "Endereço",
+    "header_instruction": "Instrução",
+    "header_result": "Resultado",
+    "btn_run_instruction": "Executar Instrução"
+  },
+  "cache": {
+    "title": "Cache",
+    "header_set": "Conjunto",
+    "header_data": "Dados",
+    "header_access": "Acessos"
+  },
+  "ram": {
+    "title": "Memória",
+    "header_block": "Bloco",
+    "header_data": "Dados"
+  },
+  "statistics": {
+    "title": "Estatísticas",
+    "header_hit_rate": "Taxa de Acerto",
+    "header_miss_rate": "Taxa de Erro"
+  },
+  "error": {
+    "file_not_found": "Ficheiro não encontrado",
+    "file_not_supported": "Ficheiro não suportado",
+    "properties_file": {
+      "invalid_structure": "Estrutura do ficheiro inválida"
+    }
+  }
+}

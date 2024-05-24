@@ -26,7 +26,7 @@ describe('Simulator', () => {
 
   test('calculate address bits', () => {
     expect(properties.getAddressSize()).toBe(8)
-    expect(properties.getAddressBits()).toBe(5)
+    expect(properties.getBlockAddressBits()).toBe(5)
   })
 
   test('calculate tag bits', () => {
