@@ -10,7 +10,11 @@ function setLanguage(lang: string) {
 
 <template>
   <div>
-    <button @click="setLanguage('en-US')">English |</button>
-    <button @click="setLanguage('pt-PT')">Português</button>
+    <button @click="setLanguage('en-US')" :class="{ 'font-bold': locale == 'en-US' }">
+      English |
+    </button>
+    <button @click="setLanguage('pt-PT')" :class="{ 'font-bold': locale == 'pt-PT' }">
+      Português
+    </button>
   </div>
 </template>
