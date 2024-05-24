@@ -135,7 +135,7 @@ const update = () => {
 </script>
 <template>
   <div class="flex justify-end">
-    <Button @click="downloadObjectAsJson" class="mt-2">
+    <Button @click="downloadObjectAsJson" class="mr-10 mt-2">
       <ArrowDownTrayIcon class="mr-1.5 h-5 w-5" aria-hidden="true" />
       {{ t('global.btn_export') }}
     </Button>

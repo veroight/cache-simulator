@@ -5,7 +5,8 @@
     "btn_back": "Previous",
     "btn_finish": "Finish",
     "btn_view": "View",
-    "btn_upload": "Upload file"
+    "btn_upload": "Upload parameters",
+    "btn_export": "Export parameters"
   },
   "operation": {
     "READ": "Read",

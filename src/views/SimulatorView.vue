@@ -61,7 +61,7 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
 </script>
 
 <template>
-  <Header @restartSimulator="handleRestartSimulator" v-if="state.simulator" />
+  <Header @restartSimulator="handleRestartSimulator" :simulator="state.simulator as Simulator" />
 
   <Configurations v-if="!state.simulator" @success="handleSuccess" />
 

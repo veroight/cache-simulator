@@ -58,7 +58,7 @@ const handleFileUpload = async (event: any) => {
               <div
                 class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950"
               >
-                <div class="card flex justify-end">
+                <div class="card flex justify-end mr-10 mt-5">
                   <FileUpload
                     mode="basic"
                     name="properties"
@@ -92,8 +92,8 @@ const handleFileUpload = async (event: any) => {
                 class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium"
               >
                 <div class="">
-                  Como o endereço possui {{ properties?.getAddressSize() }} bits, temos então:
                   <ul class="list-disc list-inside">
+                    <li>{{ properties?.getAddressSize() }} bits para o endereço</li>
                     <li>{{ properties?.getOffsetBits() }} bits para o offset</li>
                     <li>{{ properties?.getIndexBits() }} bits para o índice</li>
                     <li>{{ properties?.getTagBits() }} bits para a tag</li>

@@ -69,12 +69,18 @@ class PropertiesDTO {
     return Math.log2(this.getNumSets())
   }
 
-  getAddressBits() {
+  //todo
+  //o que e?
+  // getAddressBits() {
+  //   return this.addressSize - this.getOffsetBits()
+  // }
+
+  getBlockAddressBits() {
     return this.addressSize - this.getOffsetBits()
   }
 
   getTagBits() {
-    return this.getAddressBits() - this.getIndexBits()
+    return this.getBlockAddressBits() - this.getIndexBits()
   }
 }
 
