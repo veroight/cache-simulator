@@ -13,7 +13,7 @@ abstract class JsonFile {
   }
 
   isDataValid(): boolean {
-    return true
+    return false
   }
 
   getData(): JsonData {
