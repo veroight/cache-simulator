@@ -4,7 +4,7 @@ import { Address } from '@/domain/Address'
 import { Instruction, Operation, Result } from '@/domain/Instruction'
 import { PropertiesDTO } from '../dtos/PropertiesDTO'
 
-const properties = new PropertiesDTO(8, 8, 8, 2, 'LRU', 'WriteAllocate', 'WriteAllocate')
+const properties = new PropertiesDTO(8, 8, 8, 2, 'LRU', 'WriteBack', 'WriteAllocate')
 
 describe('Simulator', () => {
   // TODO: meti estes testes aqui mas criar um test file para as properties
