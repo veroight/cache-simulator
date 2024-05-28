@@ -25,6 +25,13 @@
     "associativity": "Associatividade",
     "replacement_policy": "Política de Substituição"
   },
+  "mem_access": {
+    "title": "Acessos a Memória",
+    "header_num": "Accesso",
+    "header_address": "Endereço",
+    "header_operation": "Operação",
+    "btn_add_access": "Adicionar Acesso"
+  },
   "instructions": {
     "title": "Instruções",
     "header_access": "Acesso",

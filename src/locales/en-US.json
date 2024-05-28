@@ -36,6 +36,13 @@
     "write_allocate": "Write Allocate",
     "write_no_allocate": "No Write Allocate"
   },
+  "mem_access": {
+    "title": "Memory Access",
+    "header_num": "Access",
+    "header_address": "Address",
+    "header_operation": "Operation",
+    "btn_add_access": "Add access"
+  },
   "instructions": {
     "title": "Instructions",
     "header_access": "Access",

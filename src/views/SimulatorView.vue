@@ -16,15 +16,24 @@ import Statistics from '@/components/Statistics.vue'
 import Properties from '@/components/Properties.vue'
 import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
 import { PlayIcon } from '@heroicons/vue/24/outline'
+import type { MemoryAccessDTO } from '@/domain/dtos/MemoryAccessDTO'
 
 let properties = ref(null as PropertiesDTO | null)
+let operations = ref([] as Instruction[])
 
 const state = reactive({
   simulator: null as Simulator | null
 })
 
-const handleSuccess = (propertiesDto: PropertiesDTO) => {
+const handleSuccess = (propertiesDto: PropertiesDTO, memAccessesDto: MemoryAccessDTO) => {
   handleProperties(propertiesDto)
+  handleOperations(memAccessesDto)
+  if (properties.value && operations.value.length > 0) {
+    console.log('handleSuccess')
+    console.log('properties', properties.value)
+    console.log('operations', operations.value)
+    //state.simulator = new Simulator(operations.value., properties.value)
+  }
 }
 
 const handleRestartSimulator = () => {
@@ -44,19 +53,35 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
   console.log('nBitsOffset', nBitsOffset)
   console.log('nBitsIndex', nBitsIndex)
   console.log('addressWidth', addressWidth)
+}
 
-  const instructions = [
-    new Instruction(Operation.READ, new Address(0b001011, addressWidth, nBitsOffset, nBitsIndex)),
-    new Instruction(Operation.READ, new Address(0b011010, addressWidth, nBitsOffset, nBitsIndex)),
-    new Instruction(Operation.READ, new Address(0b001001, addressWidth, nBitsOffset, nBitsIndex)),
-    new Instruction(Operation.READ, new Address(0b000100, addressWidth, nBitsOffset, nBitsIndex)),
-    new Instruction(Operation.READ, new Address(0b101011, addressWidth, nBitsOffset, nBitsIndex)),
-    new Instruction(Operation.READ, new Address(0b001000, addressWidth, nBitsOffset, nBitsIndex)),
-    new Instruction(Operation.READ, new Address(0b000110, addressWidth, nBitsOffset, nBitsIndex)),
-    new Instruction(Operation.READ, new Address(0b011010, addressWidth, nBitsOffset, nBitsIndex))
-  ]
+const handleOperations = (memAccessesDto: MemoryAccessDTO) => {
+  console.log('handleOperations')
 
-  state.simulator = new Simulator(instructions, propertiesDto)
+  const instructions: Instruction[] = []
+  const addressWidth = properties.value ? properties.value.getAddressSize() : 0
+  const nBitsOffset = properties.value ? properties.value.getOffsetBits() : 0
+  const nBitsIndex = properties.value ? properties.value.getIndexBits() : 0
+
+  console.log('droga', memAccessesDto)
+  memAccessesDto.getOperations().forEach((access) => {
+    instructions.push(
+      new Instruction(access[1], new Address(access[0], addressWidth, nBitsOffset, nBitsIndex))
+    )
+  })
+
+  operations.value = instructions
+
+  // const instructions = [
+  //   new Instruction(Operation.READ, new Address(0b001011, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b011010, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b001001, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b000100, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b101011, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b001000, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b000110, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b011010, addressWidth, nBitsOffset, nBitsIndex))
+  // ]
 }
 </script>
 

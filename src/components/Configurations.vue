@@ -4,7 +4,9 @@ import StepperPanel from 'primevue/stepperpanel'
 import Button from 'primevue/button'
 import FileUpload from 'primevue/fileupload'
 import Properties from './Properties.vue'
+import MemoryAccess from './MemoryAccess.vue'
 import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
+import { MemoryAccessDTO } from '@/domain/dtos/MemoryAccessDTO'
 import { ref } from 'vue'
 import { PropertiesFile } from '@/domain/JsonFile'
 import { useI18n } from 'vue-i18n'
@@ -12,6 +14,7 @@ import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
 const properties = ref(null as PropertiesDTO | null)
+const operations = ref(MemoryAccessDTO)
 
 const showProperties = ref(true)
 
@@ -21,6 +24,16 @@ const handleProperties = (nextCallback: any) => {
   return (propertiesDto: PropertiesDTO) => {
     properties.value = propertiesDto
     nextCallback()
+  }
+}
+
+const handleOperations = (nextCallback: any) => {
+  console.log('handleOperations')
+  // TODO: validar as operações com base nas propriedades (tamanho do endereco, etc.)
+  return (memAccesses: MemoryAccessDTO) => {
+    console.log('Configurations: operations', memAccesses)
+    operations.value = memAccesses
+    // nextCallback()
   }
 }
 
@@ -126,11 +139,11 @@ const handleFileUpload = async (event: any) => {
         </StepperPanel>
         <StepperPanel :header="$t('configs.accesses')">
           <template #content="{ prevCallback }">
-            <div class="flex flex-col h-[12rem]">
+            <div class="flex flex-col">
               <div
-                class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium"
+                class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950 px-8"
               >
-                <h1>Configurar acessos(todo)</h1>
+                <MemoryAccess @operations="(() => handleOperations(handleSuccess))()" />
               </div>
             </div>
             <div class="flex pt-4 justify-between">
