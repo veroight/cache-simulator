@@ -5,7 +5,7 @@ import { Instruction, Operation, Result } from '@/domain/Instruction'
 import { PropertiesDTO } from '../dtos/PropertiesDTO'
 import { MemoryAccessDTO } from '../dtos/MemoryAccessDTO'
 
-const properties = new PropertiesDTO(8, 8, 8, 2, 'LRU', 'WriteAllocate', 'WriteAllocate')
+const properties = new PropertiesDTO(8, 8, 8, 2, 'LRU', 'WriteBack', 'WriteAllocate')
 const operations = new MemoryAccessDTO()
 
 describe('Simulator', () => {

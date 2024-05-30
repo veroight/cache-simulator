@@ -56,6 +56,21 @@ const handleProperties = (propertiesDto: PropertiesDTO) => {
 const handleOperations = (memAccessesDto: MemoryAccessDTO) => {
   console.log('handleOperations', memAccessesDto)
   operations.value = memAccessesDto
+  // const instructions = [
+  //   new Instruction(Operation.READ, new Address(0b001011, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b011010, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b001001, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b000100, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b101011, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b001000, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b000110, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b011010, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(
+  //     Operation.WRITE,
+  //     new Address(0b011010, addressWidth, nBitsOffset, nBitsIndex),
+  //     0b00000111
+  //   )
+  // ]
 }
 </script>
 

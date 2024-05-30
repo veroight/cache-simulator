@@ -8,7 +8,7 @@ class CacheBlock extends Block {
   private creationTime: number = Date.now() // "creation" only appens when data is written
   private lastAccessTime: number = Date.now()
 
-  constructor(data: number[] | null | [string, string], size: number, address: Address | null) {
+  constructor(data: number[] | null, size: number, address: Address | null) {
     super(size, data, address)
 
     // if (address) {
@@ -50,7 +50,7 @@ class CacheBlock extends Block {
     return this.accesses
   }
 
-  setData(data: number[] | [string, string]) {
+  setData(data: number[]) {
     super.setData(data)
     this.creationTime = Date.now()
   }

@@ -30,7 +30,7 @@ const handleProperties = (nextCallback: any) => {
 const handleOperations = (nextCallback: any) => {
   return (memAccesses: MemoryAccessDTO) => {
     operations.value = memAccesses
-    nextCallback()
+    // nextCallback()
   }
 }
 
@@ -153,13 +153,13 @@ const handleFileUpload = async (event: any) => {
                 icon="pi pi-arrow-left"
                 @click="prevCallback"
               />
-              <Button
+              <!-- <Button
                 v-if="properties"
                 :label="$t('global.btn_finish')"
                 icon="pi pi-arrow-right"
                 iconPos="right"
                 @click="handleSuccess"
-              />
+              /> -->
             </div>
           </template>
         </StepperPanel>

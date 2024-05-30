@@ -4,7 +4,8 @@ import { MainMemory } from './MainMemory'
 import { Statistics } from './Statistics'
 import { PropertiesDTO } from './dtos/PropertiesDTO'
 import { SubsPolicyFactory } from './factories/SubsPolicyFactory'
-import { WritePolicyFactory } from './factories/WritePolicyFactory'
+import { WriteMissPolicyFactory } from './factories/WriteMissPolicyFactory'
+import { WriteHitPolicyFactory } from './factories/WriteHitPolicyFactory'
 import type { MemoryAccessDTO } from './dtos/MemoryAccessDTO'
 import { Address } from './Address'
 
@@ -16,18 +17,6 @@ class Simulator {
   private statistics: Statistics
 
   constructor(operations: MemoryAccessDTO, properties: PropertiesDTO) {
-    const cacheL1 = new CacheL1(
-      // properties.getCacheSize(),
-      properties.getBlockNumber() * properties.getBlockSize(),
-      WritePolicyFactory.create(properties.getWriteMissPolicy()),
-      WritePolicyFactory.create(properties.getWriteHitPolicy()),
-      SubsPolicyFactory.create(properties.getReplacementPolicy()),
-      properties.getAssociativity(),
-      properties.getBlockNumber(),
-      properties.getBlockSize(),
-      properties.getAddressSize()
-    )
-
     //last block in memory is equal to all 1s in tag and index
     const blockAdressBits = properties.getAddressSize() - properties.getOffsetBits()
 
@@ -35,6 +24,19 @@ class Simulator {
       2 ** blockAdressBits,
       properties.getBlockSize(),
       properties.getAddressSize()
+    )
+
+    const cacheL1 = new CacheL1(
+      // properties.getCacheSize(),
+      properties.getBlockNumber() * properties.getBlockSize(),
+      WriteMissPolicyFactory.create(properties.getWriteMissPolicy()),
+      WriteHitPolicyFactory.create(properties.getWriteHitPolicy()),
+      SubsPolicyFactory.create(properties.getReplacementPolicy()),
+      properties.getAssociativity(),
+      properties.getBlockNumber(),
+      properties.getBlockSize(),
+      properties.getAddressSize(),
+      ram
     )
 
     this.instructions = []
@@ -60,27 +62,58 @@ class Simulator {
 
     const currentInstruction = this.instructions[this.currentInstructionIndex]
 
-    if (currentInstruction.getOperation() === Operation.READ) {
-      const hit = this.cacheL1.read(currentInstruction.getAddress())
+    switch (currentInstruction.getOperation()) {
+      case Operation.READ: {
+        const hit = this.cacheL1.read(currentInstruction.getAddress())
 
-      if (hit) {
-        console.log('HIT')
-        this.instructions[this.currentInstructionIndex].setResult(Result.HIT)
-        this.statistics.incrementHits()
-      } else {
-        console.log('MISS')
-        this.instructions[this.currentInstructionIndex].setResult(Result.MISS)
-        this.statistics.incrementMisses()
-        const block = this.mainMemory.find(currentInstruction.getAddress())
-        if (block) {
-          const data = block.getData()
-          if (data) {
-            this.cacheL1.setBlock(currentInstruction.getAddress(), data)
+        if (hit) {
+          console.log('HIT')
+          this.instructions[this.currentInstructionIndex].setResult(Result.HIT)
+          this.statistics.incrementHits()
+        } else {
+          console.log('MISS')
+          this.instructions[this.currentInstructionIndex].setResult(Result.MISS)
+          this.statistics.incrementMisses()
+          const block = this.mainMemory.find(currentInstruction.getAddress())
+          if (block) {
+            const data = block.getData()
+            if (data) {
+              this.cacheL1.setBlock(currentInstruction.getAddress(), data)
+            }
           }
         }
+        // set the visit index to the block visited indexes
+        this.cacheL1.find(currentInstruction.getAddress())?.addAccess(this.currentInstructionIndex)
+        break
       }
-      // set the visit index to the block visited indexes
-      this.cacheL1.find(currentInstruction.getAddress())?.addAccess(this.currentInstructionIndex)
+      case Operation.WRITE: {
+        const hit = this.cacheL1.write(
+          currentInstruction.getAddress(),
+          currentInstruction.getWriteByte() as number,
+          this.mainMemory
+        )
+
+        if (hit) {
+          console.log('HIT')
+
+          this.instructions[this.currentInstructionIndex].setResult(Result.HIT)
+          this.statistics.incrementHits()
+        } else {
+          console.log('MISS')
+          this.instructions[this.currentInstructionIndex].setResult(Result.MISS)
+          this.statistics.incrementMisses()
+          // const block = this.mainMemory.find(currentInstruction.getAddress())
+          // if (block) {
+          //   const data = block.getData()
+          //   if (data) {
+          //     this.cacheL1.setBlock(currentInstruction.getAddress(), data)
+          //   }
+          // }
+        }
+
+        this.cacheL1.find(currentInstruction.getAddress())?.addAccess(this.currentInstructionIndex)
+        break
+      }
     }
   }
 

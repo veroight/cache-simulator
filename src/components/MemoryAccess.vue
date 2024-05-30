@@ -57,7 +57,7 @@ const handleSubmit = () => {
       break
     }
 
-    if (props.properties.getAddressSize() < operation.address.length) {
+    if (props.properties.getAddressSize() != operation.address.length) {
       validationErrors.push('error.operations.invalid_address')
       break
     }

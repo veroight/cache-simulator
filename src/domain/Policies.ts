@@ -1,8 +1,27 @@
+import type { Address } from './Address'
+import type { CacheL1 } from './Cache'
 import type { CacheBlock } from './CacheBlock'
+import type { MainMemory } from './MainMemory'
 
 abstract class Policy {}
 
-interface WritePolicy extends Policy {}
+interface WritePolicy extends Policy {
+  type: string
+}
+
+interface WriteHitPolicy extends WritePolicy {
+  write(block: CacheBlock, byte: number, mainMemory: MainMemory): void
+}
+
+interface WriteMissPolicy extends WritePolicy {
+  write(
+    cache: CacheL1,
+    address: Address,
+    byte: number,
+    mainMemory: MainMemory,
+    hitPolicy: WriteHitPolicy
+  ): void
+}
 
 interface SubsPolicy extends Policy {
   getBlockIndex(blocks: CacheBlock[]): number
@@ -57,15 +76,61 @@ class Random implements SubsPolicy {
   }
 }
 
-class WriteBack implements WritePolicy {}
+class WriteBack implements WriteHitPolicy {
+  type: string = 'WriteBack'
+  write(block: CacheBlock, byte: number, mainMemory: MainMemory) {
+    console.log('WriteBack')
+    block.setDirty(true)
+    block.setDataByte((block.getAddress() as Address).getOffset(), byte)
+    block.setLastAccess()
+  }
+}
 
-class WriteThrough implements WritePolicy {}
+class WriteThrough implements WriteHitPolicy {
+  type: string = 'WriteThrough'
+  write(block: CacheBlock, byte: number, mainMemory: MainMemory) {
+    console.log('WriteThrough')
+    block.setDataByte((block.getAddress() as Address).getOffset(), byte)
+    mainMemory
+      .find(block.getAddress() as Address)
+      ?.setDataByte((block.getAddress() as Address).getOffset(), byte)
+    block.setLastAccess()
+  }
+}
 
-class WriteAllocate implements WritePolicy {}
+class WriteAllocate implements WriteMissPolicy {
+  type: string = 'WriteAllocate'
+  write(
+    cache: CacheL1,
+    address: Address,
+    byte: number,
+    mainMemory: MainMemory,
+    hitPolicy: WriteHitPolicy
+  ) {
+    console.log('WriteAllocate')
+    //carrega o bloco da memória principal para a cache
+    cache.setBlock(address, mainMemory.find(address)?.getData() as number[])
 
-class WriteNoAllocate implements WritePolicy {}
+    hitPolicy.write(cache.find(address) as CacheBlock, byte, mainMemory)
+  }
+}
+
+class WriteNoAllocate implements WriteMissPolicy {
+  type: string = 'WriteNoAllocate'
+  write(
+    cache: CacheL1,
+    address: Address,
+    byte: number,
+    mainMemory: MainMemory,
+    hitPolicy: WriteHitPolicy
+  ) {
+    console.log('WriteNoAllocate')
+    //escreve diretamente na memória principal
+    mainMemory.find(address)?.setDataByte(address.getOffset(), byte)
+  }
+}
 
 export { WriteBack, WriteThrough, WriteAllocate, WriteNoAllocate }
 export { FIFO, LRU, Random }
 
-export type { WritePolicy, SubsPolicy }
+export type { WritePolicy, SubsPolicy, WriteHitPolicy, WriteMissPolicy }
