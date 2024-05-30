@@ -14,7 +14,7 @@ import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
 const properties = ref(null as PropertiesDTO | null)
-const operations = ref(MemoryAccessDTO)
+const operations = ref(null as MemoryAccessDTO | null)
 
 const showProperties = ref(true)
 
@@ -28,17 +28,14 @@ const handleProperties = (nextCallback: any) => {
 }
 
 const handleOperations = (nextCallback: any) => {
-  console.log('handleOperations')
-  // TODO: validar as operações com base nas propriedades (tamanho do endereco, etc.)
   return (memAccesses: MemoryAccessDTO) => {
-    console.log('Configurations: operations', memAccesses)
     operations.value = memAccesses
-    // nextCallback()
+    nextCallback()
   }
 }
 
 const handleSuccess = () => {
-  emit('success', properties.value)
+  emit('success', properties.value, operations.value)
 }
 
 const handleFileUpload = async (event: any) => {
@@ -143,7 +140,10 @@ const handleFileUpload = async (event: any) => {
               <div
                 class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950 px-8"
               >
-                <MemoryAccess @operations="(() => handleOperations(handleSuccess))()" />
+                <MemoryAccess
+                  :properties="properties as PropertiesDTO"
+                  @operations="(() => handleOperations(handleSuccess))()"
+                />
               </div>
             </div>
             <div class="flex pt-4 justify-between">

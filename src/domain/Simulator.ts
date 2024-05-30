@@ -4,8 +4,9 @@ import { MainMemory } from './MainMemory'
 import { Statistics } from './Statistics'
 import { PropertiesDTO } from './dtos/PropertiesDTO'
 import { SubsPolicyFactory } from './factories/SubsPolicyFactory'
-import { Associativity } from './enums/Associativity'
 import { WritePolicyFactory } from './factories/WritePolicyFactory'
+import type { MemoryAccessDTO } from './dtos/MemoryAccessDTO'
+import { Address } from './Address'
 
 class Simulator {
   private instructions: Instruction[]
@@ -14,7 +15,7 @@ class Simulator {
   private currentInstructionIndex: number
   private statistics: Statistics
 
-  constructor(instructions: Instruction[], properties: PropertiesDTO) {
+  constructor(operations: MemoryAccessDTO, properties: PropertiesDTO) {
     const cacheL1 = new CacheL1(
       // properties.getCacheSize(),
       properties.getBlockNumber() * properties.getBlockSize(),
@@ -36,7 +37,9 @@ class Simulator {
       properties.getAddressSize()
     )
 
-    this.instructions = instructions
+    this.instructions = []
+    this.setInstructions(operations, properties)
+
     this.cacheL1 = cacheL1
     this.mainMemory = ram
     this.currentInstructionIndex = 0
@@ -109,6 +112,22 @@ class Simulator {
 
   getCurrentInstructionIndex() {
     return this.currentInstructionIndex
+  }
+
+  setInstructions(operations: MemoryAccessDTO, properties: PropertiesDTO) {
+    operations.getOperations().forEach((access) => {
+      this.instructions.push(
+        new Instruction(
+          access[1],
+          new Address(
+            access[0],
+            properties.getAddressSize(),
+            properties.getOffsetBits(),
+            properties.getIndexBits()
+          )
+        )
+      )
+    })
   }
 }
 

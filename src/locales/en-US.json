@@ -78,6 +78,11 @@
     "file_not_supported": "File not supported",
     "properties_file": {
       "invalid_structure": "Invalid file structure"
+    },
+    "operations": {
+      "invalid_address": "Invalid address",
+      "invalid_operation": "Invalid operation",
+      "invalid_operations": "Invalid operations"
     }
   }
 }

@@ -61,6 +61,11 @@
     "file_not_supported": "Ficheiro não suportado",
     "properties_file": {
       "invalid_structure": "Estrutura do ficheiro inválida"
+    },
+    "operations": {
+      "invalid_address": "Endereço inválido",
+      "invalid_operation": "Operação inválida",
+      "invalid_operations": "Operações inválidas"
     }
   }
 }

@@ -8,20 +8,26 @@ import Button from 'primevue/button'
 import Tag from 'primevue/tag'
 import { useI18n } from 'vue-i18n'
 import { Operation } from '@/domain/Instruction'
+import { MemoryAccessDTO } from '@/domain/dtos/MemoryAccessDTO'
+import type { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
 
 const { t } = useI18n()
 
 const emit = defineEmits(['operations'])
+const props = defineProps<{
+  properties: PropertiesDTO
+}>()
 
 const memAccesses = ref()
 const editingRows = ref([])
 const operationTypes = ref([
-  { label: t('operation.WRITE'), value: Operation.WRITE },
-  { label: t('operation.READ'), value: Operation.READ }
+  { label: t('operation.WRITE'), value: Operation.WRITE, severity: 'success' },
+  { label: t('operation.READ'), value: Operation.READ, severity: 'info' }
 ])
 
 const onRowEditSave = (event: any) => {
   let { newData, index } = event
+  console.log('onRowEditSave', newData, index)
   memAccesses.value[index] = newData
 }
 
@@ -38,21 +44,44 @@ const onRowReorder = (event: any) => {
   memAccesses.value = event.value
 }
 
-const handleOperations = () => {
-  if (memAccesses.value.length === 0) return
+const handleSubmit = () => {
+  if (memAccesses.value == null || memAccesses.value.length === 0) return
 
-  const operations: any[] = []
+  const operations = new MemoryAccessDTO()
 
-  memAccesses.value.forEach((access: any) => {
-    if (!access.address) {
-      alert(t('error.empty_address'))
-      return
+  let validationErrors: string[] = []
+
+  for (let operation of memAccesses.value) {
+    if (!operation.address || !operation.operation) {
+      validationErrors.push('error.operations.invalid_operation')
+      break
     }
-    operations.push({
-      address: access.address,
-      operation: access.operation
-    })
-  })
+
+    if (props.properties.getAddressSize() < operation.address.length) {
+      validationErrors.push('error.operations.invalid_address')
+      break
+    }
+
+    // check if address is a valid hexadecimal number
+    if (!/^[0-9A-Fa-f]+$/.test(operation.address)) {
+      validationErrors.push('error.operations.invalid_address')
+      break
+    }
+
+    if (operation.operation !== Operation.READ && operation.operation !== Operation.WRITE) {
+      validationErrors.push('error.operations.invalid_operation')
+      break
+    }
+
+    const address = parseInt(operation.address, 2)
+    operations.addOperation(address, operation.operation)
+  }
+
+  if (validationErrors.length > 0) {
+    console.log('validationErrors', validationErrors)
+    alert(t(validationErrors[0]))
+    return
+  }
 
   emit('operations', operations)
 }
@@ -61,7 +90,7 @@ memAccesses.value = [
   {
     id: 1,
     address: '',
-    operation: 'READ'
+    operation: Operation.READ
   }
 ]
 </script>
@@ -83,8 +112,7 @@ memAccesses.value = [
       scrollHeight="300px"
     >
       <Column rowReorder headerStyle="width: 3rem" :reorderableColumn="false" />
-      <Column field="id" :header="$t('mem_access.header_num')" style="width: 15%"></Column>
-      <Column field="address" :header="$t('mem_access.header_address')" style="width: 55%">
+      <Column field="address" :header="$t('mem_access.header_address')" style="width: 70%">
         <template #editor="{ data, field }">
           <InputText
             class="grid grid-flow-col justify-stretch"
@@ -103,17 +131,28 @@ memAccesses.value = [
             style="width: 100%"
           >
             <template #option="slotProps">
-              <Tag :value="slotProps.option.value" />
+              <Tag :severity="slotProps.option.severity" :value="slotProps.option.label" />
             </template>
           </Dropdown>
         </template>
         <template #body="slotProps">
-          <Tag :value="slotProps.data.operation" />
+          <Tag
+            v-if="slotProps.data.operation === Operation.WRITE"
+            class="text-lg"
+            severity="success"
+            :value="t('operation.' + slotProps.data.operation)"
+          />
+          <Tag
+            v-else
+            class="text-lg"
+            severity="info"
+            :value="t('operation.' + slotProps.data.operation)"
+          />
         </template>
       </Column>
       <Column
         :rowEditor="true"
-        style="width: 5%; min-width: 8rem"
+        style="width: 10%; min-width: 8rem"
         bodyStyle="text-align:center"
       ></Column>
       <!-- <Column style="width: 5%; min-width: 8rem" bodyStyle="text-align:center"
@@ -129,6 +168,6 @@ memAccesses.value = [
     />
   </div>
   <div class="grid gap-4 content-center mt-2 mb-8">
-    <Button label="submit" icon="pi pi-check" @click="handleOperations()" />
+    <Button label="submit" icon="pi pi-check" @click="handleSubmit()" />
   </div>
 </template>
