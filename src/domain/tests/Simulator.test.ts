@@ -3,8 +3,10 @@ import { Simulator } from '@/domain/Simulator'
 import { Address } from '@/domain/Address'
 import { Instruction, Operation, Result } from '@/domain/Instruction'
 import { PropertiesDTO } from '../dtos/PropertiesDTO'
+import { MemoryAccessDTO } from '../dtos/MemoryAccessDTO'
 
-const properties = new PropertiesDTO(8, 8, 8, 2, 'LRU', 'WriteAllocate', 'WriteAllocate')
+const properties = new PropertiesDTO(8, 8, 8, 2, 'LRU', 'WriteBack', 'WriteAllocate')
+const operations = new MemoryAccessDTO()
 
 describe('Simulator', () => {
   // TODO: meti estes testes aqui mas criar um test file para as properties
@@ -37,7 +39,9 @@ describe('Simulator', () => {
   })
 
   test('create a simulator', () => {
-    const simulator = new Simulator([], properties)
+    operations.addOperation(0b001011, Operation.READ)
+    operations.addOperation(0b001011, Operation.READ)
+    const simulator = new Simulator(operations, properties)
     expect(simulator).toBeInstanceOf(Simulator)
     expect(simulator.getCache()).toBeDefined()
     expect(simulator.getMainMemory()).toBeDefined()
@@ -45,29 +49,11 @@ describe('Simulator', () => {
   })
 
   test('run a hit and miss simulation', () => {
-    const instructions = [
-      new Instruction(
-        Operation.READ,
-        new Address(
-          0b001011,
-          properties.getAddressSize(),
-          properties.getOffsetBits(),
-          properties.getIndexBits()
-        )
-      ),
-      new Instruction(
-        Operation.READ,
-        new Address(
-          0b001011,
-          properties.getAddressSize(),
-          properties.getOffsetBits(),
-          properties.getIndexBits()
-        )
-      )
-    ]
+    operations.addOperation(0b001011, Operation.READ)
+    operations.addOperation(0b001011, Operation.READ)
 
     // instanciar um simulador com 2 intruções de leitura ao mesmo endereço
-    const simulator = new Simulator(instructions, properties)
+    const simulator = new Simulator(operations, properties)
 
     // correr a 1ª instrução e garantir que o resultado é um miss de 1ª referência
     simulator.runCurrentInstruction()

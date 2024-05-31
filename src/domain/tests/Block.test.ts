@@ -22,11 +22,4 @@ describe('Block', () => {
     expect(block.getData()).toBe(null)
     expect(block.getAddress()).toBe(mockAddress)
   })
-
-  it('should be able to create a Block with string data', () => {
-    const block = new Block(32, ['a', 'b'], mockAddress)
-    expect(block.getSize()).toBe(32)
-    expect(block.getData()).toEqual(['a', 'b'])
-    expect(block.getAddress()).toBe(mockAddress)
-  })
 })

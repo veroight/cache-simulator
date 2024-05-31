@@ -10,7 +10,13 @@
   },
   "operation": {
     "READ": "Leitura",
-    "WRITE": "Escrita"
+    "WRITE": "Escrita",
+    "DMA": "DMA"
+  },
+  "result": {
+    "HIT": "Hit",
+    "MISS": "Miss",
+    "DMA": "DMA"
   },
   "configs": {
     "title": "Configurações",
@@ -25,13 +31,22 @@
     "associativity": "Associatividade",
     "replacement_policy": "Política de Substituição"
   },
+  "mem_access": {
+    "title": "Acessos a Memória",
+    "header_num": "Accesso",
+    "header_address": "Endereço",
+    "header_operation": "Operação",
+    "btn_add_access": "Adicionar Acesso",
+    "header_byte": "Byte"
+  },
   "instructions": {
     "title": "Instruções",
     "header_access": "Acesso",
     "header_address": "Endereço",
     "header_instruction": "Instrução",
     "header_result": "Resultado",
-    "btn_run_instruction": "Executar Instrução"
+    "btn_run_instruction": "Executar Instrução",
+    "header_byte": "Byte"
   },
   "cache": {
     "title": "Cache",
@@ -54,6 +69,11 @@
     "file_not_supported": "Ficheiro não suportado",
     "properties_file": {
       "invalid_structure": "Estrutura do ficheiro inválida"
+    },
+    "operations": {
+      "invalid_address": "Endereço inválido",
+      "invalid_operation": "Operação inválida",
+      "invalid_operations": "Operações inválidas"
     }
   }
 }
