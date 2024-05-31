@@ -1,13 +1,15 @@
 import type { Operation } from '../Instruction'
 
+type OperationTuple = [number, Operation, number] // [address, operation, byteToWrite]
+
 class MemoryAccessDTO {
-  private operations: [number, Operation][]
+  private operations: OperationTuple[]
 
   constructor() {
     this.operations = []
   }
 
-  getOperations(): [number, Operation][] {
+  getOperations(): OperationTuple[] {
     return this.operations
   }
 
@@ -15,11 +17,11 @@ class MemoryAccessDTO {
     return this.operations.find((operation) => operation[0] === address)?.[1]
   }
 
-  addOperation(address: number, operation: Operation): void {
-    this.operations.push([address, operation])
+  addOperation(address: number, operation: Operation, byteToWrite?: number) {
+    this.operations.push([address, operation, byteToWrite ?? 0])
   }
 
-  clearOperations(): void {
+  clearOperations() {
     this.operations = []
   }
 }

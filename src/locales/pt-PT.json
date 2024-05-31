@@ -10,7 +10,13 @@
   },
   "operation": {
     "READ": "Leitura",
-    "WRITE": "Escrita"
+    "WRITE": "Escrita",
+    "DMA": "DMA"
+  },
+  "result": {
+    "HIT": "Hit",
+    "MISS": "Miss",
+    "DMA": "DMA"
   },
   "configs": {
     "title": "Configurações",
@@ -30,7 +36,8 @@
     "header_num": "Accesso",
     "header_address": "Endereço",
     "header_operation": "Operação",
-    "btn_add_access": "Adicionar Acesso"
+    "btn_add_access": "Adicionar Acesso",
+    "header_byte": "Byte"
   },
   "instructions": {
     "title": "Instruções",
@@ -38,7 +45,8 @@
     "header_address": "Endereço",
     "header_instruction": "Instrução",
     "header_result": "Resultado",
-    "btn_run_instruction": "Executar Instrução"
+    "btn_run_instruction": "Executar Instrução",
+    "header_byte": "Byte"
   },
   "cache": {
     "title": "Cache",

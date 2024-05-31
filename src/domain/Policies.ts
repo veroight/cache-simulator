@@ -130,7 +130,30 @@ class WriteNoAllocate implements WriteMissPolicy {
   }
 }
 
-export { WriteBack, WriteThrough, WriteAllocate, WriteNoAllocate }
+class DMA {
+  type: string = 'DMA'
+
+  static write(cache: CacheL1, address: Address, byte: number, mainMemory: MainMemory) {
+    console.log('DMA')
+    //procura bloco na cache e se estiver dirty e valid, escreve na memória principal(atualiza)
+    const block = cache.find(address)
+    if (block?.getDirty() && block?.getValid()) {
+      const blockClone = block.getData()?.slice()
+      mainMemory.find(address)?.setData(blockClone as number[])
+
+      // remove o dirty
+      block.setDirty(false)
+    }
+
+    //escreve diretamente na memória principal
+    mainMemory.find(address)?.setDataByte(address.getOffset(), byte)
+
+    // coloca o bloco na cache invalido
+    block?.setValid(false)
+  }
+}
+
+export { WriteBack, WriteThrough, WriteAllocate, WriteNoAllocate, DMA }
 export { FIFO, LRU, Random }
 
 export type { WritePolicy, SubsPolicy, WriteHitPolicy, WriteMissPolicy }

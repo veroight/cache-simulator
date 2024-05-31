@@ -22,15 +22,6 @@ class MainMemory {
       const nBitsOffset = Math.log2(blockSize)
       const address = new Address(i << nBitsOffset, addressWidth, nBitsOffset, 0) //todo
 
-      //fill random data
-      // const data = new Array(blockSize).fill(0).map(() => Math.floor(Math.random() * 256))
-
-      //generate [letter, hexadecimalcolor]
-      // const data: [string, string] = [
-      //   String.fromCharCode(65 + Math.floor(Math.random() * 26)),
-      //   Math.floor(Math.random() * 16777215).toString(16)
-      // ]
-
       //generate random data
       const data = new Array(blockSize).fill(0).map(() => Math.floor(Math.random() * 256))
 

@@ -15,7 +15,8 @@
   },
   "result": {
     "HIT": "Hit",
-    "MISS": "Miss"
+    "MISS": "Miss",
+    "DMA": "DMA"
   },
   "configs": {
     "title": "Configurations",
@@ -41,7 +42,8 @@
     "header_num": "Access",
     "header_address": "Address",
     "header_operation": "Operation",
-    "btn_add_access": "Add access"
+    "btn_add_access": "Add access",
+    "header_byte": "Byte"
   },
   "instructions": {
     "title": "Instructions",
@@ -49,7 +51,8 @@
     "header_address": "Address",
     "header_instruction": "Instruction",
     "header_result": "Result",
-    "btn_run_instruction": "Run current instruction"
+    "btn_run_instruction": "Run current instruction",
+    "header_byte": "Byte"
   },
   "cache": {
     "title": "Cache",

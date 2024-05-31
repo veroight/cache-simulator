@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Instruction } from '@/domain/Instruction'
+import { Instruction, Operation } from '@/domain/Instruction'
 
 const props = defineProps<{
   instructions: Instruction[]
@@ -17,6 +17,7 @@ const props = defineProps<{
           <th>{{ $t('instructions.header_access') }}</th>
           <th>{{ $t('instructions.header_address') }}</th>
           <th>{{ $t('instructions.header_instruction') }}</th>
+          <th>{{ $t('instructions.header_byte') }}</th>
           <th>{{ $t('instructions.header_result') }}</th>
         </tr>
       </thead>
@@ -34,6 +35,14 @@ const props = defineProps<{
           </td>
           <td>
             {{ $t(`operation.${instruction.getOperation()}`) }}
+          </td>
+          <td>
+            {{
+              instruction.getOperation() == Operation.WRITE ||
+              instruction.getOperation() == Operation.DMA
+                ? '0x' + instruction.getWriteByte()?.toString(16)
+                : '-'
+            }}
           </td>
           <td>
             {{ instruction.getResult() != null ? $t(`result.${instruction.getResult()}`) : '?' }}

@@ -4,17 +4,15 @@ import { Address } from './Address'
 class CacheBlock extends Block {
   private valid: boolean = false
   private dirty: boolean = false
-  private accesses: number[] | null = null
   private creationTime: number = Date.now() // "creation" only appens when data is written
   private lastAccessTime: number = Date.now()
 
   constructor(data: number[] | null, size: number, address: Address | null) {
-    super(size, data, address)
+    super(size, data, address, [])
 
     // if (address) {
     //   this.tag = address.getTag()
     // }
-    this.accesses = []
 
     if (data) {
       this.creationTime = Date.now()
@@ -40,14 +38,6 @@ class CacheBlock extends Block {
 
   setDirty(dirty: boolean) {
     this.dirty = dirty
-  }
-
-  addAccess(access: number) {
-    this.accesses?.push(access)
-  }
-
-  getAccesses() {
-    return this.accesses
   }
 
   setData(data: number[]) {

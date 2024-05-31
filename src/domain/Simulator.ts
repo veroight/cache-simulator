@@ -8,6 +8,7 @@ import { WriteMissPolicyFactory } from './factories/WriteMissPolicyFactory'
 import { WriteHitPolicyFactory } from './factories/WriteHitPolicyFactory'
 import type { MemoryAccessDTO } from './dtos/MemoryAccessDTO'
 import { Address } from './Address'
+import { DMA } from '@/domain/Policies'
 
 class Simulator {
   private instructions: Instruction[]
@@ -114,6 +115,18 @@ class Simulator {
         this.cacheL1.find(currentInstruction.getAddress())?.addAccess(this.currentInstructionIndex)
         break
       }
+
+      case Operation.DMA: {
+        DMA.write(
+          this.cacheL1,
+          currentInstruction.getAddress(),
+          currentInstruction.getWriteByte() as number,
+          this.mainMemory
+        )
+
+        this.instructions[this.currentInstructionIndex].setResult(Result.DMA)
+        break
+      }
     }
   }
 
@@ -157,7 +170,8 @@ class Simulator {
             properties.getAddressSize(),
             properties.getOffsetBits(),
             properties.getIndexBits()
-          )
+          ),
+          access[2]
         )
       )
     })

@@ -30,7 +30,7 @@ const handleProperties = (nextCallback: any) => {
 const handleOperations = (nextCallback: any) => {
   return (memAccesses: MemoryAccessDTO) => {
     operations.value = memAccesses
-    // nextCallback()
+    nextCallback()
   }
 }
 

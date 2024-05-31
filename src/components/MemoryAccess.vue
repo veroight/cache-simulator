@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 import Column from 'primevue/column'
 import DataTable from 'primevue/datatable'
 import InputText from 'primevue/inputtext'
@@ -18,11 +18,26 @@ const props = defineProps<{
   properties: PropertiesDTO
 }>()
 
-const memAccesses = ref()
+type MemoryAccess = {
+  id: number
+  address: string
+  operation: Operation
+  byte?: string
+}
+
+const memAccesses = ref<MemoryAccess[]>([
+  {
+    id: 1,
+    address: '',
+    operation: Operation.READ,
+    byte: ''
+  }
+])
 const editingRows = ref([])
 const operationTypes = ref([
   { label: t('operation.WRITE'), value: Operation.WRITE, severity: 'success' },
-  { label: t('operation.READ'), value: Operation.READ, severity: 'info' }
+  { label: t('operation.READ'), value: Operation.READ, severity: 'info' },
+  { label: t('operation.DMA'), value: Operation.DMA, severity: 'success' }
 ])
 
 const onRowEditSave = (event: any) => {
@@ -44,7 +59,14 @@ const onRowReorder = (event: any) => {
   memAccesses.value = event.value
 }
 
+const updateByteVisibility = (data: MemoryAccess) => {
+  // Pode ser necessário ajustar a lógica aqui dependendo de como você deseja tratar as mudanças
+  if (data.operation === Operation.WRITE && data.byte === undefined) {
+    data.byte = '' // Inicia com vazio
+  }
+}
 const handleSubmit = () => {
+  console.log('handleSubmit', memAccesses.value)
   if (memAccesses.value == null || memAccesses.value.length === 0) return
 
   const operations = new MemoryAccessDTO()
@@ -68,13 +90,9 @@ const handleSubmit = () => {
       break
     }
 
-    if (operation.operation !== Operation.READ && operation.operation !== Operation.WRITE) {
-      validationErrors.push('error.operations.invalid_operation')
-      break
-    }
-
     const address = parseInt(operation.address, 2)
-    operations.addOperation(address, operation.operation)
+    const byte = operation.byte ? parseInt(operation.byte, 2) : undefined
+    operations.addOperation(address, operation.operation, byte)
   }
 
   if (validationErrors.length > 0) {
@@ -85,14 +103,6 @@ const handleSubmit = () => {
 
   emit('operations', operations)
 }
-
-memAccesses.value = [
-  {
-    id: 1,
-    address: '',
-    operation: Operation.READ
-  }
-]
 </script>
 
 <template>
@@ -129,6 +139,7 @@ memAccesses.value = [
             optionLabel="label"
             optionValue="value"
             style="width: 100%"
+            @update:modelValue="() => updateByteVisibility(data)"
           >
             <template #option="slotProps">
               <Tag :severity="slotProps.option.severity" :value="slotProps.option.label" />
@@ -150,6 +161,24 @@ memAccesses.value = [
           />
         </template>
       </Column>
+
+      <!-- Coluna Byte visível apenas se a operação for WRITE -->
+      <Column field="byte" :header="$t('mem_access.header_byte')" style="width: 20%">
+        <template #editor="{ data, field }">
+          <InputText
+            v-if="data.operation === Operation.WRITE || data.operation === Operation.DMA"
+            class="grid grid-flow-col justify-stretch"
+            v-model="data[field]"
+            style="width: 100%"
+          />
+        </template>
+        <template #body="{ data, field }">
+          <span v-if="data.operation === Operation.WRITE || data.operation === Operation.DMA">{{
+            data[field]
+          }}</span>
+        </template>
+      </Column>
+
       <Column
         :rowEditor="true"
         style="width: 10%; min-width: 8rem"
