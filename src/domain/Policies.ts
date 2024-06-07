@@ -10,7 +10,7 @@ interface WritePolicy extends Policy {
 }
 
 interface WriteHitPolicy extends WritePolicy {
-  write(block: CacheBlock, byte: number, mainMemory: MainMemory): void
+  write(block: CacheBlock, address: Address, byte: number, mainMemory: MainMemory): void
 }
 
 interface WriteMissPolicy extends WritePolicy {
@@ -78,22 +78,20 @@ class Random implements SubsPolicy {
 
 class WriteBack implements WriteHitPolicy {
   type: string = 'WriteBack'
-  write(block: CacheBlock, byte: number, mainMemory: MainMemory) {
+  write(block: CacheBlock, address: Address, byte: number, mainMemory: MainMemory) {
     console.log('WriteBack')
     block.setDirty(true)
-    block.setDataByte((block.getAddress() as Address).getOffset(), byte)
+    block.setDataByte(address.getOffset(), byte)
     block.setLastAccess()
   }
 }
 
 class WriteThrough implements WriteHitPolicy {
   type: string = 'WriteThrough'
-  write(block: CacheBlock, byte: number, mainMemory: MainMemory) {
+  write(block: CacheBlock, address: Address, byte: number, mainMemory: MainMemory) {
     console.log('WriteThrough')
-    block.setDataByte((block.getAddress() as Address).getOffset(), byte)
-    mainMemory
-      .find(block.getAddress() as Address)
-      ?.setDataByte((block.getAddress() as Address).getOffset(), byte)
+    block.setDataByte(address.getOffset(), byte)
+    mainMemory.find(block.getAddress() as Address)?.setDataByte(address.getOffset(), byte)
     block.setLastAccess()
   }
 }
@@ -111,7 +109,7 @@ class WriteAllocate implements WriteMissPolicy {
     //carrega o bloco da memória principal para a cache
     cache.setBlock(address, mainMemory.find(address)?.getData() as number[])
 
-    hitPolicy.write(cache.find(address) as CacheBlock, byte, mainMemory)
+    hitPolicy.write(cache.find(address) as CacheBlock, address, byte, mainMemory)
   }
 }
 

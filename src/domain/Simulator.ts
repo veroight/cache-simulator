@@ -88,43 +88,37 @@ class Simulator {
         break
       }
       case Operation.WRITE: {
-        const hit = this.cacheL1.write(
-          currentInstruction.getAddress(),
-          currentInstruction.getWriteByte() as number,
-          this.mainMemory
-        )
+        if (currentInstruction.getIsDma()) {
+          DMA.write(
+            this.cacheL1,
+            currentInstruction.getAddress(),
+            currentInstruction.getWriteByte() as number,
+            this.mainMemory
+          )
 
-        if (hit) {
-          console.log('HIT')
-
-          this.instructions[this.currentInstructionIndex].setResult(Result.HIT)
-          this.statistics.incrementHits()
+          this.instructions[this.currentInstructionIndex].setResult(Result.DMA)
         } else {
-          console.log('MISS')
-          this.instructions[this.currentInstructionIndex].setResult(Result.MISS)
-          this.statistics.incrementMisses()
-          // const block = this.mainMemory.find(currentInstruction.getAddress())
-          // if (block) {
-          //   const data = block.getData()
-          //   if (data) {
-          //     this.cacheL1.setBlock(currentInstruction.getAddress(), data)
-          //   }
-          // }
+          const hit = this.cacheL1.write(
+            currentInstruction.getAddress(),
+            currentInstruction.getWriteByte() as number,
+            this.mainMemory
+          )
+
+          if (hit) {
+            console.log('HIT')
+
+            this.instructions[this.currentInstructionIndex].setResult(Result.HIT)
+            this.statistics.incrementHits()
+          } else {
+            console.log('MISS')
+            this.instructions[this.currentInstructionIndex].setResult(Result.MISS)
+            this.statistics.incrementMisses()
+          }
+
+          this.cacheL1
+            .find(currentInstruction.getAddress())
+            ?.addAccess(this.currentInstructionIndex)
         }
-
-        this.cacheL1.find(currentInstruction.getAddress())?.addAccess(this.currentInstructionIndex)
-        break
-      }
-
-      case Operation.DMA: {
-        DMA.write(
-          this.cacheL1,
-          currentInstruction.getAddress(),
-          currentInstruction.getWriteByte() as number,
-          this.mainMemory
-        )
-
-        this.instructions[this.currentInstructionIndex].setResult(Result.DMA)
         break
       }
     }
@@ -164,14 +158,15 @@ class Simulator {
     operations.getOperations().forEach((access) => {
       this.instructions.push(
         new Instruction(
-          access[1],
+          access.operation,
           new Address(
-            access[0],
+            access.address,
             properties.getAddressSize(),
             properties.getOffsetBits(),
             properties.getIndexBits()
           ),
-          access[2]
+          access.isDma,
+          access.byteToWrite
         )
       )
     })
