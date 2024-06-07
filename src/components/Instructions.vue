@@ -35,11 +35,11 @@ const props = defineProps<{
           </td>
           <td>
             {{ $t(`operation.${instruction.getOperation()}`) }}
+            {{ instruction.getIsDma() ? `(${$t('operation.DMA')})` : '' }}
           </td>
           <td>
             {{
-              instruction.getOperation() == Operation.WRITE ||
-              instruction.getOperation() == Operation.DMA
+              instruction.getOperation() == Operation.WRITE
                 ? '0x' + instruction.getWriteByte()?.toString(16)
                 : '-'
             }}

@@ -5,6 +5,8 @@ import DataTable from 'primevue/datatable'
 import InputText from 'primevue/inputtext'
 import Dropdown from 'primevue/dropdown'
 import Button from 'primevue/button'
+import Checkbox from 'primevue/checkbox'
+
 import Tag from 'primevue/tag'
 import { useI18n } from 'vue-i18n'
 import { Operation } from '@/domain/Instruction'
@@ -22,6 +24,7 @@ type MemoryAccess = {
   id: number
   address: string
   operation: Operation
+  isDma: boolean
   byte?: string
 }
 
@@ -30,14 +33,14 @@ const memAccesses = ref<MemoryAccess[]>([
     id: 1,
     address: '',
     operation: Operation.READ,
-    byte: ''
+    byte: '',
+    isDma: false
   }
 ])
 const editingRows = ref([])
 const operationTypes = ref([
   { label: t('operation.WRITE'), value: Operation.WRITE, severity: 'success' },
-  { label: t('operation.READ'), value: Operation.READ, severity: 'info' },
-  { label: t('operation.DMA'), value: Operation.DMA, severity: 'success' }
+  { label: t('operation.READ'), value: Operation.READ, severity: 'info' }
 ])
 
 const onRowEditSave = (event: any) => {
@@ -50,7 +53,8 @@ const addNewMemoryAccess = () => {
   memAccesses.value.push({
     id: memAccesses.value.length + 1,
     address: '',
-    operation: Operation.READ
+    operation: Operation.READ,
+    isDma: false
   })
 }
 
@@ -79,7 +83,7 @@ const handleSubmit = () => {
       break
     }
 
-    if (props.properties.getAddressSize() != operation.address.length) {
+    if (props.properties.getAddressSize() < operation.address.length) {
       validationErrors.push('error.operations.invalid_address')
       break
     }
@@ -92,7 +96,8 @@ const handleSubmit = () => {
 
     const address = parseInt(operation.address, 2)
     const byte = operation.byte ? parseInt(operation.byte, 2) : undefined
-    operations.addOperation(address, operation.operation, byte)
+    const isDma = operation.isDma
+    operations.addOperation(address, operation.operation, isDma, byte)
   }
 
   if (validationErrors.length > 0) {
@@ -166,16 +171,25 @@ const handleSubmit = () => {
       <Column field="byte" :header="$t('mem_access.header_byte')" style="width: 20%">
         <template #editor="{ data, field }">
           <InputText
-            v-if="data.operation === Operation.WRITE || data.operation === Operation.DMA"
+            v-if="data.operation === Operation.WRITE"
             class="grid grid-flow-col justify-stretch"
             v-model="data[field]"
             style="width: 100%"
           />
         </template>
         <template #body="{ data, field }">
-          <span v-if="data.operation === Operation.WRITE || data.operation === Operation.DMA">{{
-            data[field]
-          }}</span>
+          <span v-if="data.operation === Operation.WRITE">{{ data[field] }}</span>
+        </template>
+      </Column>
+
+      <!-- checkbox dma -->
+
+      <Column field="isDma" headerStyle="width: 5%" :header="$t('mem_access.header_dma')">
+        <template #editor="{ data, field }">
+          <Checkbox v-model="data[field]" :binary="true"></Checkbox>
+        </template>
+        <template #body="{ data }">
+          <Checkbox v-model="data.isDma" :binary="true" :disabled="true"></Checkbox>
         </template>
       </Column>
 

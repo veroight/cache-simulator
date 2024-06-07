@@ -43,7 +43,8 @@
     "header_address": "Address",
     "header_operation": "Operation",
     "btn_add_access": "Add access",
-    "header_byte": "Byte"
+    "header_byte": "Byte",
+    "header_dma": "DMA"
   },
   "instructions": {
     "title": "Instructions",

@@ -87,7 +87,7 @@ class CacheL1 {
     const found = this.find(address)
     if (found) {
       console.log('HIT')
-      this.writeHitPolicy.write(found, writeByte, mainMemory)
+      this.writeHitPolicy.write(found, address, writeByte, mainMemory)
 
       return true
     } else {

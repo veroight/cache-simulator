@@ -1,24 +1,30 @@
 import type { Operation } from '../Instruction'
 
-type OperationTuple = [number, Operation, number] // [address, operation, byteToWrite]
+// type OperationTuple = [number, Operation, number] // [address, operation, byteToWrite]
 
+type Access = {
+  address: number
+  operation: Operation
+  isDma: boolean
+  byteToWrite?: number
+}
 class MemoryAccessDTO {
-  private operations: OperationTuple[]
+  private operations: Access[]
 
   constructor() {
     this.operations = []
   }
 
-  getOperations(): OperationTuple[] {
+  getOperations(): Access[] {
     return this.operations
   }
 
   getOperation(address: number): Operation | undefined {
-    return this.operations.find((operation) => operation[0] === address)?.[1]
+    return this.operations.find((operation) => operation.address === address)?.operation
   }
 
-  addOperation(address: number, operation: Operation, byteToWrite?: number) {
-    this.operations.push([address, operation, byteToWrite ?? 0])
+  addOperation(address: number, operation: Operation, isDma: boolean, byteToWrite: number = 0) {
+    this.operations.push({ address, operation, isDma, byteToWrite })
   }
 
   clearOperations() {

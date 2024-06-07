@@ -37,7 +37,8 @@
     "header_address": "Endereço",
     "header_operation": "Operação",
     "btn_add_access": "Adicionar Acesso",
-    "header_byte": "Byte"
+    "header_byte": "Byte",
+    "header_dma": "DMA"
   },
   "instructions": {
     "title": "Instruções",
