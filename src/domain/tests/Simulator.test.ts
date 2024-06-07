@@ -39,8 +39,8 @@ describe('Simulator', () => {
   })
 
   test('create a simulator', () => {
-    operations.addOperation(0b001011, Operation.READ)
-    operations.addOperation(0b001011, Operation.READ)
+    operations.addOperation(0b001011, Operation.READ, false)
+    operations.addOperation(0b001011, Operation.READ, false)
     const simulator = new Simulator(operations, properties)
     expect(simulator).toBeInstanceOf(Simulator)
     expect(simulator.getCache()).toBeDefined()
@@ -49,8 +49,8 @@ describe('Simulator', () => {
   })
 
   test('run a hit and miss simulation', () => {
-    operations.addOperation(0b001011, Operation.READ)
-    operations.addOperation(0b001011, Operation.READ)
+    operations.addOperation(0b001011, Operation.READ, false)
+    operations.addOperation(0b001011, Operation.READ, false)
 
     // instanciar um simulador com 2 intruções de leitura ao mesmo endereço
     const simulator = new Simulator(operations, properties)
