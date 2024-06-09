@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 import Column from 'primevue/column'
 import DataTable from 'primevue/datatable'
 import InputText from 'primevue/inputtext'
@@ -63,12 +63,21 @@ const onRowReorder = (event: any) => {
   memAccesses.value = event.value
 }
 
+const handleRowDelete = (data: any) => {
+  if (data == null || data.id == null) return
+  const isDelete = confirm(t('global.delete_confirmation'))
+
+  if (!isDelete) return
+  memAccesses.value = memAccesses.value.filter((item) => item.id !== data.id)
+}
+
 const updateByteVisibility = (data: MemoryAccess) => {
   // Pode ser necessário ajustar a lógica aqui dependendo de como você deseja tratar as mudanças
   if (data.operation === Operation.WRITE && data.byte === undefined) {
     data.byte = '' // Inicia com vazio
   }
 }
+
 const handleSubmit = () => {
   console.log('handleSubmit', memAccesses.value)
   if (memAccesses.value == null || memAccesses.value.length === 0) return
@@ -118,16 +127,16 @@ const handleSubmit = () => {
     <DataTable
       v-model:editingRows="editingRows"
       :value="memAccesses"
-      editMode="row"
+      editMode="cell"
       dataKey="id"
-      @row-edit-save="onRowEditSave"
+      @cell-edit-complete="onRowEditSave"
       @rowReorder="onRowReorder"
       tableStyle="min-width: 50rem"
       scrollable
       scrollHeight="300px"
     >
-      <Column rowReorder headerStyle="width: 3rem" :reorderableColumn="false" />
-      <Column field="address" :header="$t('mem_access.header_address')" style="width: 70%">
+      <Column rowReorder :reorderableColumn="false" headerStyle="width: 1rem" />
+      <Column field="address" :header="$t('mem_access.header_address')">
         <template #editor="{ data, field }">
           <InputText
             class="grid grid-flow-col justify-stretch"
@@ -136,14 +145,13 @@ const handleSubmit = () => {
           />
         </template>
       </Column>
-      <Column field="operation" :header="$t('mem_access.header_operation')" style="width: 20%">
+      <Column field="operation" :header="$t('mem_access.header_operation')">
         <template #editor="{ data, field }">
           <Dropdown
             v-model="data[field]"
             :options="operationTypes"
             optionLabel="label"
             optionValue="value"
-            style="width: 100%"
             @update:modelValue="() => updateByteVisibility(data)"
           >
             <template #option="slotProps">
@@ -168,13 +176,12 @@ const handleSubmit = () => {
       </Column>
 
       <!-- Coluna Byte visível apenas se a operação for WRITE -->
-      <Column field="byte" :header="$t('mem_access.header_byte')" style="width: 20%">
+      <Column field="byte" :header="$t('mem_access.header_byte')">
         <template #editor="{ data, field }">
           <InputText
             v-if="data.operation === Operation.WRITE"
             class="grid grid-flow-col justify-stretch"
             v-model="data[field]"
-            style="width: 100%"
           />
         </template>
         <template #body="{ data, field }">
@@ -184,7 +191,7 @@ const handleSubmit = () => {
 
       <!-- checkbox dma -->
 
-      <Column field="isDma" headerStyle="width: 5%" :header="$t('mem_access.header_dma')">
+      <Column field="isDma" :header="$t('mem_access.header_dma')">
         <template #editor="{ data, field }">
           <Checkbox v-model="data[field]" :binary="true"></Checkbox>
         </template>
@@ -194,23 +201,32 @@ const handleSubmit = () => {
       </Column>
 
       <Column
-        :rowEditor="true"
-        style="width: 10%; min-width: 8rem"
-        bodyStyle="text-align:center"
-      ></Column>
-      <!-- <Column style="width: 5%; min-width: 8rem" bodyStyle="text-align:center"
-        ><Button type="button" icon="pi pi-trash" class="p-button-rounded p-button-danger"
-      /></Column> -->
+        field="deleteRow"
+        headerStyle="text-align: center"
+        bodyStyle="text-align: center; overflow: visible"
+      >
+        <template v-slot:body="slotProps">
+          <Button
+            icon="pi pi-times"
+            severity="danger"
+            text
+            rounded
+            @click="handleRowDelete(slotProps.data)"
+          />
+        </template>
+      </Column>
     </DataTable>
   </div>
-  <div class="grid gap-4 content-center mt-4">
+
+  <div class="gap-4 mt-4" style="display: flex; justify-content: center; align-items: center">
     <Button
       :label="$t('mem_access.btn_add_access')"
-      icon="pi pi-check"
+      icon="pi pi-plus"
       @click="addNewMemoryAccess()"
     />
   </div>
-  <div class="grid gap-4 content-center mt-2 mb-8">
+
+  <div class="gap-4 mt-2 mb-8" style="display: flex; justify-content: end">
     <Button label="submit" icon="pi pi-check" @click="handleSubmit()" />
   </div>
 </template>

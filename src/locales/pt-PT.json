@@ -6,7 +6,8 @@
     "btn_finish": "Finalizar",
     "btn_view": "Ver",
     "btn_upload": "Carregar parâmetros",
-    "btn_export": "Exportar parâmetros"
+    "btn_export": "Exportar parâmetros",
+    "delete_confirmation": "Tem a certeza que deseja eliminar?"
   },
   "operation": {
     "READ": "Leitura",

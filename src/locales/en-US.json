@@ -6,7 +6,8 @@
     "btn_finish": "Finish",
     "btn_view": "View",
     "btn_upload": "Upload parameters",
-    "btn_export": "Export parameters"
+    "btn_export": "Export parameters",
+    "delete_confirmation": "Are you sure you want to delete?"
   },
   "operation": {
     "READ": "Read",
