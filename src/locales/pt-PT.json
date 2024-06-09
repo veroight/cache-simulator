@@ -74,8 +74,11 @@
     },
     "operations": {
       "invalid_address": "Endereço inválido",
+      "invalid_address_size": "Tamanho do endereço inválido",
       "invalid_operation": "Operação inválida",
-      "invalid_operations": "Operações inválidas"
+      "invalid_operations": "Operações inválidas",
+      "invalid_byte": "Byte na operação de escrita inválido",
+      "invalid_byte_value": "O valor do byte na operação de escrita deve ser hexadecimal"
     }
   }
 }

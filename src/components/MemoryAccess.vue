@@ -93,13 +93,24 @@ const handleSubmit = () => {
     }
 
     if (props.properties.getAddressSize() < operation.address.length) {
+      validationErrors.push('error.operations.invalid_address_size')
+      break
+    }
+
+    // check if address is only composed by 0's and 1's
+    if (!/^[01]+$/.test(operation.address)) {
       validationErrors.push('error.operations.invalid_address')
       break
     }
 
-    // check if address is a valid hexadecimal number
-    if (!/^[0-9A-Fa-f]+$/.test(operation.address)) {
-      validationErrors.push('error.operations.invalid_address')
+    if (operation.operation === Operation.WRITE && operation.byte == null) {
+      validationErrors.push('error.operations.invalid_byte')
+      break
+    }
+
+    // check if byte is a valid hexadecimal number
+    if (operation.byte != null && !/^[0-9A-Fa-f]+$/.test(operation.byte)) {
+      validationErrors.push('error.operations.invalid_byte_value')
       break
     }
 
@@ -185,7 +196,7 @@ const handleSubmit = () => {
           />
         </template>
         <template #body="{ data, field }">
-          <span v-if="data.operation === Operation.WRITE">{{ data[field] }}</span>
+          <span v-if="data.operation === Operation.WRITE">0x{{ data[field] }}</span>
         </template>
       </Column>
 

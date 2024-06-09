@@ -86,8 +86,11 @@
     },
     "operations": {
       "invalid_address": "Invalid address",
+      "invalid_address_size": "Invalid address size",
       "invalid_operation": "Invalid operation",
-      "invalid_operations": "Invalid operations"
+      "invalid_operations": "Invalid operations",
+      "invalid_byte": "Invalid write byte",
+      "invalid_byte_value": "Byte value must be hexadecimal"
     }
   }
 }
