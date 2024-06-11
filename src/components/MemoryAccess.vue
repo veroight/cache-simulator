@@ -86,6 +86,8 @@ const handleSubmit = () => {
 
   let validationErrors: string[] = []
 
+  console.log('MemoryAccess - operations [BEFORE]:', memAccesses.value)
+
   for (let operation of memAccesses.value) {
     if (!operation.address || !operation.operation) {
       validationErrors.push('error.operations.invalid_operation')
@@ -109,13 +111,17 @@ const handleSubmit = () => {
     }
 
     // check if byte is a valid hexadecimal number
-    if (operation.byte != null && !/^[0-9A-Fa-f]+$/.test(operation.byte)) {
+    if (
+      operation.operation === Operation.WRITE &&
+      operation.byte != null &&
+      !/^[0-9A-Fa-f]+$/.test(operation.byte)
+    ) {
       validationErrors.push('error.operations.invalid_byte_value')
       break
     }
 
     const address = parseInt(operation.address, 2)
-    const byte = operation.byte ? parseInt(operation.byte, 2) : undefined
+    const byte = operation.byte ? parseInt(operation.byte, 16) : undefined
     const isDma = operation.isDma
     operations.addOperation(address, operation.operation, isDma, byte)
   }
@@ -125,6 +131,8 @@ const handleSubmit = () => {
     alert(t(validationErrors[0]))
     return
   }
+
+  console.log('MemoryAccess - operations [AFTER]:', operations)
 
   emit('operations', operations)
 }
