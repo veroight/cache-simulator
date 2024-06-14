@@ -100,6 +100,14 @@ const onRowReorder = (event: any) => {
   memAccesses.value = event.value
 }
 
+const handleRowDelete = (data: any) => {
+  if (data == null || data.id == null) return
+  const isDelete = confirm(t('global.delete_confirmation'))
+
+  if (!isDelete) return
+  memAccesses.value = memAccesses.value.filter((item) => item.id !== data.id)
+}
+
 const updateByteVisibility = (data: MemoryAccess) => {
   // Pode ser necessário ajustar a lógica aqui dependendo de como você deseja tratar as mudanças
   if (data.operation === Operation.WRITE && data.byte === undefined) {
@@ -159,6 +167,8 @@ const handleSubmit = () => {
 
   let validationErrors: string[] = []
 
+  console.log('MemoryAccess - operations [BEFORE]:', memAccesses.value)
+
   for (let operation of memAccesses.value) {
     if (!operation.address || !operation.operation) {
       validationErrors.push('error.operations.invalid_operation')
@@ -166,18 +176,33 @@ const handleSubmit = () => {
     }
 
     if (props.properties.getAddressSize() < operation.address.length) {
+      validationErrors.push('error.operations.invalid_address_size')
+      break
+    }
+
+    // check if address is only composed by 0's and 1's
+    if (!/^[01]+$/.test(operation.address)) {
       validationErrors.push('error.operations.invalid_address')
       break
     }
 
-    // check if address is a valid hexadecimal number
-    if (!/^[0-9A-Fa-f]+$/.test(operation.address)) {
-      validationErrors.push('error.operations.invalid_address')
+    if (operation.operation === Operation.WRITE && operation.byte == null) {
+      validationErrors.push('error.operations.invalid_byte')
+      break
+    }
+
+    // check if byte is a valid hexadecimal number
+    if (
+      operation.operation === Operation.WRITE &&
+      operation.byte != null &&
+      !/^[0-9A-Fa-f]+$/.test(operation.byte)
+    ) {
+      validationErrors.push('error.operations.invalid_byte_value')
       break
     }
 
     const address = parseInt(operation.address, 2)
-    const byte = operation.byte ? parseInt(operation.byte, 2) : undefined
+    const byte = operation.byte ? parseInt(operation.byte, 16) : undefined
     const isDma = operation.isDma
     operations.addOperation(address, operation.operation, isDma, byte)
   }
@@ -187,6 +212,8 @@ const handleSubmit = () => {
     alert(t(validationErrors[0]))
     return
   }
+
+  console.log('MemoryAccess - operations [AFTER]:', operations)
 
   emit('operations', operations)
 }
@@ -234,16 +261,16 @@ const handleDialog = () => {
     <DataTable
       v-model:editingRows="editingRows"
       :value="memAccesses"
-      editMode="row"
+      editMode="cell"
       dataKey="id"
-      @row-edit-save="onRowEditSave"
+      @cell-edit-complete="onRowEditSave"
       @rowReorder="onRowReorder"
       tableStyle="min-width: 50rem"
       scrollable
       scrollHeight="300px"
     >
-      <Column rowReorder headerStyle="width: 3rem" :reorderableColumn="false" />
-      <Column field="address" :header="$t('mem_access.header_address')" style="width: 70%">
+      <Column rowReorder :reorderableColumn="false" headerStyle="width: 1rem" />
+      <Column field="address" :header="$t('mem_access.header_address')">
         <template #editor="{ data, field }">
           <InputText
             class="grid grid-flow-col justify-stretch"
@@ -252,14 +279,13 @@ const handleDialog = () => {
           />
         </template>
       </Column>
-      <Column field="operation" :header="$t('mem_access.header_operation')" style="width: 20%">
+      <Column field="operation" :header="$t('mem_access.header_operation')">
         <template #editor="{ data, field }">
           <Dropdown
             v-model="data[field]"
             :options="operationTypes"
             optionLabel="label"
             optionValue="value"
-            style="width: 100%"
             @update:modelValue="() => updateByteVisibility(data)"
           >
             <template #option="slotProps">
@@ -284,23 +310,22 @@ const handleDialog = () => {
       </Column>
 
       <!-- Coluna Byte visível apenas se a operação for WRITE -->
-      <Column field="byte" :header="$t('mem_access.header_byte')" style="width: 20%">
+      <Column field="byte" :header="$t('mem_access.header_byte')">
         <template #editor="{ data, field }">
           <InputText
             v-if="data.operation === Operation.WRITE"
             class="grid grid-flow-col justify-stretch"
             v-model="data[field]"
-            style="width: 100%"
           />
         </template>
         <template #body="{ data, field }">
-          <span v-if="data.operation === Operation.WRITE">{{ data[field] }}</span>
+          <span v-if="data.operation === Operation.WRITE">0x{{ data[field] }}</span>
         </template>
       </Column>
 
       <!-- checkbox dma -->
 
-      <Column field="isDma" headerStyle="width: 5%" :header="$t('mem_access.header_dma')">
+      <Column field="isDma" :header="$t('mem_access.header_dma')">
         <template #editor="{ data, field }">
           <Checkbox v-model="data[field]" :binary="true"></Checkbox>
         </template>
@@ -310,23 +335,32 @@ const handleDialog = () => {
       </Column>
 
       <Column
-        :rowEditor="true"
-        style="width: 10%; min-width: 8rem"
-        bodyStyle="text-align:center"
-      ></Column>
-      <!-- <Column style="width: 5%; min-width: 8rem" bodyStyle="text-align:center"
-        ><Button type="button" icon="pi pi-trash" class="p-button-rounded p-button-danger"
-      /></Column> -->
+        field="deleteRow"
+        headerStyle="text-align: center"
+        bodyStyle="text-align: center; overflow: visible"
+      >
+        <template v-slot:body="slotProps">
+          <Button
+            icon="pi pi-times"
+            severity="danger"
+            text
+            rounded
+            @click="handleRowDelete(slotProps.data)"
+          />
+        </template>
+      </Column>
     </DataTable>
   </div>
-  <div class="grid gap-4 content-center mt-4">
+
+  <div class="gap-4 mt-4" style="display: flex; justify-content: center; align-items: center">
     <Button
       :label="$t('mem_access.btn_add_access')"
-      icon="pi pi-check"
+      icon="pi pi-plus"
       @click="addNewMemoryAccess()"
     />
   </div>
-  <div class="grid gap-4 content-center mt-2 mb-8">
+
+  <div class="gap-4 mt-2 mb-8" style="display: flex; justify-content: end">
     <Button label="submit" icon="pi pi-check" @click="handleSubmit()" />
   </div>
 </template>
