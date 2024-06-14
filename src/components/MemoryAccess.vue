@@ -68,7 +68,7 @@ watch(
         address: operation.address.toString(2),
         operation: operation.operation,
         isDma: operation.isDma,
-        byte: operation.byteToWrite ? operation.byteToWrite.toString(2) : undefined
+        byte: operation.byteToWrite ? operation.byteToWrite.toString(16) : undefined
       })
     })
   }
@@ -124,7 +124,7 @@ function downloadObjectAsJson() {
         parseInt(operation.address, 2),
         operation.operation,
         operation.isDma,
-        operation.byte ? parseInt(operation.byte, 2) : undefined
+        operation.byte ? parseInt(operation.byte, 16) : undefined
       )
     })
   }

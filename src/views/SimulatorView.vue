@@ -77,7 +77,9 @@ const handleOperations = (memAccessesDto: MemoryAccessDTO) => {
 <template>
   <Header @restartSimulator="handleRestartSimulator" :simulator="state.simulator as Simulator" />
 
-  <Configurations v-if="!state.simulator" @success="handleSuccess" />
+  <div v-show="!state.simulator">
+    <Configurations @success="handleSuccess" />
+  </div>
 
   <div class="parent">
     <div class="div1" v-if="state.simulator">

@@ -5,9 +5,12 @@
     "btn_back": "Anterior",
     "btn_finish": "Finalizar",
     "btn_view": "Ver",
-    "btn_upload": "Carregar parâmetros",
-    "btn_export": "Exportar parâmetros",
+    "btn_upload": "Carregar Configurações",
+    "btn_export": "Exportar Configurações",
     "delete_confirmation": "Tem a certeza que deseja eliminar?"
+  },
+  "toast": {
+    "import_success": "Configurações importadas com sucesso"
   },
   "operation": {
     "READ": "Leitura",

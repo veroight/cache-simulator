@@ -5,9 +5,12 @@
     "btn_back": "Previous",
     "btn_finish": "Finish",
     "btn_view": "View",
-    "btn_upload": "Upload parameters",
-    "btn_export": "Export parameters",
+    "btn_upload": "Upload Configurations",
+    "btn_export": "Export Configurations",
     "delete_confirmation": "Are you sure you want to delete?"
+  },
+  "toast": {
+    "import_success": "Configurations imported successfully"
   },
   "operation": {
     "READ": "Read",
