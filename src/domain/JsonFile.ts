@@ -1,4 +1,6 @@
+import MemoryAccess from '@/components/MemoryAccess.vue'
 import { PropertiesDTO } from './dtos/PropertiesDTO'
+import { MemoryAccessDTO, type Access } from './dtos/MemoryAccessDTO'
 
 export interface JsonData {
   // Define the shape of JSON data
@@ -42,13 +44,12 @@ abstract class JsonFile {
   }
 }
 
-export class PropertiesFile extends JsonFile {
-  async readFromFile(file: any): Promise<any> {
+export class PropertiesAndInstructionsFile extends JsonFile {
+  async readFromFile(file: any): Promise<boolean> {
     await super.readFromFile(file)
-
-    if (this.isDataValid()) {
-      return this.getProperties()
-    }
+    console.log('READ FROM FILE - PROPERTIES AND INSTRUCTIONS')
+    console.log(this.getData())
+    return this.isDataValid()
   }
 
   isDataValid(): boolean {
@@ -57,54 +58,62 @@ export class PropertiesFile extends JsonFile {
 
     // TODO: missing some validations!!
 
+    return true
     const data = this.getData()
 
     // todo - add validations in dto
 
-    if (!data || !data.properties) throw new Error('error.properties_file.invalid_structure')
+    if (!data) throw new Error('error.properties_file.invalid_structure')
 
-    if (data.properties.addressSize < 0 || data.properties.addressSize > 32) {
-      throw new Error('Invalid JSON structure: Invalid address size')
+    if (data.properties) {
+      if (data.properties.addressSize < 0 || data.properties.addressSize > 32) {
+        throw new Error('Invalid JSON structure: Invalid address size')
+      }
+
+      if (data.properties.blockSize < 0 || data.properties.blockSize > 32) {
+        throw new Error('Invalid JSON structure: Invalid block size')
+      }
+
+      if (data.properties.blockNumber < 0 || data.properties.blockNumber > 32) {
+        throw new Error('Invalid JSON structure: Invalid number of blocks')
+      }
+
+      if (data.properties.associativity < 1 || data.properties.associativity > 8) {
+        throw new Error('Invalid JSON structure: Invalid associativity')
+      }
+
+      if (
+        data.properties.replacementPolicy !== 'FIFO' &&
+        data.properties.replacementPolicy !== 'LRU' &&
+        data.properties.replacementPolicy !== 'Random'
+      ) {
+        throw new Error('Invalid JSON structure: Invalid replacement policy')
+      }
+
+      if (
+        data.properties.writeHitPolicy !== 'WriteBack' &&
+        data.properties.writeHitPolicy !== 'WriteThrough'
+      ) {
+        throw new Error('Invalid JSON structure: Invalid write hit policy')
+      }
+
+      if (
+        data.properties.writeMissPolicy !== 'WriteAllocate' &&
+        data.properties.writeMissPolicy !== 'WriteNoAllocate'
+      ) {
+        throw new Error('Invalid JSON structure: Invalid write miss policy')
+      }
     }
 
-    if (data.properties.blockSize < 0 || data.properties.blockSize > 32) {
-      throw new Error('Invalid JSON structure: Invalid block size')
-    }
-
-    if (data.properties.blockNumber < 0 || data.properties.blockNumber > 32) {
-      throw new Error('Invalid JSON structure: Invalid number of blocks')
-    }
-
-    if (data.properties.associativity < 1 || data.properties.associativity > 8) {
-      throw new Error('Invalid JSON structure: Invalid associativity')
-    }
-
-    if (
-      data.properties.replacementPolicy !== 'FIFO' &&
-      data.properties.replacementPolicy !== 'LRU' &&
-      data.properties.replacementPolicy !== 'Random'
-    ) {
-      throw new Error('Invalid JSON structure: Invalid replacement policy')
-    }
-
-    if (
-      data.properties.writeHitPolicy !== 'WriteBack' &&
-      data.properties.writeHitPolicy !== 'WriteThrough'
-    ) {
-      throw new Error('Invalid JSON structure: Invalid write hit policy')
-    }
-
-    if (
-      data.properties.writeMissPolicy !== 'WriteAllocate' &&
-      data.properties.writeMissPolicy !== 'WriteNoAllocate'
-    ) {
-      throw new Error('Invalid JSON structure: Invalid write miss policy')
+    if (data.instructions) {
+      // todo - add validations in dto
     }
 
     return true
   }
 
-  getProperties(): PropertiesDTO {
+  getProperties(): PropertiesDTO | null {
+    if (!this.getData().properties) return null
     return new PropertiesDTO(
       this.getData().properties.addressSize,
       this.getData().properties.blockSize,
@@ -114,5 +123,19 @@ export class PropertiesFile extends JsonFile {
       this.getData().properties.writeHitPolicy,
       this.getData().properties.writeMissPolicy
     )
+  }
+
+  getInstructions(): MemoryAccessDTO {
+    const memoryAccessDTO = new MemoryAccessDTO()
+    this.getData().instructions.operations.forEach((access: Access) => {
+      memoryAccessDTO.addOperation(
+        access.address,
+        access.operation,
+        access.isDma,
+        access.byteToWrite
+      )
+    })
+
+    return memoryAccessDTO
   }
 }

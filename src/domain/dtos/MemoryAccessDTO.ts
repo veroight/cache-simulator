@@ -32,4 +32,5 @@ class MemoryAccessDTO {
   }
 }
 
+export type { Access }
 export { MemoryAccessDTO }

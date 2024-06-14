@@ -8,15 +8,21 @@ import MemoryAccess from './MemoryAccess.vue'
 import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
 import { MemoryAccessDTO } from '@/domain/dtos/MemoryAccessDTO'
 import { ref } from 'vue'
-import { PropertiesFile } from '@/domain/JsonFile'
+import { PropertiesAndInstructionsFile } from '@/domain/JsonFile'
 import { useI18n } from 'vue-i18n'
+import Dialog from 'primevue/dialog'
+import InputText from 'primevue/inputtext'
+import InputSwitch from 'primevue/inputswitch'
 
 const { t } = useI18n()
 
 const properties = ref(null as PropertiesDTO | null)
 const operations = ref(null as MemoryAccessDTO | null)
+const showDialog = ref(false)
+const importFile = ref(null as PropertiesAndInstructionsFile | null)
 
-const showProperties = ref(true)
+const importPropertiesSwitch = ref(false)
+const importInstructionsSwitch = ref(false)
 
 const emit = defineEmits(['success'])
 
@@ -46,12 +52,30 @@ const handleFileUpload = async (event: any) => {
   }
 
   try {
-    const propertiesFile = new PropertiesFile()
-    properties.value = await propertiesFile.readFromFile(file)
-    console.log('properties', properties.value)
-    showProperties.value = true
+    const propertiesAndInstructionsFile = await new PropertiesAndInstructionsFile()
+    await propertiesAndInstructionsFile.readFromFile(file)
+
+    showDialog.value = true
+
+    importFile.value = propertiesAndInstructionsFile
   } catch (error: any) {
     alert(t(error.message))
+  }
+}
+
+const handleDialog = () => {
+  if (importFile.value) {
+    if (importInstructionsSwitch.value) {
+      operations.value = importFile.value.getInstructions()
+    }
+    if (importPropertiesSwitch.value) {
+      properties.value = importFile.value.getProperties()
+    }
+    showDialog.value = false
+    // properties.value = importFile.value.getProperties()
+    // operations.value = importFile.value.getInstructions()
+    // console.log('properties', properties.value)
+    // console.log('operations', operations.value)
   }
 }
 </script>
@@ -79,6 +103,44 @@ const handleFileUpload = async (event: any) => {
                     @uploader="handleFileUpload"
                     customUpload
                   />
+                  <Dialog
+                    v-model:visible="showDialog"
+                    header="Edit Profile"
+                    :style="{ width: '25rem' }"
+                  >
+                    <span class="text-surface-600 dark:text-surface-0/70 block mb-5"
+                      >Update your information.</span
+                    >
+                    <div
+                      class="flex items-center gap-3 mb-3"
+                      v-if="importFile?.getInstructions().getOperations().length"
+                    >
+                      <label for="importInstructionsSwitch" class="font-semibold w-[6rem]"
+                        >Instructions</label
+                      >
+                      <InputSwitch
+                        id="importInstructionsSwitch"
+                        v-model="importInstructionsSwitch"
+                      />
+                    </div>
+
+                    <div v-if="importFile?.getProperties()" class="flex items-center gap-3 mb-3">
+                      <label for="importPropertiesSwitch" class="font-semibold w-[6rem]"
+                        >Properties</label
+                      >
+                      <InputSwitch id="importPropertiesSwitch" v-model="importPropertiesSwitch" />
+                    </div>
+
+                    <div class="flex justify-end gap-2">
+                      <Button
+                        type="button"
+                        label="Cancel"
+                        severity="secondary"
+                        @click="showDialog = false"
+                      ></Button>
+                      <Button type="button" label="Save" @click="handleDialog"></Button>
+                    </div>
+                  </Dialog>
                 </div>
                 <div class="font-medium">
                   <div>
@@ -142,6 +204,7 @@ const handleFileUpload = async (event: any) => {
               >
                 <MemoryAccess
                   :properties="properties as PropertiesDTO"
+                  :operations="operations as MemoryAccessDTO"
                   @operations="(() => handleOperations(handleSuccess))()"
                 />
               </div>

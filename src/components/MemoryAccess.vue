@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import Column from 'primevue/column'
 import DataTable from 'primevue/datatable'
 import InputText from 'primevue/inputtext'
@@ -11,13 +11,20 @@ import Tag from 'primevue/tag'
 import { useI18n } from 'vue-i18n'
 import { Operation } from '@/domain/Instruction'
 import { MemoryAccessDTO } from '@/domain/dtos/MemoryAccessDTO'
-import type { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
+import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
+import Dialog from 'primevue/dialog'
+import InputSwitch from 'primevue/inputswitch'
 
 const { t } = useI18n()
+
+const showDialog = ref(false)
+const exportInstructionsSwitch = ref(false)
+const exportPropertiesSwitch = ref(false)
 
 const emit = defineEmits(['operations'])
 const props = defineProps<{
   properties: PropertiesDTO
+  operations: MemoryAccessDTO
 }>()
 
 type MemoryAccess = {
@@ -28,15 +35,45 @@ type MemoryAccess = {
   byte?: string
 }
 
+// const memAccesses = ref<MemoryAccess[]>([
+//   {
+//     id: 1,
+//     address: '',
+//     operation: Operation.READ,
+//     byte: '',
+//     isDma: false
+//   }
+// ])
+
 const memAccesses = ref<MemoryAccess[]>([
-  {
-    id: 1,
-    address: '',
-    operation: Operation.READ,
-    byte: '',
-    isDma: false
-  }
+  // {
+  //   id: 1,
+  //   address: '',
+  //   operation: Operation.READ,
+  //   byte: '',
+  //   isDma: false
+  // }
 ])
+
+//watch operations
+watch(
+  () => props.operations,
+  (newOperations) => {
+    //load operations from props
+    memAccesses.value = []
+    props.operations.getOperations().forEach((operation) => {
+      console.log('operation', operation)
+      memAccesses.value.push({
+        id: memAccesses.value.length + 1,
+        address: operation.address.toString(2),
+        operation: operation.operation,
+        isDma: operation.isDma,
+        byte: operation.byteToWrite ? operation.byteToWrite.toString(2) : undefined
+      })
+    })
+  }
+)
+
 const editingRows = ref([])
 const operationTypes = ref([
   { label: t('operation.WRITE'), value: Operation.WRITE, severity: 'success' },
@@ -69,6 +106,51 @@ const updateByteVisibility = (data: MemoryAccess) => {
     data.byte = '' // Inicia com vazio
   }
 }
+
+function downloadObjectAsJson() {
+  const instructions = new MemoryAccessDTO()
+
+  if (exportInstructionsSwitch.value) {
+    memAccesses.value.forEach((operation) => {
+      instructions.addOperation(
+        parseInt(operation.address, 2),
+        operation.operation,
+        operation.isDma,
+        operation.byte ? parseInt(operation.byte, 2) : undefined
+      )
+    })
+  }
+
+  let properties = null
+
+  if (exportPropertiesSwitch.value) {
+    properties = new PropertiesDTO(
+      props.properties.getAddressSize(),
+      props.properties.getBlockSize(),
+      props.properties.getBlockNumber(),
+      props.properties.getAssociativity(),
+      props.properties.getReplacementPolicy(),
+      props.properties.getWriteHitPolicy(),
+      props.properties.getWriteMissPolicy()
+    )
+  }
+
+  let exportObj = null
+  if (properties) {
+    exportObj = { properties: { ...properties }, instructions: { ...instructions } }
+  } else {
+    exportObj = { instructions: { ...instructions } }
+  }
+
+  const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(exportObj))
+  const downloadAnchorNode = document.createElement('a')
+  downloadAnchorNode.setAttribute('href', dataStr)
+  downloadAnchorNode.setAttribute('download', 'configs' + '.json')
+  document.body.appendChild(downloadAnchorNode) // required for firefox
+  downloadAnchorNode.click()
+  downloadAnchorNode.remove()
+}
+
 const handleSubmit = () => {
   console.log('handleSubmit', memAccesses.value)
   if (memAccesses.value == null || memAccesses.value.length === 0) return
@@ -108,9 +190,43 @@ const handleSubmit = () => {
 
   emit('operations', operations)
 }
+
+const handleDialog = () => {
+  downloadObjectAsJson()
+  showDialog.value = false
+}
 </script>
 
 <template>
+  <Dialog v-model:visible="showDialog" header="Edit Profile" :style="{ width: '25rem' }">
+    <span class="text-surface-600 dark:text-surface-0/70 block mb-5">Update your information.</span>
+    <div class="flex items-center gap-3 mb-3">
+      <label for="importInstructionsSwitch" class="font-semibold w-[6rem]">Instructions</label>
+      <InputSwitch id="importInstructionsSwitch" v-model="exportInstructionsSwitch" />
+    </div>
+
+    <div class="flex items-center gap-3 mb-3">
+      <label for="importPropertiesSwitch" class="font-semibold w-[6rem]">Properties</label>
+      <InputSwitch id="importPropertiesSwitch" v-model="exportPropertiesSwitch" />
+    </div>
+
+    <div class="flex justify-end gap-2">
+      <Button
+        type="button"
+        label="Cancel"
+        severity="secondary"
+        @click="showDialog = false"
+      ></Button>
+      <Button type="button" label="Save" @click="handleDialog"></Button>
+    </div>
+  </Dialog>
+
+  <div class="flex justify-end">
+    <Button @click="showDialog = true" class="mt-5">
+      <ArrowDownTrayIcon class="mr-1.5 h-5 w-5" aria-hidden="true" />
+      {{ t('global.btn_export') }}
+    </Button>
+  </div>
   <div class="mt-3">
     <h1 class="text-lg font-semibold text-center">{{ $t('mem_access.title') }}</h1>
   </div>
