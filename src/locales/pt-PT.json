@@ -40,10 +40,10 @@
   "mem_access": {
     "title": "Acessos a Memória",
     "header_num": "Accesso",
-    "header_address": "Endereço",
+    "header_address": "Endereço (bin)",
     "header_operation": "Operação",
     "btn_add_access": "Adicionar Acesso",
-    "header_byte": "Byte",
+    "header_byte": "Byte (hex)",
     "header_dma": "DMA"
   },
   "instructions": {

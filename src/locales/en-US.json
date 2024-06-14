@@ -46,10 +46,10 @@
   "mem_access": {
     "title": "Memory Access",
     "header_num": "Access",
-    "header_address": "Address",
+    "header_address": "Address (bin)",
     "header_operation": "Operation",
     "btn_add_access": "Add access",
-    "header_byte": "Byte",
+    "header_byte": "Byte (hex)",
     "header_dma": "DMA"
   },
   "instructions": {
