@@ -225,8 +225,11 @@ const handleDialog = () => {
 </script>
 
 <template>
-  <Dialog v-model:visible="showDialog" header="Edit Profile" :style="{ width: '25rem' }">
-    <span class="text-surface-600 dark:text-surface-0/70 block mb-5">Update your information.</span>
+  <Dialog
+    v-model:visible="showDialog"
+    :header="$t('global.btn_export')"
+    :style="{ width: '25rem' }"
+  >
     <div class="flex items-center gap-3 mb-3">
       <label for="importInstructionsSwitch" class="font-semibold w-[6rem]">Instructions</label>
       <InputSwitch id="importInstructionsSwitch" v-model="exportInstructionsSwitch" />
