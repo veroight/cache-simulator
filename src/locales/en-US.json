@@ -4,6 +4,8 @@
     "btn_next": "Next",
     "btn_back": "Previous",
     "btn_finish": "Finish",
+    "yes": "Yes",
+    "no": "No",
     "btn_view": "View",
     "btn_upload": "Upload Configurations",
     "btn_export": "Export Configurations",

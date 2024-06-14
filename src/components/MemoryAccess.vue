@@ -14,6 +14,8 @@ import { MemoryAccessDTO } from '@/domain/dtos/MemoryAccessDTO'
 import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
 import Dialog from 'primevue/dialog'
 import InputSwitch from 'primevue/inputswitch'
+import { ArrowDownTrayIcon } from '@heroicons/vue/24/outline'
+import ToggleButton from 'primevue/togglebutton'
 
 const { t } = useI18n()
 
@@ -273,7 +275,7 @@ const handleDialog = () => {
       scrollHeight="300px"
     >
       <Column rowReorder :reorderableColumn="false" headerStyle="width: 1rem" />
-      <Column field="address" :header="$t('mem_access.header_address')">
+      <Column field="address" :header="$t('mem_access.header_address')" style="width: 20%">
         <template #editor="{ data, field }">
           <InputText
             class="grid grid-flow-col justify-stretch"
@@ -282,7 +284,7 @@ const handleDialog = () => {
           />
         </template>
       </Column>
-      <Column field="operation" :header="$t('mem_access.header_operation')">
+      <Column field="operation" :header="$t('mem_access.header_operation')" style="width: 20%">
         <template #editor="{ data, field }">
           <Dropdown
             v-model="data[field]"
@@ -313,7 +315,7 @@ const handleDialog = () => {
       </Column>
 
       <!-- Coluna Byte visível apenas se a operação for WRITE -->
-      <Column field="byte" :header="$t('mem_access.header_byte')">
+      <Column field="byte" :header="$t('mem_access.header_byte')" style="width: 20%">
         <template #editor="{ data, field }">
           <InputText
             v-if="data.operation === Operation.WRITE"
@@ -328,12 +330,24 @@ const handleDialog = () => {
 
       <!-- checkbox dma -->
 
-      <Column field="isDma" :header="$t('mem_access.header_dma')">
+      <Column field="isDma" :header="$t('mem_access.header_dma')" style="width: 20%">
         <template #editor="{ data, field }">
-          <Checkbox v-model="data[field]" :binary="true"></Checkbox>
+          <div>
+            <ToggleButton
+              :onLabel="t('global.yes')"
+              :offLabel="t('global.no')"
+              v-model="data[field]"
+            />
+          </div>
         </template>
         <template #body="{ data }">
-          <Checkbox v-model="data.isDma" :binary="true" :disabled="true"></Checkbox>
+          <div>
+            <ToggleButton
+              :onLabel="t('global.yes')"
+              :offLabel="t('global.no')"
+              v-model="data.isDma"
+            />
+          </div>
         </template>
       </Column>
 
@@ -341,6 +355,7 @@ const handleDialog = () => {
         field="deleteRow"
         headerStyle="text-align: center"
         bodyStyle="text-align: center; overflow: visible"
+        style="width: 20%"
       >
         <template v-slot:body="slotProps">
           <Button

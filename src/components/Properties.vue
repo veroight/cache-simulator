@@ -6,8 +6,8 @@ import InputNumber from 'primevue/inputnumber'
 import Dropdown from 'primevue/dropdown'
 import Button from 'primevue/button'
 import { useI18n } from 'vue-i18n'
+import InputGroup from 'primevue/inputgroup'
 
-import { ArrowDownTrayIcon } from '@heroicons/vue/24/outline'
 const { t } = useI18n()
 
 const blockSizeOptions = [
@@ -143,7 +143,30 @@ const update = () => {
 
   <div class="props flex flex-col justify-center items-center">
     <div>
-      <div class="flex flex-col gap-2">
+      <div class="flex gap-5">
+        <div>
+          <div class="flex flex-col gap-2">
+            <label for="address_size" class="font-bold">{{ $t('property.address_width') }}:</label>
+            <InputNumber v-model="addressSize" inputId="integeronly" :min="1" :max="20" />
+          </div>
+        </div>
+
+        <div>
+          <div class="flex flex-col gap-2">
+            <label class="font-bold" for="block_size">{{ $t('property.block_size') }}:</label>
+            <Dropdown v-model="blockSize" :options="blockSizeOptions" optionLabel="text" />
+          </div>
+        </div>
+
+        <div>
+          <div class="flex flex-col gap-2">
+            <label class="font-bold" for="num_blocks">{{ $t('property.num_blocks') }}:</label>
+            <Dropdown v-model="blockNumber" :options="blockNumberOptions" optionLabel="text" />
+          </div>
+        </div>
+      </div>
+
+      <!-- <div class="flex flex-col gap-2">
         <label for="address_size">{{ $t('property.address_width') }}:</label>
         <InputNumber v-model="addressSize" inputId="integeronly" :min="1" :max="20" />
       </div>
@@ -156,10 +179,10 @@ const update = () => {
       <div class="flex flex-col gap-2">
         <label for="num_blocks">{{ $t('property.num_blocks') }}:</label>
         <Dropdown v-model="blockNumber" :options="blockNumberOptions" optionLabel="text" />
-      </div>
+      </div> -->
 
-      <div class="flex flex-col gap-2">
-        <label for="associativity">{{ $t('property.associativity') }}:</label>
+      <div class="flex flex-col gap-2 mt-2">
+        <label class="font-bold" for="associativity">{{ $t('property.associativity') }}:</label>
         <div class="flex gap-2">
           <input type="radio" id="one" name="associativity" value="1" v-model="associativity" />
           <label for="one">1</label>
@@ -172,32 +195,42 @@ const update = () => {
         </div>
       </div>
 
-      <div class="flex flex-col gap-2">
-        <label for="replacement_policy">{{ $t('property.replacement_policy') }}:</label>
-        <Dropdown v-model="replacement" :options="['LRU', 'FIFO', 'Random']" />
-      </div>
+      <div class="flex gap-5 mt-2">
+        <div>
+          <div class="flex flex-col gap-2">
+            <label class="font-bold" for="replacement_policy"
+              >{{ $t('property.replacement_policy') }}:</label
+            >
+            <Dropdown v-model="replacement" :options="['LRU', 'FIFO', 'Random']" />
+          </div>
+        </div>
 
-      <div class="flex flex-col gap-2">
-        <label for="write_hit">{{ $t('property.write_hit') }}:</label>
-        <Dropdown
-          v-model="writeHit"
-          :options="writeHitOptions"
-          optionLabel="text"
-          optionValue="value"
-        />
-      </div>
+        <div>
+          <div class="flex flex-col gap-2">
+            <label class="font-bold" for="write_hit">{{ $t('property.write_hit') }}:</label>
+            <Dropdown
+              v-model="writeHit"
+              :options="writeHitOptions"
+              optionLabel="text"
+              optionValue="value"
+            />
+          </div>
+        </div>
 
-      <div class="flex flex-col gap-2">
-        <label for="write_miss">{{ $t('property.write_miss') }}:</label>
-        <Dropdown
-          v-model="writeMiss"
-          :options="writeMissOptions"
-          optionLabel="text"
-          optionValue="value"
-        />
+        <div>
+          <div class="flex flex-col gap-2">
+            <label class="font-bold" for="write_miss">{{ $t('property.write_miss') }}:</label>
+            <Dropdown
+              v-model="writeMiss"
+              :options="writeMissOptions"
+              optionLabel="text"
+              optionValue="value"
+            />
+          </div>
+        </div>
       </div>
     </div>
-    <Button @click="update()" :label="t('global.btn_confirm')" class="mt-2" icon="pi pi-check" />
+    <Button @click="update()" :label="t('global.btn_confirm')" class="mt-10" icon="pi pi-check" />
   </div>
 </template>
 <style scoped>
