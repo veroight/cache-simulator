@@ -4,9 +4,15 @@
     "btn_next": "Next",
     "btn_back": "Previous",
     "btn_finish": "Finish",
+    "yes": "Yes",
+    "no": "No",
     "btn_view": "View",
-    "btn_upload": "Upload parameters",
-    "btn_export": "Export parameters"
+    "btn_upload": "Upload Configurations",
+    "btn_export": "Export Configurations",
+    "delete_confirmation": "Are you sure you want to delete?"
+  },
+  "toast": {
+    "import_success": "Configurations imported successfully"
   },
   "operation": {
     "READ": "Read",
@@ -40,10 +46,10 @@
   "mem_access": {
     "title": "Memory Access",
     "header_num": "Access",
-    "header_address": "Address",
+    "header_address": "Address (bin)",
     "header_operation": "Operation",
     "btn_add_access": "Add access",
-    "header_byte": "Byte",
+    "header_byte": "Byte (hex)",
     "header_dma": "DMA"
   },
   "instructions": {
@@ -85,8 +91,11 @@
     },
     "operations": {
       "invalid_address": "Invalid address",
+      "invalid_address_size": "Invalid address size",
       "invalid_operation": "Invalid operation",
-      "invalid_operations": "Invalid operations"
+      "invalid_operations": "Invalid operations",
+      "invalid_byte": "Invalid write byte",
+      "invalid_byte_value": "Byte value must be hexadecimal"
     }
   }
 }

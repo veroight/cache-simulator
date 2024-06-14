@@ -65,26 +65,34 @@ class Simulator {
 
     switch (currentInstruction.getOperation()) {
       case Operation.READ: {
-        const hit = this.cacheL1.read(currentInstruction.getAddress())
+        if (currentInstruction.getIsDma()) {
+          DMA.read(this.cacheL1, currentInstruction.getAddress(), this.mainMemory)
 
-        if (hit) {
-          console.log('HIT')
-          this.instructions[this.currentInstructionIndex].setResult(Result.HIT)
-          this.statistics.incrementHits()
+          this.instructions[this.currentInstructionIndex].setResult(Result.DMA)
         } else {
-          console.log('MISS')
-          this.instructions[this.currentInstructionIndex].setResult(Result.MISS)
-          this.statistics.incrementMisses()
-          const block = this.mainMemory.find(currentInstruction.getAddress())
-          if (block) {
-            const data = block.getData()
-            if (data) {
-              this.cacheL1.setBlock(currentInstruction.getAddress(), data)
+          const hit = this.cacheL1.read(currentInstruction.getAddress())
+
+          if (hit) {
+            console.log('HIT')
+            this.instructions[this.currentInstructionIndex].setResult(Result.HIT)
+            this.statistics.incrementHits()
+          } else {
+            console.log('MISS')
+            this.instructions[this.currentInstructionIndex].setResult(Result.MISS)
+            this.statistics.incrementMisses()
+            const block = this.mainMemory.find(currentInstruction.getAddress())
+            if (block) {
+              const data = block.getData()
+              if (data) {
+                this.cacheL1.setBlock(currentInstruction.getAddress(), data)
+              }
             }
           }
+          // set the visit index to the block visited indexes
+          this.cacheL1
+            .find(currentInstruction.getAddress())
+            ?.addAccess(this.currentInstructionIndex)
         }
-        // set the visit index to the block visited indexes
-        this.cacheL1.find(currentInstruction.getAddress())?.addAccess(this.currentInstructionIndex)
         break
       }
       case Operation.WRITE: {

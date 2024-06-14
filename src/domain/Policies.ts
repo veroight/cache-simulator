@@ -149,6 +149,24 @@ class DMA {
     // coloca o bloco na cache invalido
     block?.setValid(false)
   }
+
+  static read(cache: CacheL1, address: Address, mainMemory: MainMemory) {
+    // read dma
+    // ver se bloco esta na cache e se esta dirty , se estiver
+    //   - le o bloco da cache e nao faz mais nada?
+    //   - atualiza a memoria(e coloca dirty a 0) e na proxima vez le diretamente da memoria
+
+    console.log('DMA')
+    //procura bloco na cache e se estiver dirty e valid, escreve na memória principal(atualiza)
+    const block = cache.find(address)
+    if (block?.getDirty() && block?.getValid()) {
+      const blockClone = block.getData()?.slice()
+      mainMemory.find(address)?.setData(blockClone as number[])
+
+      // remove o dirty
+      block.setDirty(false)
+    }
+  }
 }
 
 export { WriteBack, WriteThrough, WriteAllocate, WriteNoAllocate, DMA }

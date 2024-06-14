@@ -4,9 +4,15 @@
     "btn_next": "Próximo",
     "btn_back": "Anterior",
     "btn_finish": "Finalizar",
+    "yes": "Sim",
+    "no": "Não",
     "btn_view": "Ver",
-    "btn_upload": "Carregar parâmetros",
-    "btn_export": "Exportar parâmetros"
+    "btn_upload": "Carregar Configurações",
+    "btn_export": "Exportar Configurações",
+    "delete_confirmation": "Tem a certeza que deseja eliminar?"
+  },
+  "toast": {
+    "import_success": "Configurações importadas com sucesso"
   },
   "operation": {
     "READ": "Leitura",
@@ -34,10 +40,10 @@
   "mem_access": {
     "title": "Acessos a Memória",
     "header_num": "Accesso",
-    "header_address": "Endereço",
+    "header_address": "Endereço (bin)",
     "header_operation": "Operação",
     "btn_add_access": "Adicionar Acesso",
-    "header_byte": "Byte",
+    "header_byte": "Byte (hex)",
     "header_dma": "DMA"
   },
   "instructions": {
@@ -73,8 +79,11 @@
     },
     "operations": {
       "invalid_address": "Endereço inválido",
+      "invalid_address_size": "Tamanho do endereço inválido",
       "invalid_operation": "Operação inválida",
-      "invalid_operations": "Operações inválidas"
+      "invalid_operations": "Operações inválidas",
+      "invalid_byte": "Byte na operação de escrita inválido",
+      "invalid_byte_value": "O valor do byte na operação de escrita deve ser hexadecimal"
     }
   }
 }

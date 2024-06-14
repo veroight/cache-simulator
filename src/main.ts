@@ -6,6 +6,9 @@ import App from './App.vue'
 import router from './router'
 
 import PrimeVue from 'primevue/config'
+import 'primeicons/primeicons.css'
+
+import ToastService from 'primevue/toastservice'
 
 // @ts-ignore
 import Aura from '@/presets/aura'
@@ -30,7 +33,7 @@ app.use(PrimeVue, {
   unstyled: true,
   pt: Aura
 })
-
+app.use(ToastService)
 app.use(router)
 app.use(i18n)
 

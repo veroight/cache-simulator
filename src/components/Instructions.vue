@@ -25,7 +25,10 @@ const props = defineProps<{
         <tr
           v-for="(instruction, index) in props.instructions"
           :key="index"
-          :class="{ 'red-text': index == props.currentInstructionIndex }"
+          :class="{
+            'current-instruction': index == props.currentInstructionIndex,
+            'runned-instruction': index < props.currentInstructionIndex
+          }"
         >
           <td>{{ index + 1 }}</td>
           <td>
@@ -71,5 +74,14 @@ table tr td {
 
 .red-text {
   color: red;
+}
+
+.current-instruction {
+  font-weight: bold;
+  background-color: #f9f9f9;
+}
+
+.runned-instruction {
+  color: #999;
 }
 </style>
