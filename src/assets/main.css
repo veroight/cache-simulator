@@ -8,6 +8,8 @@
 
 th {
   background-color: #f1f1f1 !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
 }
 
 :root {

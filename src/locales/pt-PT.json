@@ -52,7 +52,7 @@
     "header_address": "Endereço",
     "header_instruction": "Instrução",
     "header_result": "Resultado",
-    "btn_run_instruction": "Executar Instrução",
+    "btn_run_instruction": "Executar",
     "header_byte": "Byte"
   },
   "cache": {

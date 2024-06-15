@@ -8,7 +8,7 @@ const props = defineProps<{
 
 <template>
   <div class="stats">
-    <h2>{{ $t('statistics.title') }}</h2>
+    <h2 class="text-xl font-bold">{{ $t('statistics.title') }}</h2>
     <table>
       <thead>
         <tr>

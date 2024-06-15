@@ -59,9 +59,9 @@ const props = defineProps<{
         <SetLanguage />
       </div>
 
-      <div class="hidden lg:flex lg:flex-1 lg:justify-end" v-if="props.simulator">
+      <!-- <div class="hidden lg:flex lg:flex-1 lg:justify-end" v-if="props.simulator">
         <Button label="Restart" @click="restart" severity="danger" />
-      </div>
+      </div> -->
     </nav>
 
     <Dialog class="lg:hidden" @close="mobileMenuOpen = false" :open="mobileMenuOpen">

@@ -58,7 +58,7 @@
     "header_address": "Address",
     "header_instruction": "Instruction",
     "header_result": "Result",
-    "btn_run_instruction": "Run current instruction",
+    "btn_run_instruction": "Run",
     "header_byte": "Byte"
   },
   "cache": {
