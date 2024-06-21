@@ -16,7 +16,8 @@ const blockSizeOptions = [
   { value: 4, text: '4 bytes' },
   { value: 8, text: '8 bytes' },
   { value: 16, text: '16 bytes' },
-  { value: 32, text: '32 bytes' }
+  { value: 32, text: '32 bytes' },
+  { value: 64, text: '64 bytes' }
 ]
 
 const blockNumberOptions = [
@@ -25,7 +26,13 @@ const blockNumberOptions = [
   { value: 4, text: '4 blocks' },
   { value: 8, text: '8 blocks' },
   { value: 16, text: '16 blocks' },
-  { value: 32, text: '32 blocks' }
+  { value: 32, text: '32 blocks' },
+  { value: 64, text: '64 blocks' },
+  { value: 128, text: '128 blocks' },
+  { value: 256, text: '256 blocks' },
+  { value: 512, text: '512 blocks' },
+  { value: 1024, text: '1024 blocks' },
+  { value: 2048, text: '2048 blocks' }
 ]
 
 const writeHitOptions = ref([
@@ -71,27 +78,27 @@ const emit = defineEmits(['properties'])
 
 console.log('props', props.fileProperties)
 
-function downloadObjectAsJson() {
-  const properties = new PropertiesDTO(
-    addressSize.value,
-    blockSize.value.value,
-    blockNumber.value.value,
-    associativity.value,
-    replacement.value,
-    writeHit.value,
-    writeMiss.value
-  )
+// function downloadObjectAsJson() {
+//   const properties = new PropertiesDTO(
+//     addressSize.value,
+//     blockSize.value.value,
+//     blockNumber.value.value,
+//     associativity.value,
+//     replacement.value,
+//     writeHit.value,
+//     writeMiss.value
+//   )
 
-  const exportObj = { properties: { ...properties } }
+//   const exportObj = { properties: { ...properties } }
 
-  const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(exportObj))
-  const downloadAnchorNode = document.createElement('a')
-  downloadAnchorNode.setAttribute('href', dataStr)
-  downloadAnchorNode.setAttribute('download', 'properties' + '.json')
-  document.body.appendChild(downloadAnchorNode) // required for firefox
-  downloadAnchorNode.click()
-  downloadAnchorNode.remove()
-}
+//   const dataStr = 'data:text/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(exportObj))
+//   const downloadAnchorNode = document.createElement('a')
+//   downloadAnchorNode.setAttribute('href', dataStr)
+//   downloadAnchorNode.setAttribute('download', 'properties' + '.json')
+//   document.body.appendChild(downloadAnchorNode) // required for firefox
+//   downloadAnchorNode.click()
+//   downloadAnchorNode.remove()
+// }
 
 //todo usar enum para associativity
 
@@ -141,9 +148,9 @@ const update = () => {
     </Button>
   </div> -->
 
-  <div class="props flex flex-col justify-center items-center">
-    <div>
-      <div class="flex gap-5">
+  <div class="flex justify-center">
+    <div class="props flex flex-col justify-center">
+      <div class="flex gap-5 flex-col md:flex-row">
         <div>
           <div class="flex flex-col gap-2">
             <label for="address_size" class="font-bold">{{ $t('property.address_width') }}:</label>
@@ -181,21 +188,21 @@ const update = () => {
         <Dropdown v-model="blockNumber" :options="blockNumberOptions" optionLabel="text" />
       </div> -->
 
-      <div class="flex flex-col gap-2 mt-2">
+      <div class="flex gap-2 mt-2 flex-col">
         <label class="font-bold" for="associativity">{{ $t('property.associativity') }}:</label>
-        <div class="flex gap-2">
+        <div class="">
           <input type="radio" id="one" name="associativity" value="1" v-model="associativity" />
-          <label for="one">1</label>
+          <label for="one" class="m-2">1</label>
           <input type="radio" id="two" name="associativity" value="2" v-model="associativity" />
-          <label for="two">2</label>
+          <label for="two" class="m-2">2</label>
           <input type="radio" id="four" name="associativity" value="4" v-model="associativity" />
-          <label for="four">4</label>
+          <label for="four" class="m-2">4</label>
           <input type="radio" id="eight" name="associativity" value="8" v-model="associativity" />
-          <label for="eight">8-way</label>
+          <label for="eight" class="m-2">8-way</label>
         </div>
       </div>
 
-      <div class="flex gap-5 mt-2">
+      <div class="flex gap-5 mt-2 flex-col md:flex-row">
         <div>
           <div class="flex flex-col gap-2">
             <label class="font-bold" for="replacement_policy"
@@ -230,6 +237,8 @@ const update = () => {
         </div>
       </div>
     </div>
+  </div>
+  <div class="flex justify-center mb-3">
     <Button @click="update()" :label="t('global.btn_confirm')" class="mt-10" icon="pi pi-check" />
   </div>
 </template>

@@ -10,8 +10,10 @@ import Configurations from '@/components/Configurations.vue'
 import Instructions from '@/components/Instructions.vue'
 import Statistics from '@/components/Statistics.vue'
 import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
-import { PlayIcon } from '@heroicons/vue/24/outline'
+import { PlayPauseIcon } from '@heroicons/vue/24/outline'
+import { ArrowUturnLeftIcon } from '@heroicons/vue/24/outline'
 import { MemoryAccessDTO } from '@/domain/dtos/MemoryAccessDTO'
+import Button from 'primevue/button'
 
 let properties = ref(null as PropertiesDTO | null)
 let operations = ref(null as MemoryAccessDTO | null)
@@ -81,8 +83,8 @@ const handleOperations = (memAccessesDto: MemoryAccessDTO) => {
     <Configurations @success="handleSuccess" />
   </div>
 
-  <div class="parent">
-    <div class="div1" v-if="state.simulator">
+  <div class="parent" v-if="state.simulator">
+    <div class="div1 p-3">
       <!-- <NextInstruction
         :addressWidth="properties.getAddressSize()"
         :instruction="state.simulator.getCurrentInstruction()"
@@ -94,27 +96,12 @@ const handleOperations = (memAccessesDto: MemoryAccessDTO) => {
         :currentInstructionIndex="state.simulator.getCurrentInstructionIndex()"
       />
 
-      <div>
-        <button
-          @click="
-            () => {
-              state.simulator?.runCurrentInstruction()
-              state.simulator?.nextInstruction()
-            }
-          "
-          type="button"
-          class="inline-flex items-center gap-x-1.5 rounded-md bg-indigo-600 px-2.5 py-1.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
-        >
-          <PlayIcon class="-ml-0.5 h-5 w-5" aria-hidden="true" />
-          {{ $t('instructions.btn_run_instruction') }}
-        </button>
-      </div>
       <!-- <button @click="() => state.simulator?.nextInstruction()">Next instruction</button> -->
     </div>
     <div class="div2" v-if="state.simulator">
       <Cache :cache="state.simulator.getCache() as CacheL1" />
     </div>
-    <div class="div3" v-if="state.simulator && properties">
+    <div class="div3 max-sm:hidden" v-if="state.simulator && properties">
       <Ram
         :nBitsOffset="properties.getOffsetBits()"
         :addressWidth="properties.getAddressSize()"
@@ -125,27 +112,87 @@ const handleOperations = (memAccessesDto: MemoryAccessDTO) => {
     <div class="div4" v-if="state.simulator">
       <Statistics :statistics="state.simulator.getStatistics()" />
     </div>
-    <div class="div5" v-if="state.simulator">
+
+    <!-- <div class="div5" v-if="state.simulator">
       <AdressVisualizer
         :address="state.simulator.getCurrentInstruction()[0].getAddress()"
         style="margin-top: 20px"
       />
+    </div> -->
+    <div class="div6 sticky" v-if="state.simulator">
+      <div class="w-full bg-sky-800 h-32 bg-opacity-10 rounded-lg border border-teal-700">
+        <div class="flex h-full items-center gap-4 justify-center">
+          <div>
+            <Button
+              @click="
+                () => {
+                  state.simulator?.runCurrentInstruction()
+                  state.simulator?.nextInstruction()
+                }
+              "
+              type="button"
+            >
+              <div class="flex gap-2">
+                <PlayPauseIcon class="-ml-0.5 h-5 w-5" aria-hidden="true" />
+                <span>{{ $t('instructions.btn_run_instruction') }}</span>
+              </div>
+            </Button>
+          </div>
+          <div>
+            <Button label="Restart" @click="handleRestartSimulator" severity="danger">
+              <div class="flex gap-2">
+                <ArrowUturnLeftIcon class="-ml-0.5 h-5 w-5" aria-hidden="true" />
+                <span>{{ $t('global.btn_restart') }}</span>
+              </div>
+            </Button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-.parent {
-  max-height: 100vh;
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  grid-template-rows: repeat(4, 1fr);
-  grid-column-gap: 0px;
-  grid-row-gap: 0px;
+.div1 {
+  grid-area: instructions;
+  background-color: #f2e9e929;
+}
+.div2 {
+  grid-area: cache;
+}
+.div3 {
+  grid-area: ram;
+}
+.div4 {
+  grid-area: statistics;
+}
+.div5 {
+  grid-area: explain;
+}
+.div6 {
+  grid-area: controllers;
 }
 
-.div1 {
+.parent {
+  height: calc(100vh - 60px);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  grid-column-gap: 2rem;
+  grid-row-gap: 2rem;
+  justify-items: stretch;
+
+  grid-template-areas:
+    '. instructions instructions instructions instructions instructions instructions instructions instructions statistics statistics .'
+    '. instructions instructions instructions instructions instructions instructions instructions instructions statistics statistics .'
+    '. cache cache cache cache ram ram ram ram explain explain .'
+    '. cache cache cache cache ram ram ram ram explain explain .'
+    '. . controllers controllers controllers controllers controllers controllers . . . .';
+}
+
+/* .div1 {
   grid-area: 1 / 2 / 3 / 9;
+  background-color: #f2e9e929;
 }
 .div2 {
   grid-area: 3 / 2 / 5 / 5;
@@ -154,9 +201,31 @@ const handleOperations = (memAccessesDto: MemoryAccessDTO) => {
   grid-area: 3 / 6 / 5 / 9;
 }
 .div4 {
-  grid-area: 1 / 10 / 2 / 13;
+  grid-area: 1 / 9 / 2 / 12;
 }
 .div5 {
-  grid-area: 3 / 10 / 5 / 13;
+  grid-area: 3 / 9/ 5 / 12;
+}
+.div6 {
+  grid-area: 5 / 3 / 5 / 8;
+} */
+
+@media (max-width: 600px) {
+  .parent {
+    height: auto;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto auto auto auto auto; /* Define each row to adjust based on content size */
+    grid-template-areas:
+      'statistics statistics statistics statistics statistics statistics statistics statistics statistics statistics statistics statistics'
+      'instructions instructions instructions instructions instructions instructions instructions instructions instructions instructions instructions instructions'
+      'cache cache cache cache cache cache cache cache cache cache cache cache'
+      'ram ram ram ram ram ram ram ram ram ram ram ram'
+      'controllers controllers controllers controllers controllers controllers controllers controllers controllers controllers controllers controllers';
+  }
+
+  .div3,
+  .div2 {
+    height: 200px;
+  }
 }
 </style>

@@ -7,9 +7,11 @@
     "yes": "Yes",
     "no": "No",
     "btn_view": "View",
-    "btn_upload": "Upload Configurations",
-    "btn_export": "Export Configurations",
-    "delete_confirmation": "Are you sure you want to delete?"
+    "btn_upload": "Upload",
+    "btn_export": "Export",
+    "delete_confirmation": "Are you sure you want to delete?",
+    "change_language_confirmation": "Are you sure you want to change the language? Some data may be lost.",
+    "btn_restart": "Restart"
   },
   "toast": {
     "import_success": "Configurations imported successfully"
@@ -58,7 +60,7 @@
     "header_address": "Address",
     "header_instruction": "Instruction",
     "header_result": "Result",
-    "btn_run_instruction": "Run current instruction",
+    "btn_run_instruction": "Run",
     "header_byte": "Byte"
   },
   "cache": {

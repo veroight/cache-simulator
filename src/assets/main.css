@@ -8,6 +8,8 @@
 
 th {
   background-color: #f1f1f1 !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
 }
 
 :root {
@@ -44,7 +46,7 @@ th {
   --primary-highlight-inverse: var(--primary-700);
   --primary-highlight-hover-opacity: 0.2;
 }
-.dark {
+/* .dark {
   --primary: var(--primary-400);
   --primary-inverse: var(--surface-900);
   --primary-hover: var(--primary-300);
@@ -75,8 +77,7 @@ th {
     --primary-highlight-opacity: 0.1;
     --primary-highlight-inverse: var(--surface-0);
     --primary-highlight-hover-opacity: 0.2;
-  }
-}
+  } */
 
 /* @import './base.css'; */
 

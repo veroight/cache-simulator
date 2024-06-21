@@ -5,6 +5,7 @@ import Button from 'primevue/button'
 import FileUpload from 'primevue/fileupload'
 import Properties from './Properties.vue'
 import MemoryAccess from './MemoryAccess.vue'
+import AdressDivision from './AdressDivision.vue'
 import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
 import { MemoryAccessDTO } from '@/domain/dtos/MemoryAccessDTO'
 import { ref } from 'vue'
@@ -94,7 +95,7 @@ const handleDialog = () => {
 <template>
   <h1 class="text-2xl font-bold text-center">{{ $t('configs.title') }}</h1>
   <div class="flex justify-center">
-    <div class="w-1/2">
+    <div class="md:w-[55%] w-full">
       <Stepper>
         <StepperPanel :header="$t('configs.parameters')">
           <template #content="{ nextCallback }">
@@ -102,7 +103,7 @@ const handleDialog = () => {
               <div
                 class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950"
               >
-                <div class="card flex justify-end mr-10 mt-5">
+                <div class="card flex justify-end mr-10 mt-5 mb-5">
                   <FileUpload
                     mode="basic"
                     name="properties"
@@ -171,11 +172,13 @@ const handleDialog = () => {
         </StepperPanel>
         <StepperPanel :header="$t('configs.explainer')">
           <template #content="{ prevCallback, nextCallback }">
-            <div class="flex flex-col h-[12rem]">
+            <div class="flex flex-col">
               <div
                 class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium"
               >
-                <div class="">
+                <div class="mt-3">
+                  <AdressDivision />
+
                   <ul class="list-disc list-inside">
                     <li>{{ properties?.getAddressSize() }} bits para o endereço</li>
                     <li>{{ properties?.getOffsetBits() }} bits para o offset</li>
@@ -214,11 +217,23 @@ const handleDialog = () => {
               <div
                 class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950 px-8"
               >
+                <div class="card flex justify-end mt-5"></div>
                 <MemoryAccess
                   :properties="properties as PropertiesDTO"
                   :operations="operations as MemoryAccessDTO"
                   @operations="(() => handleOperations(handleSuccess))()"
-                />
+                >
+                  <FileUpload
+                    mode="basic"
+                    name="properties"
+                    accept=".json"
+                    :maxFileSize="1000000"
+                    :chooseLabel="$t('global.btn_upload')"
+                    :auto="true"
+                    @uploader="handleFileUpload"
+                    customUpload
+                  />
+                </MemoryAccess>
               </div>
             </div>
             <div class="flex pt-4 justify-between">

@@ -253,8 +253,10 @@ const handleDialog = () => {
     </div>
   </Dialog>
 
-  <div class="flex justify-end">
-    <Button @click="showDialog = true" class="mt-5">
+  <div class="flex justify-end gap-3 mb-5">
+    <slot></slot>
+
+    <Button @click="showDialog = true" class="font-medium !py-[0.3rem] !px-4">
       <ArrowDownTrayIcon class="mr-1.5 h-5 w-5" aria-hidden="true" />
       {{ t('global.btn_export') }}
     </Button>

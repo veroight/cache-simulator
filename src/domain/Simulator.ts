@@ -83,6 +83,10 @@ class Simulator {
             const block = this.mainMemory.find(currentInstruction.getAddress())
             if (block) {
               const data = block.getData()
+
+              //adicionar acesso ao bloco
+              block.addAccess(this.currentInstructionIndex)
+
               if (data) {
                 this.cacheL1.setBlock(currentInstruction.getAddress(), data)
               }
@@ -119,6 +123,11 @@ class Simulator {
             this.statistics.incrementHits()
           } else {
             console.log('MISS')
+
+            //adicionar acesso ao bloco
+            const block = this.mainMemory.find(currentInstruction.getAddress())
+            block?.addAccess(this.currentInstructionIndex)
+
             this.instructions[this.currentInstructionIndex].setResult(Result.MISS)
             this.statistics.incrementMisses()
           }

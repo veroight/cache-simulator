@@ -73,38 +73,48 @@ const blockAddress = (block: MemoryBlock) => {
     </table>
   </div>
   -->
-  <div id="memory">
-    <h1 class="text-xl font-bold">{{ $t('ram.title') }}</h1>
+  <div class="h-full">
+    <h1 class="text-xl font-bold h-[10%]">{{ $t('ram.title') }}</h1>
 
-    <DataTable
-      scrollable
-      :value="props.blocks"
-      showGridlines
-      scrollHeight="320px"
-      resizableColumns
-      columnResizeMode="fit"
-      :virtualScrollerOptions="{ itemSize: 40 }"
-    >
-      <Column field="id" :header="$t('ram.header_block')" :style="{ width: '50%' }">
-        <template #body="slotProps">
-          <span>{{ blockAddress(slotProps.data) }}</span>
-        </template>
-      </Column>
-      <Column :header="$t('ram.header_data')" :style="{ width: '50%' }">
-        <template #body="slotProps">
-          <button @click="showData(slotProps.data)" class="inline-flex">
-            <span><MagnifyingGlassCircleIcon class="h-5 w-5" /></span>
-            {{ $t('global.btn_view') }}
-          </button>
-        </template>
-      </Column>
-    </DataTable>
+    <div id="memory">
+      <DataTable
+        scrollable
+        :value="props.blocks"
+        showGridlines
+        scrollHeight="flex"
+        resizableColumns
+        columnResizeMode="fit"
+        :virtualScrollerOptions="{ itemSize: 46 }"
+      >
+        <Column field="id" :header="$t('ram.header_block')" :style="{ width: '50%' }">
+          <template #body="slotProps">
+            <span>{{ blockAddress(slotProps.data) }}</span>
+          </template>
+        </Column>
+        <Column :header="$t('ram.header_data')" :style="{ width: '50%' }">
+          <template #body="slotProps">
+            <button @click="showData(slotProps.data)" class="inline-flex text-green-600">
+              <span><MagnifyingGlassCircleIcon class="h-5 w-5 text-green-600" /></span>
+              {{ $t('global.btn_view') }}
+            </button>
+          </template>
+        </Column>
+        <Column :header="$t('cache.header_access')">
+          <template #body="{ data }">
+            <span v-for="(blockAccess, index) in data.getAccesses()" :key="index">
+              {{ blockAccess + 1 }},
+            </span>
+          </template>
+        </Column>
+      </DataTable>
+    </div>
   </div>
 </template>
 
 <style scoped>
 #memory {
-  margin-left: 50px;
+  /* margin-left: 50px; */
+  height: 90%;
 }
 
 table tr th,
