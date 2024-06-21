@@ -10,7 +10,8 @@
     "btn_upload": "Upload",
     "btn_export": "Export",
     "delete_confirmation": "Are you sure you want to delete?",
-    "change_language_confirmation": "Are you sure you want to change the language? Some data may be lost."
+    "change_language_confirmation": "Are you sure you want to change the language? Some data may be lost.",
+    "btn_restart": "Restart"
   },
   "toast": {
     "import_success": "Configurations imported successfully"

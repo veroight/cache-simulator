@@ -113,8 +113,8 @@ const showData = (block: CacheBlock) => {
 
               <td :class="['whitespace-nowrap  px-3 py-4 text-sm text-gray-500 sm:table-cell']">
                 <button @click="showData(block)" class="inline-flex">
-                  <span><MagnifyingGlassCircleIcon class="h-5 w-5" /></span>
-                  {{ $t('global.btn_view') }}
+                  <span><MagnifyingGlassCircleIcon class="h-5 w-5 text-green-600" /></span>
+                  <span class="text-green-600">{{ $t('global.btn_view') }}</span>
                 </button>
               </td>
 

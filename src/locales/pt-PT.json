@@ -10,7 +10,8 @@
     "btn_upload": "Importar",
     "btn_export": "Exportar",
     "delete_confirmation": "Tem a certeza que deseja eliminar?",
-    "change_language_confirmation": "Tem a certeza que deseja mudar a língua? Algumas alterações podem ser perdidas."
+    "change_language_confirmation": "Tem a certeza que deseja mudar a língua? Algumas alterações podem ser perdidas.",
+    "btn_restart": "Reiniciar"
   },
   "toast": {
     "import_success": "Configurações importadas com sucesso"

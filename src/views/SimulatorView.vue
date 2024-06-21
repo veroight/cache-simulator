@@ -11,6 +11,7 @@ import Instructions from '@/components/Instructions.vue'
 import Statistics from '@/components/Statistics.vue'
 import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
 import { PlayPauseIcon } from '@heroicons/vue/24/outline'
+import { ArrowUturnLeftIcon } from '@heroicons/vue/24/outline'
 import { MemoryAccessDTO } from '@/domain/dtos/MemoryAccessDTO'
 import Button from 'primevue/button'
 
@@ -131,12 +132,19 @@ const handleOperations = (memAccessesDto: MemoryAccessDTO) => {
               "
               type="button"
             >
-              <PlayPauseIcon class="-ml-0.5 h-5 w-5" aria-hidden="true" />
-              {{ $t('instructions.btn_run_instruction') }}
+              <div class="flex gap-2">
+                <PlayPauseIcon class="-ml-0.5 h-5 w-5" aria-hidden="true" />
+                <span>{{ $t('instructions.btn_run_instruction') }}</span>
+              </div>
             </Button>
           </div>
           <div>
-            <Button label="Restart" @click="handleRestartSimulator" severity="danger" />
+            <Button label="Restart" @click="handleRestartSimulator" severity="danger">
+              <div class="flex gap-2">
+                <ArrowUturnLeftIcon class="-ml-0.5 h-5 w-5" aria-hidden="true" />
+                <span>{{ $t('global.btn_restart') }}</span>
+              </div>
+            </Button>
           </div>
         </div>
       </div>

@@ -93,10 +93,17 @@ const blockAddress = (block: MemoryBlock) => {
         </Column>
         <Column :header="$t('ram.header_data')" :style="{ width: '50%' }">
           <template #body="slotProps">
-            <button @click="showData(slotProps.data)" class="inline-flex">
-              <span><MagnifyingGlassCircleIcon class="h-5 w-5" /></span>
+            <button @click="showData(slotProps.data)" class="inline-flex text-green-600">
+              <span><MagnifyingGlassCircleIcon class="h-5 w-5 text-green-600" /></span>
               {{ $t('global.btn_view') }}
             </button>
+          </template>
+        </Column>
+        <Column :header="$t('cache.header_access')">
+          <template #body="{ data }">
+            <span v-for="(blockAccess, index) in data.getAccesses()" :key="index">
+              {{ blockAccess + 1 }},
+            </span>
           </template>
         </Column>
       </DataTable>
