@@ -25,7 +25,7 @@ const data = ref({
 
 <template>
   <div class="">
-    <OrganizationChart :value="data">
+    <OrganizationChart :value="data as any">
       <template #default="slotProps">
         <span>{{ slotProps.node.label }}</span>
       </template>
