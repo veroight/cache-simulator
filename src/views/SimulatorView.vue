@@ -100,7 +100,7 @@ const handleOperations = (memAccessesDto: MemoryAccessDTO) => {
     <div class="div2" v-if="state.simulator">
       <Cache :cache="state.simulator.getCache() as CacheL1" />
     </div>
-    <div class="div3 hidden" v-if="state.simulator && properties">
+    <div class="div3 max-sm:hidden" v-if="state.simulator && properties">
       <Ram
         :nBitsOffset="properties.getOffsetBits()"
         :addressWidth="properties.getAddressSize()"

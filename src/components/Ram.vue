@@ -84,7 +84,7 @@ const blockAddress = (block: MemoryBlock) => {
         scrollHeight="flex"
         resizableColumns
         columnResizeMode="fit"
-        :virtualScrollerOptions="{ itemSize: 3 }"
+        :virtualScrollerOptions="{ itemSize: 46 }"
       >
         <Column field="id" :header="$t('ram.header_block')" :style="{ width: '50%' }">
           <template #body="slotProps">

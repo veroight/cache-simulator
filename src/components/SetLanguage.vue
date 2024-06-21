@@ -2,9 +2,13 @@
 import { useI18n } from 'vue-i18n'
 
 const { locale } = useI18n()
+const { t } = useI18n()
 
 function setLanguage(lang: string) {
-  locale.value = lang
+  //mostrar um pop-up de confirmação
+  if (confirm(t('global.change_language_confirmation'))) {
+    locale.value = lang
+  }
 }
 </script>
 

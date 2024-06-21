@@ -7,9 +7,10 @@
     "yes": "Sim",
     "no": "Não",
     "btn_view": "Ver",
-    "btn_upload": "Carregar Configurações",
-    "btn_export": "Exportar Configurações",
-    "delete_confirmation": "Tem a certeza que deseja eliminar?"
+    "btn_upload": "Importar",
+    "btn_export": "Exportar",
+    "delete_confirmation": "Tem a certeza que deseja eliminar?",
+    "change_language_confirmation": "Tem a certeza que deseja mudar a língua? Algumas alterações podem ser perdidas."
   },
   "toast": {
     "import_success": "Configurações importadas com sucesso"
