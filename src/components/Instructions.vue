@@ -62,23 +62,29 @@ const props = defineProps<{
               {{
                 // colocar um espaco entre tag, index e offset
                 // instruction.getAddress().getAddress().toString(2).padStart(props.addressWidth, '0')
-                instruction
-                  .getAddress()
-                  .getTag()
-                  .toString(2)
-                  .padStart(instruction.getAddress().getNBitsTag(), '0') +
+                (instruction.getAddress().getNBitsTag() > 0
+                  ? instruction
+                      .getAddress()
+                      .getTag()
+                      .toString(2)
+                      .padStart(instruction.getAddress().getNBitsTag(), '0')
+                  : '') +
                 ' ' +
-                instruction
-                  .getAddress()
-                  .getIndex()
-                  .toString(2)
-                  .padStart(instruction.getAddress().getNBitsIndex(), '0') +
+                (instruction.getAddress().getNBitsIndex() > 0
+                  ? instruction
+                      .getAddress()
+                      .getIndex()
+                      .toString(2)
+                      .padStart(instruction.getAddress().getNBitsIndex(), '0')
+                  : '') +
                 ' ' +
-                instruction
-                  .getAddress()
-                  .getOffset()
-                  .toString(2)
-                  .padStart(instruction.getAddress().getNBitsOffset(), '0')
+                (instruction.getAddress().getNBitsOffset() > 0
+                  ? instruction
+                      .getAddress()
+                      .getOffset()
+                      .toString(2)
+                      .padStart(instruction.getAddress().getNBitsOffset(), '0')
+                  : '')
               }}
             </td>
             <td>
