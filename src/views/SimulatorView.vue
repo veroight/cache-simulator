@@ -121,7 +121,7 @@ const handleOperations = (memAccessesDto: MemoryAccessDTO) => {
     </div> -->
     <div class="div6 sticky" v-if="state.simulator">
       <div class="w-full bg-sky-800 h-32 bg-opacity-10 rounded-lg border border-teal-700">
-        <div class="flex h-full items-center gap-4 justify-center">
+        <div class="flex h-full items-center gap-4 justify-center flex-col">
           <div>
             <Button
               @click="
@@ -139,7 +139,7 @@ const handleOperations = (memAccessesDto: MemoryAccessDTO) => {
             </Button>
           </div>
           <div>
-            <Button label="Restart" @click="handleRestartSimulator" severity="danger">
+            <Button label="Restart" @click="handleRestartSimulator" severity="secondary">
               <div class="flex gap-2">
                 <ArrowUturnLeftIcon class="-ml-0.5 h-5 w-5" aria-hidden="true" />
                 <span>{{ $t('global.btn_restart') }}</span>
@@ -187,7 +187,7 @@ const handleOperations = (memAccessesDto: MemoryAccessDTO) => {
     '. instructions instructions instructions instructions instructions instructions instructions instructions statistics statistics .'
     '. cache cache cache cache ram ram ram ram explain explain .'
     '. cache cache cache cache ram ram ram ram explain explain .'
-    '. . controllers controllers controllers controllers controllers controllers . . . .';
+    '. cache cache cache cache ram ram ram ram  controllers controllers .';
 }
 
 /* .div1 {

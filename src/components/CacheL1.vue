@@ -11,7 +11,7 @@ const showData = (block: CacheBlock) => {
 }
 </script>
 <template>
-  <div class="h-full">
+  <div class="h-[90%]">
     <h1 class="text-xl font-bold h-[10%]">{{ $t('cache.title') }}</h1>
 
     <div id="cache">
