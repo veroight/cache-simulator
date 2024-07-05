@@ -67,7 +67,7 @@ watch(
       console.log('operation', operation)
       memAccesses.value.push({
         id: memAccesses.value.length + 1,
-        address: operation.address.toString(2),
+        address: operation.address.toString(2).padStart(props.properties.getAddressSize(), '0'),
         operation: operation.operation,
         isDma: operation.isDma,
         byte: operation.byteToWrite ? operation.byteToWrite.toString(16) : undefined
@@ -381,6 +381,6 @@ const handleDialog = () => {
   </div>
 
   <div class="gap-4 mt-2 mb-8" style="display: flex; justify-content: end">
-    <Button label="submit" icon="pi pi-check" @click="handleSubmit()" />
+    <Button :label="$t('global.btn_finish')" icon="pi pi-check" @click="handleSubmit()" />
   </div>
 </template>
