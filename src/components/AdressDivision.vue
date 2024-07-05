@@ -6,11 +6,11 @@ import { useI18n } from 'vue-i18n'
 const { t } = useI18n()
 
 const props = defineProps<{
-  addressSize: number | null
-  blockBits: number | null
-  offsetBits: number | null
-  tagBits: number | null
-  indexBits: number | null
+  addressSize: number | undefined
+  blockBits: number | undefined
+  offsetBits: number | undefined
+  tagBits: number | undefined
+  indexBits: number | undefined
 }>()
 
 const data = ref()
