@@ -179,7 +179,13 @@ const handleDialog = () => {
                   class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium"
                 >
                   <div class="mt-3">
-                    <AdressDivision />
+                    <AdressDivision
+                      :addressSize="properties?.getAddressSize()"
+                      :blockBits="properties?.getBlockAddressBits()"
+                      :tagBits="properties?.getTagBits()"
+                      :offsetBits="properties?.getOffsetBits()"
+                      :indexBits="properties?.getIndexBits()"
+                    />
 
                     <ul class="list-disc list-inside">
                       <!-- tamanho da cache -->
