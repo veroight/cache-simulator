@@ -6,6 +6,40 @@ const props = defineProps<{
   addressWidth: number
   currentInstructionIndex: number
 }>()
+
+//computed
+const lineVertical = '<span class="border-l-2 border-dashed border-gray-500"></span>'
+const space = '<span class="w-2 pl-2"> </span>'
+
+const formattedAddress = (instruction: Instruction) => {
+  return (
+    lineVertical +
+    (instruction.getAddress().getNBitsTag() > 0
+      ? instruction
+          .getAddress()
+          .getTag()
+          .toString(2)
+          .padStart(instruction.getAddress().getNBitsTag(), '0')
+      : space) +
+    lineVertical +
+    (instruction.getAddress().getNBitsIndex() > 0
+      ? instruction
+          .getAddress()
+          .getIndex()
+          .toString(2)
+          .padStart(instruction.getAddress().getNBitsIndex(), '0')
+      : space) +
+    lineVertical +
+    (instruction.getAddress().getNBitsOffset() > 0
+      ? instruction
+          .getAddress()
+          .getOffset()
+          .toString(2)
+          .padStart(instruction.getAddress().getNBitsOffset(), '0')
+      : space) +
+    lineVertical
+  )
+}
 </script>
 
 <template>
@@ -25,7 +59,7 @@ const props = defineProps<{
               scope="col"
               class="sticky top-0 z-10 border-b border-gray-300 bg-white bg-opacity-75 py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:pl-6 lg:pl-8"
             >
-              {{ $t('instructions.header_address') }}
+              {{ $t('instructions.header_address') }}(tag, index, offset)
             </th>
             <th
               scope="col"
@@ -58,35 +92,8 @@ const props = defineProps<{
             }"
           >
             <td>{{ index + 1 }}</td>
-            <td>
-              {{
-                // colocar um espaco entre tag, index e offset
-                // instruction.getAddress().getAddress().toString(2).padStart(props.addressWidth, '0')
-                (instruction.getAddress().getNBitsTag() > 0
-                  ? instruction
-                      .getAddress()
-                      .getTag()
-                      .toString(2)
-                      .padStart(instruction.getAddress().getNBitsTag(), '0')
-                  : '') +
-                ' ' +
-                (instruction.getAddress().getNBitsIndex() > 0
-                  ? instruction
-                      .getAddress()
-                      .getIndex()
-                      .toString(2)
-                      .padStart(instruction.getAddress().getNBitsIndex(), '0')
-                  : '') +
-                ' ' +
-                (instruction.getAddress().getNBitsOffset() > 0
-                  ? instruction
-                      .getAddress()
-                      .getOffset()
-                      .toString(2)
-                      .padStart(instruction.getAddress().getNBitsOffset(), '0')
-                  : '')
-              }}
-            </td>
+
+            <td v-html="formattedAddress(instruction)"></td>
             <td>
               {{ $t(`operation.${instruction.getOperation()}`) }}
               {{ instruction.getIsDma() ? `(${$t('operation.DMA')})` : '' }}

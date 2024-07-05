@@ -73,7 +73,7 @@ const blockAddress = (block: MemoryBlock) => {
     </table>
   </div>
   -->
-  <div class="h-full">
+  <div class="h-[90%]">
     <h1 class="text-xl font-bold h-[10%]">{{ $t('ram.title') }}</h1>
 
     <div id="memory">

@@ -11,7 +11,8 @@
     "btn_export": "Exportar",
     "delete_confirmation": "Tem a certeza que deseja eliminar?",
     "change_language_confirmation": "Tem a certeza que deseja mudar a língua? Algumas alterações podem ser perdidas.",
-    "btn_restart": "Reiniciar"
+    "btn_restart": "Reiniciar",
+    "cache_size": "Tamanho da cache"
   },
   "toast": {
     "import_success": "Configurações importadas com sucesso"
@@ -29,7 +30,7 @@
   "configs": {
     "title": "Configurações",
     "parameters": "Parâmetros",
-    "explainer": "Explicação",
+    "explainer": "Cálculos",
     "accesses": "Acessos"
   },
   "property": {
@@ -49,7 +50,7 @@
     "header_dma": "DMA"
   },
   "instructions": {
-    "title": "Instruções",
+    "title": "Acessos",
     "header_access": "Acesso",
     "header_address": "Endereço",
     "header_instruction": "Instrução",

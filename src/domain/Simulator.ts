@@ -9,6 +9,7 @@ import { WriteHitPolicyFactory } from './factories/WriteHitPolicyFactory'
 import type { MemoryAccessDTO } from './dtos/MemoryAccessDTO'
 import { Address } from './Address'
 import { DMA } from '@/domain/Policies'
+import Properties from '@/components/Properties.vue'
 
 class Simulator {
   private instructions: Instruction[]
@@ -16,6 +17,7 @@ class Simulator {
   private mainMemory: MainMemory
   private currentInstructionIndex: number
   private statistics: Statistics
+  private propertiesDTO: PropertiesDTO
 
   constructor(operations: MemoryAccessDTO, properties: PropertiesDTO) {
     //last block in memory is equal to all 1s in tag and index
@@ -47,6 +49,8 @@ class Simulator {
     this.mainMemory = ram
     this.currentInstructionIndex = 0
     this.statistics = new Statistics()
+
+    this.propertiesDTO = properties
   }
 
   run() {
@@ -69,6 +73,9 @@ class Simulator {
           DMA.read(this.cacheL1, currentInstruction.getAddress(), this.mainMemory)
 
           this.instructions[this.currentInstructionIndex].setResult(Result.DMA)
+
+          const block = this.mainMemory.find(currentInstruction.getAddress())
+          block?.addAccess(this.currentInstructionIndex)
         } else {
           const hit = this.cacheL1.read(currentInstruction.getAddress())
 
@@ -109,6 +116,9 @@ class Simulator {
           )
 
           this.instructions[this.currentInstructionIndex].setResult(Result.DMA)
+
+          const block = this.mainMemory.find(currentInstruction.getAddress())
+          block?.addAccess(this.currentInstructionIndex)
         } else {
           const hit = this.cacheL1.write(
             currentInstruction.getAddress(),
@@ -135,6 +145,12 @@ class Simulator {
           this.cacheL1
             .find(currentInstruction.getAddress())
             ?.addAccess(this.currentInstructionIndex)
+
+          if (this.propertiesDTO.getWriteHitPolicy() !== 'WriteBack') {
+            //so nesta situacao nao ha acesso a memoria
+            const block = this.mainMemory.find(currentInstruction.getAddress())
+            block?.addAccess(this.currentInstructionIndex)
+          }
         }
         break
       }

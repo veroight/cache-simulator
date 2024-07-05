@@ -62,6 +62,14 @@ class CacheL1 {
     return this.associativity
   }
 
+  getWriteMissPolicy() {
+    return this.writeMissPolicy
+  }
+
+  getWriteHitPolicy() {
+    return this.writeHitPolicy
+  }
+
   read(address: Address): Boolean {
     //todo, criar interface, cache e ram
     const index = address.getIndex()
