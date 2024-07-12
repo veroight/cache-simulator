@@ -52,6 +52,7 @@ watch(indexOfLastAccess, (newIndex, oldIndex) => {
 
 const scrollToIndex = (index: number) => {
   if (dataTableRef.value) {
+    // @ts-ignore i
     const dataTableBody = dataTableRef.value.getVirtualScrollerRef()
     if (dataTableBody) {
       dataTableBody.scrollToIndex(index) // Cálculo baseado na altura do item
