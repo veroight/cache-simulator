@@ -131,8 +131,6 @@ class CacheL1 {
     const set = this.sets[index]
     const blocks = set.getBlocks()
 
-    //todo verificar politica de substituição
-
     //coloca bloco na primeira posição vazia
     let found = false
     for (let i = 0; i < blocks.length; i++) {
@@ -151,7 +149,6 @@ class CacheL1 {
     }
 
     if (!found) {
-      //todo verificar politica de substituição
       const indexToReplace = this.replacementPolicy.getBlockIndex(blocks)
 
       //se o bloco estiver dirty, escreve na memória principal

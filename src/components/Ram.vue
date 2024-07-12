@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { MemoryBlock } from '@/domain/MainMemory'
 import { MagnifyingGlassCircleIcon } from '@heroicons/vue/24/outline'
-import { ref, computed } from 'vue'
+import { ref, computed, watch } from 'vue'
 import VirtualScroller from 'primevue/virtualscroller'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
+
+const dataTableRef = ref(null)
 
 const props = defineProps<{
   blocks: MemoryBlock[]
@@ -23,6 +25,41 @@ const blockAddress = (block: MemoryBlock) => {
     .toString(2)
     .padStart(props.addressWidth - props.nBitsOffset, '0')
 }
+
+const indexOfLastAccess = computed(() => {
+  let lastAccessIndex = -1
+  let highestAccess = -1
+
+  props.blocks.forEach((block, index) => {
+    const accesses = block.getAccesses()
+    if (accesses.length > 0) {
+      const lastAccess = accesses[accesses.length - 1] // último acesso no bloco atual
+      if (lastAccess > highestAccess) {
+        highestAccess = lastAccess
+        lastAccessIndex = index
+      }
+    }
+  })
+  return lastAccessIndex
+})
+
+watch(indexOfLastAccess, (newIndex, oldIndex) => {
+  console.log('aqui')
+  if (newIndex !== -1 && newIndex !== oldIndex) {
+    scrollToIndex(newIndex)
+  }
+})
+
+const scrollToIndex = (index: number) => {
+  if (dataTableRef.value) {
+    const dataTableBody = dataTableRef.value.getVirtualScrollerRef()
+    if (dataTableBody) {
+      dataTableBody.scrollToIndex(index) // Cálculo baseado na altura do item
+    }
+  }
+}
+
+// setInterval(() => scrollToIndex(200), 1000)
 </script>
 
 <template>
@@ -78,6 +115,7 @@ const blockAddress = (block: MemoryBlock) => {
 
     <div id="memory">
       <DataTable
+        ref="dataTableRef"
         scrollable
         :value="props.blocks"
         showGridlines
