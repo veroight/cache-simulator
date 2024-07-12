@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { CacheBlock, CacheL1 } from '@/domain/Cache'
 import { MagnifyingGlassCircleIcon } from '@heroicons/vue/24/outline'
+import { computed, watch } from 'vue'
 
 const props = defineProps<{
   cache: CacheL1
@@ -9,6 +10,43 @@ const props = defineProps<{
 const showData = (block: CacheBlock) => {
   alert(block.getData()?.map((data) => data.toString(16)))
 }
+
+// Função para fazer scroll para o bloco
+const scrollToLastAccess = () => {
+  const container = document.getElementById('cache')
+  const alturaLinha = 39.5 // Altura de cada linha em pixels, ajuste conforme necessário
+  if (container && indexOfLastAccess.value !== -1) {
+    container.scrollTop = indexOfLastAccess.value * alturaLinha
+  }
+}
+// Calcular o índice da linha com o último acesso
+const indexOfLastAccess = computed(() => {
+  let lastAccessIndex = -1
+  let maxAccessTime = -1
+  let currentRow = 0
+
+  props.cache.getSets().forEach((set, setIndex) => {
+    set.getBlocks().forEach((block, blockIndex) => {
+      const accesses = block.getAccesses()
+      if (accesses.length > 0) {
+        const lastAccess = accesses[accesses.length - 1] // assumindo que o último número é o mais recente
+        if (lastAccess > maxAccessTime) {
+          maxAccessTime = lastAccess
+          lastAccessIndex = currentRow
+        }
+      }
+      currentRow++ // Incrementa a cada bloco, independentemente do conjunto
+    })
+  })
+
+  return lastAccessIndex
+})
+
+watch(indexOfLastAccess, (newValue, oldValue) => {
+  if (newValue !== oldValue) {
+    scrollToLastAccess()
+  }
+})
 </script>
 <template>
   <div class="h-[90%]">
