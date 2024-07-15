@@ -70,7 +70,7 @@ watch(
         address: operation.address.toString(2).padStart(props.properties.getAddressSize(), '0'),
         operation: operation.operation,
         isDma: operation.isDma,
-        byte: operation.byteToWrite ? operation.byteToWrite.toString(16) : undefined
+        byte: operation.byteToWrite !== undefined ? operation.byteToWrite.toString(16) : undefined
       })
     })
   }
