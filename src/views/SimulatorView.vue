@@ -2,129 +2,230 @@
 import { ref, reactive } from 'vue'
 import { CacheL1, Associativity } from '@/domain/Cache'
 import { Simulator } from '@/domain/Simulator'
-import { Instruction } from '@/domain/Instruction'
-import { Address } from '@/domain/Address'
-import { FIFO, LRU, WriteAllocate } from '@/domain/Policies'
-import { MainMemory } from '@/domain/MainMemory'
 import Cache from '@/components/CacheL1.vue'
 import Ram from '@/components/Ram.vue'
-import { Operation } from '@/domain/Instruction'
-import NextInstruction from '@/components/NextInstruction.vue'
 import AdressVisualizer from '@/components/AdressVisualizer.vue'
+import Header from '@/components/HeaderComponent.vue'
+import Configurations from '@/components/Configurations.vue'
+import Instructions from '@/components/Instructions.vue'
 import Statistics from '@/components/Statistics.vue'
+import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
+import { PlayPauseIcon } from '@heroicons/vue/24/outline'
+import { ArrowUturnLeftIcon } from '@heroicons/vue/24/outline'
+import { MemoryAccessDTO } from '@/domain/dtos/MemoryAccessDTO'
+import Button from 'primevue/button'
 
-const addressWidth = 6
+let properties = ref(null as PropertiesDTO | null)
+let operations = ref(null as MemoryAccessDTO | null)
 
-const nBlocksCache = 2 ** 3
+const state = reactive({
+  simulator: null as Simulator | null
+})
 
-const blockSize = 2 ** 2
+const handleSuccess = (propertiesDto: PropertiesDTO, memAccessesDto: MemoryAccessDTO) => {
+  console.log('handleSuccess')
 
-const cacheL1 = reactive(
-  new CacheL1(
-    32,
-    new WriteAllocate(),
-    new WriteAllocate(),
-    new LRU(),
-    Associativity.TWO_WAY,
-    nBlocksCache,
-    2 ** 4,
-    addressWidth
-  )
-)
-const ram = reactive(new MainMemory(2 ** 4, 2 ** 4, blockSize, addressWidth))
+  handleProperties(propertiesDto)
+  handleOperations(memAccessesDto)
 
-const nBitsOffset = Math.log2(blockSize)
-const nSets = nBlocksCache / cacheL1.getAssociativity()
-const nBitsIndex = Math.log2(nSets)
+  if (properties.value && operations.value) {
+    state.simulator = new Simulator(
+      operations.value as MemoryAccessDTO,
+      properties.value as PropertiesDTO
+    )
+  }
+}
 
-const instructions = [
-  new Instruction(Operation.READ, new Address(0b001011, addressWidth, nBitsOffset, nBitsIndex)),
-  new Instruction(Operation.READ, new Address(0b011010, addressWidth, nBitsOffset, nBitsIndex)),
-  new Instruction(Operation.READ, new Address(0b001001, addressWidth, nBitsOffset, nBitsIndex)),
-  new Instruction(Operation.READ, new Address(0b000100, addressWidth, nBitsOffset, nBitsIndex)),
-  new Instruction(Operation.READ, new Address(0b101011, addressWidth, nBitsOffset, nBitsIndex)),
-  new Instruction(Operation.READ, new Address(0b001000, addressWidth, nBitsOffset, nBitsIndex)),
-  new Instruction(Operation.READ, new Address(0b000110, addressWidth, nBitsOffset, nBitsIndex)),
-  new Instruction(Operation.READ, new Address(0b011010, addressWidth, nBitsOffset, nBitsIndex))
-]
+const handleRestartSimulator = () => {
+  console.log('handleRestartSimulator')
+  state.simulator = null
+}
 
-const simulator = reactive(new Simulator(instructions, cacheL1 as CacheL1, ram as MainMemory))
+const handleProperties = (propertiesDto: PropertiesDTO) => {
+  console.log('handleProperties', propertiesDto)
+  properties.value = propertiesDto
 
-console.log('nBitsTag', addressWidth - nBitsOffset - nBitsIndex)
-console.log('nBitsIndex', nBitsIndex)
-console.log('nBitsOffset', nBitsOffset)
+  const nBitsOffset = Math.log2(properties.value.getBlockSize())
+  const nSets = properties.value.getBlockNumber() / properties.value.getAssociativity()
+  const nBitsIndex = Math.log2(nSets)
+  const addressWidth = properties.value.getAddressSize()
 
-const a = new Address(0b00011001, addressWidth, nBitsOffset, nBitsIndex)
+  console.log('nBitsOffset', nBitsOffset)
+  console.log('nBitsIndex', nBitsIndex)
+  console.log('addressWidth', addressWidth)
+}
 
-console.log('address', a.getAddress().toString(2).padStart(addressWidth, '0'))
-console.log('tag', a.getTag())
-console.log('index', a.getIndex())
-console.log('blockaddress', a.getBlockAddress())
-console.log('offset', a.getOffset())
-
-// setTimeout(() => {
-//   cacheL1.setBlock(new Address(0b00000000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
-// }, 2000)
-// setTimeout(() => {
-//   cacheL1.setBlock(new Address(0b00110000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
-// }, 4000)
-
-// setTimeout(() => {
-//   cacheL1.setBlock(new Address(0b00111000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
-// }, 5000)
-
-// setTimeout(() => {
-//   cacheL1.setBlock(new Address(0b00001000, addressWidth, nBitsOffset, nBitsIndex), [1, 2, 3])
-// }, 6000)
+const handleOperations = (memAccessesDto: MemoryAccessDTO) => {
+  console.log('handleOperations', memAccessesDto)
+  operations.value = memAccessesDto
+  // const instructions = [
+  //   new Instruction(Operation.READ, new Address(0b001011, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b011010, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b001001, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b000100, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b101011, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b001000, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b000110, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(Operation.READ, new Address(0b011010, addressWidth, nBitsOffset, nBitsIndex)),
+  //   new Instruction(
+  //     Operation.WRITE,
+  //     new Address(0b011010, addressWidth, nBitsOffset, nBitsIndex),
+  //     0b00000111
+  //   )
+  // ]
+}
 </script>
 
 <template>
-  <div class="parent">
-    <div class="div1">
-      <button @click="() => simulator.runCurrentInstruction()">run current instruction</button>
-      <button @click="() => simulator.nextInstruction()">Next instruction</button>
-      <NextInstruction
-        :addressWidth="addressWidth"
-        :instruction="simulator.getCurrentInstruction()"
+  <Header @restartSimulator="handleRestartSimulator" :simulator="state.simulator as Simulator" />
+
+  <div v-show="!state.simulator">
+    <Configurations @success="handleSuccess" />
+  </div>
+
+  <div class="parent" v-if="state.simulator">
+    <div class="div1 p-3">
+      <!-- <NextInstruction
+        :addressWidth="properties.getAddressSize()"
+        :instruction="state.simulator.getCurrentInstruction()"
+      /> -->
+      <Instructions
+        v-if="properties"
+        :instructions="state.simulator.getInstructions()"
+        :addressWidth="properties.getAddressSize()"
+        :currentInstructionIndex="state.simulator.getCurrentInstructionIndex()"
       />
-      <AdressVisualizer :address="simulator.getCurrentInstruction()[0].getAddress()" />
+
+      <!-- <button @click="() => state.simulator?.nextInstruction()">Next instruction</button> -->
     </div>
-    <div class="div2">
-      <Cache :cache="cacheL1 as CacheL1" />
+    <div class="div2" v-if="state.simulator">
+      <Cache :cache="state.simulator.getCache() as CacheL1" />
     </div>
-    <div class="div3">
-      <Ram :nBitsOffset="nBitsOffset" :addressWidth="addressWidth" :blocks="ram.getBlocks()" />
+    <div class="div3 max-sm:hidden" v-if="state.simulator && properties">
+      <Ram
+        :nBitsOffset="properties.getOffsetBits()"
+        :addressWidth="properties.getAddressSize()"
+        :blocks="state.simulator.getMainMemory().getBlocks()"
+      />
     </div>
-    <div class="div4"></div>
-    <div class="div5">
-      <Statistics :statistics="simulator.getStatistics()" />
+
+    <div class="div4" v-if="state.simulator">
+      <Statistics :statistics="state.simulator.getStatistics()" />
+    </div>
+
+    <!-- <div class="div5" v-if="state.simulator">
+      <AdressVisualizer
+        :address="state.simulator.getCurrentInstruction()[0].getAddress()"
+        style="margin-top: 20px"
+      />
+    </div> -->
+    <div class="div6 sticky" v-if="state.simulator">
+      <div class="w-full bg-sky-800 h-32 bg-opacity-10 rounded-lg border border-teal-700">
+        <div class="flex h-full items-center gap-4 justify-center flex-col">
+          <div>
+            <Button
+              @click="
+                () => {
+                  state.simulator?.runCurrentInstruction()
+                  state.simulator?.nextInstruction()
+                }
+              "
+              type="button"
+            >
+              <div class="flex gap-2">
+                <PlayPauseIcon class="-ml-0.5 h-5 w-5" aria-hidden="true" />
+                <span>{{ $t('instructions.btn_run_instruction') }}</span>
+              </div>
+            </Button>
+          </div>
+          <div>
+            <Button label="Restart" @click="handleRestartSimulator" severity="secondary">
+              <div class="flex gap-2">
+                <ArrowUturnLeftIcon class="-ml-0.5 h-5 w-5" aria-hidden="true" />
+                <span>{{ $t('global.btn_restart') }}</span>
+              </div>
+            </Button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
 
 <style scoped>
-.parent {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  grid-template-rows: repeat(5, 1fr);
-  grid-column-gap: 0px;
-  grid-row-gap: 0px;
-  max-height: 100vh;
-}
-
 .div1 {
-  grid-area: 1 / 1 / 2 / 4;
+  grid-area: instructions;
+  background-color: #f2e9e929;
 }
 .div2 {
-  grid-area: 3 / 2 / 4 / 3;
+  grid-area: cache;
 }
 .div3 {
-  grid-area: 3 / 4 / 4 / 5;
+  grid-area: ram;
 }
 .div4 {
-  grid-area: 5 / 2 / 6 / 5;
+  grid-area: statistics;
 }
 .div5 {
-  grid-area: 1 / 5 / 2 / 6;
+  grid-area: explain;
+}
+.div6 {
+  grid-area: controllers;
+}
+
+.parent {
+  height: calc(100vh - 60px);
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  grid-column-gap: 2rem;
+  grid-row-gap: 2rem;
+  justify-items: stretch;
+
+  grid-template-areas:
+    '. instructions instructions instructions instructions instructions instructions instructions instructions statistics statistics .'
+    '. instructions instructions instructions instructions instructions instructions instructions instructions statistics statistics .'
+    '. cache cache cache cache ram ram ram ram explain explain .'
+    '. cache cache cache cache ram ram ram ram explain explain .'
+    '. cache cache cache cache ram ram ram ram  controllers controllers .';
+}
+
+/* .div1 {
+  grid-area: 1 / 2 / 3 / 9;
+  background-color: #f2e9e929;
+}
+.div2 {
+  grid-area: 3 / 2 / 5 / 5;
+}
+.div3 {
+  grid-area: 3 / 6 / 5 / 9;
+}
+.div4 {
+  grid-area: 1 / 9 / 2 / 12;
+}
+.div5 {
+  grid-area: 3 / 9/ 5 / 12;
+}
+.div6 {
+  grid-area: 5 / 3 / 5 / 8;
+} */
+
+@media (max-width: 600px) {
+  .parent {
+    height: auto;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: auto auto auto auto auto; /* Define each row to adjust based on content size */
+    grid-template-areas:
+      'statistics statistics statistics statistics statistics statistics statistics statistics statistics statistics statistics statistics'
+      'instructions instructions instructions instructions instructions instructions instructions instructions instructions instructions instructions instructions'
+      'cache cache cache cache cache cache cache cache cache cache cache cache'
+      'ram ram ram ram ram ram ram ram ram ram ram ram'
+      'controllers controllers controllers controllers controllers controllers controllers controllers controllers controllers controllers controllers';
+  }
+
+  .div3,
+  .div2 {
+    height: 200px;
+  }
 }
 </style>

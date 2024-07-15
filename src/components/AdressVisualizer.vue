@@ -19,7 +19,13 @@ const props = defineProps<{
       </thead>
       <tbody>
         <tr>
-          <td>{{ address.getTag().toString(2).padStart(address.getNBitsTag(), '0') }}</td>
+          <td>
+            {{
+              address.getNBitsTag() > 0
+                ? address.getTag().toString(2).padStart(address.getNBitsTag(), '0')
+                : '---'
+            }}
+          </td>
           <td>
             {{
               address.getNBitsIndex() > 0
@@ -43,4 +49,3 @@ td {
   text-align: center;
 }
 </style>
-å

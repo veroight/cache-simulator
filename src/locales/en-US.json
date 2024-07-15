@@ -1,0 +1,104 @@
+{
+  "global": {
+    "btn_confirm": "Confirm",
+    "btn_next": "Next",
+    "btn_back": "Previous",
+    "btn_finish": "Finish",
+    "yes": "Yes",
+    "no": "No",
+    "btn_view": "View",
+    "btn_upload": "Upload",
+    "btn_export": "Export",
+    "delete_confirmation": "Are you sure you want to delete?",
+    "change_language_confirmation": "Are you sure you want to change the language? Some data may be lost.",
+    "btn_restart": "Restart",
+    "cache_size": "Cache Size"
+  },
+  "toast": {
+    "import_success": "Configurations imported successfully"
+  },
+  "operation": {
+    "READ": "Read",
+    "WRITE": "Write",
+    "DMA": "DMA"
+  },
+  "result": {
+    "HIT": "Hit",
+    "MISS": "Miss",
+    "DMA": "DMA"
+  },
+  "configs": {
+    "title": "Configurations",
+    "parameters": "Parameters",
+    "explainer": "Calculations",
+    "accesses": "Accesses"
+  },
+  "property": {
+    "address_width": "Address Width",
+    "block_size": "Block Size",
+    "num_blocks": "Number of Blocks",
+    "associativity": "Associativity",
+    "replacement_policy": "Replacement Policy",
+    "write_hit": "Write Hit",
+    "write_miss": "Write Miss",
+    "write_back": "Write Back",
+    "write_through": "Write Through",
+    "write_allocate": "Write Allocate",
+    "write_no_allocate": "No Write Allocate"
+  },
+  "mem_access": {
+    "title": "Memory Access",
+    "header_num": "Access",
+    "header_address": "Address (bin)",
+    "header_operation": "Operation",
+    "btn_add_access": "Add access",
+    "header_byte": "Byte (hex)",
+    "header_dma": "DMA"
+  },
+  "instructions": {
+    "title": "Accesses",
+    "header_access": "Access",
+    "header_address": "Address",
+    "header_instruction": "Instruction",
+    "header_result": "Result",
+    "btn_run_instruction": "Run",
+    "header_byte": "Byte"
+  },
+  "cache": {
+    "title": "Cache",
+    "header_set": "Set",
+    "header_data": "Data",
+    "header_access": "Accesses",
+    "header_pos": "Pos",
+    "header_valid": "Valid",
+    "header_dirty": "Dirty",
+    "header_tag": "Tag"
+  },
+  "ram": {
+    "title": "Memory",
+    "header_block": "Block",
+    "header_data": "Data"
+  },
+  "statistics": {
+    "title": "Statistics",
+    "header_hit": "Cache Hits",
+    "header_miss": "Cache Misses",
+    "header_hit_rate": "Hit Rate",
+    "header_miss_rate": "Miss Rate"
+  },
+  "error": {
+    "file_not_found": "File not found",
+    "file_not_supported": "File not supported",
+    "properties_file": {
+      "invalid_structure": "Invalid file structure"
+    },
+    "operations": {
+      "invalid_address": "Invalid address",
+      "invalid_address_size": "Invalid address size",
+      "invalid_operation": "Invalid operation",
+      "invalid_operations": "Invalid operations",
+      "invalid_byte": "Invalid write byte",
+      "invalid_byte_value": "Byte value must be hexadecimal"
+    }
+  }
+}

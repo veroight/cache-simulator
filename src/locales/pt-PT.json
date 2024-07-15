@@ -1,0 +1,92 @@
+{
+  "global": {
+    "btn_confirm": "Confirmar",
+    "btn_next": "Próximo",
+    "btn_back": "Anterior",
+    "btn_finish": "Finalizar",
+    "yes": "Sim",
+    "no": "Não",
+    "btn_view": "Ver",
+    "btn_upload": "Importar",
+    "btn_export": "Exportar",
+    "delete_confirmation": "Tem a certeza que deseja eliminar?",
+    "change_language_confirmation": "Tem a certeza que deseja mudar a língua? Algumas alterações podem ser perdidas.",
+    "btn_restart": "Reiniciar",
+    "cache_size": "Tamanho da cache"
+  },
+  "toast": {
+    "import_success": "Configurações importadas com sucesso"
+  },
+  "operation": {
+    "READ": "Leitura",
+    "WRITE": "Escrita",
+    "DMA": "DMA"
+  },
+  "result": {
+    "HIT": "Hit",
+    "MISS": "Miss",
+    "DMA": "DMA"
+  },
+  "configs": {
+    "title": "Configurações",
+    "parameters": "Parâmetros",
+    "explainer": "Cálculos",
+    "accesses": "Acessos"
+  },
+  "property": {
+    "address_width": "Tamanho do Endereço",
+    "block_size": "Tamanho do Bloco",
+    "num_blocks": "Número de Blocos",
+    "associativity": "Associatividade",
+    "replacement_policy": "Política de Substituição"
+  },
+  "mem_access": {
+    "title": "Acessos a Memória",
+    "header_num": "Accesso",
+    "header_address": "Endereço (bin)",
+    "header_operation": "Operação",
+    "btn_add_access": "Adicionar Acesso",
+    "header_byte": "Byte (hex)",
+    "header_dma": "DMA"
+  },
+  "instructions": {
+    "title": "Acessos",
+    "header_access": "Acesso",
+    "header_address": "Endereço",
+    "header_instruction": "Instrução",
+    "header_result": "Resultado",
+    "btn_run_instruction": "Executar",
+    "header_byte": "Byte"
+  },
+  "cache": {
+    "title": "Cache",
+    "header_set": "Conjunto",
+    "header_data": "Dados",
+    "header_access": "Acessos"
+  },
+  "ram": {
+    "title": "Memória",
+    "header_block": "Bloco",
+    "header_data": "Dados"
+  },
+  "statistics": {
+    "title": "Estatísticas",
+    "header_hit_rate": "Taxa de Acerto",
+    "header_miss_rate": "Taxa de Erro"
+  },
+  "error": {
+    "file_not_found": "Ficheiro não encontrado",
+    "file_not_supported": "Ficheiro não suportado",
+    "properties_file": {
+      "invalid_structure": "Estrutura do ficheiro inválida"
+    },
+    "operations": {
+      "invalid_address": "Endereço inválido",
+      "invalid_address_size": "Tamanho do endereço inválido",
+      "invalid_operation": "Operação inválida",
+      "invalid_operations": "Operações inválidas",
+      "invalid_byte": "Byte na operação de escrita inválido",
+      "invalid_byte_value": "O valor do byte na operação de escrita deve ser hexadecimal"
+    }
+  }
+}
