@@ -27,7 +27,7 @@ const showData = (block: MemoryBlock) => {
   // Exibir alerta com a representação hexadecimal dos dados
   alert(
     dataPartsArray
-      .map((dataPart) => dataPart?.map((data) => data.toString(16)).join(','))
+      .map((dataPart) => dataPart?.map((data) => data.toString(16)).join(', '))
       .join('\n')
   )
 }
