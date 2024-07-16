@@ -50,7 +50,8 @@
     "btn_add_access": "Adicionar Acesso",
     "header_byte": "Byte (hex)",
     "header_dma": "DMA",
-    "btn_generate": "Gerar"
+    "btn_generate": "Gerar",
+    "generate_confirmation": "Tem a certeza que deseja gerar os acessos? Todos os dados serão perdidos."
   },
   "instructions": {
     "title": "Acessos",

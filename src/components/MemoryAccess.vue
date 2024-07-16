@@ -82,10 +82,18 @@ const deleteAllAccesses = () => {
   // Confirmar exclusão
   const isDelete = confirm(t('global.delete_all_confirmation'))
 
+  if (!isDelete) return
+
   memAccesses.value = []
 }
 
 const generateAccesses = (n: number) => {
+  //mensagem de confirmação
+  if (memAccesses.value.length > 0) {
+    const isGenerate = confirm(t('mem_access.generate_confirmation'))
+    if (!isGenerate) return
+  }
+
   const accesses: MemoryAccess[] = []
   const writtenAddresses: string[] = [] // Armazenar endereços de escrita
   let readCount = Math.floor(n * 0.45)
@@ -159,7 +167,7 @@ const generateAccesses = (n: number) => {
     ;[accesses[i], accesses[j]] = [accesses[j], accesses[i]]
   }
 
-  return accesses
+  memAccesses.value = accesses
 }
 
 const editingRows = ref([])
@@ -357,7 +365,7 @@ const handleDialog = () => {
     </Button>
 
     <!-- botao para gerar acessos aleatorios -->
-    <Button @click="memAccesses = generateAccesses(9)" class="font-medium !py-[0.3rem] !px-4">
+    <Button @click="() => generateAccesses(8)" class="font-medium !py-[0.3rem] !px-4">
       <SparklesIcon class="mr-1.5 h-5 w-5" aria-hidden="true" />
       {{ t('mem_access.btn_generate') }}
     </Button>

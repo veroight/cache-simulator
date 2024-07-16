@@ -8,7 +8,23 @@ const props = defineProps<{
 }>()
 
 const showData = (block: CacheBlock) => {
-  alert(block.getData()?.map((data) => data.toString(16)))
+  // alert(block.getData()?.map((data) => data.toString(16)))
+
+  // dividir o bloco em 8 partes iguaus
+  const data = block.getData()
+  const dataLength = data?.length ?? 0
+  const dataParts = dataLength / 8
+  const dataPartsArray = Array.from({ length: dataParts }, (_, i) => {
+    return data?.slice(i * 8, (i + 1) * 8)
+  })
+
+  console.log(dataPartsArray)
+  // mudar de linha a cada 8 elementos no alerta
+  alert(
+    dataPartsArray
+      .map((dataPart) => dataPart?.map((data) => data.toString(16)).join(','))
+      .join('\n')
+  )
 }
 
 // Função para fazer scroll para o bloco
@@ -77,6 +93,7 @@ watch(indexOfLastAccess, (newValue, oldValue) => {
             <th
               scope="col"
               class="sticky top-0 z-10 border-b border-gray-300 bg-white bg-opacity-75 px-3 py-3.5 text-left text-sm font-semibold text-gray-900 backdrop-blur backdrop-filter sm:table-cell"
+              v-if="!(props.cache.getWriteHitPolicy().type === 'WriteThrough')"
             >
               {{ $t('cache.header_dirty') }}
             </th>
@@ -130,6 +147,7 @@ watch(indexOfLastAccess, (newValue, oldValue) => {
                 {{ block.getValid() ? '1' : '0' }}
               </td>
               <td
+                v-if="!(props.cache.getWriteHitPolicy().type === 'WriteThrough')"
                 :class="[
                   'whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6 lg:pl-8'
                 ]"
