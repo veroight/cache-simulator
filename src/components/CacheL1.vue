@@ -13,7 +13,7 @@ const showData = (block: CacheBlock) => {
   // dividir o bloco em 8 partes iguaus
   const data = block.getData()
   const dataLength = data?.length ?? 0
-  const dataParts = dataLength / 8
+  const dataParts = Math.ceil(dataLength / 8)
   const dataPartsArray = Array.from({ length: dataParts }, (_, i) => {
     return data?.slice(i * 8, (i + 1) * 8)
   })
