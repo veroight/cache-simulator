@@ -238,7 +238,7 @@ const update = () => {
       </div>
     </div>
   </div>
-  <div class="flex justify-center mb-3">
+  <div class="flex justify-end mb-5 mr-10">
     <Button @click="update()" :label="t('global.btn_confirm')" class="mt-10" icon="pi pi-check" />
   </div>
 </template>

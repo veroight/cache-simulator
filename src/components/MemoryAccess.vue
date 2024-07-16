@@ -254,7 +254,7 @@ const handleDialog = () => {
   </Dialog>
 
   <div class="flex justify-end gap-3 mb-5">
-    <slot></slot>
+    <slot name="import"></slot>
 
     <Button @click="showDialog = true" class="font-medium !py-[0.3rem] !px-4">
       <ArrowDownTrayIcon class="mr-1.5 h-5 w-5" aria-hidden="true" />
@@ -380,7 +380,8 @@ const handleDialog = () => {
     />
   </div>
 
-  <div class="gap-4 mt-2 mb-8" style="display: flex; justify-content: end">
+  <div class="gap-4 mt-2 mb-8 w-full justify-between flex">
+    <slot name="back"></slot>
     <Button :label="$t('global.btn_finish')" icon="pi pi-check" @click="handleSubmit()" />
   </div>
 </template>
