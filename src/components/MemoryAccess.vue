@@ -3,6 +3,7 @@ import { ref, computed, watch } from 'vue'
 import Column from 'primevue/column'
 import DataTable from 'primevue/datatable'
 import InputText from 'primevue/inputtext'
+import InputMask from 'primevue/inputmask'
 import Dropdown from 'primevue/dropdown'
 import Button from 'primevue/button'
 import Checkbox from 'primevue/checkbox'
@@ -15,6 +16,7 @@ import { PropertiesDTO } from '@/domain/dtos/PropertiesDTO'
 import Dialog from 'primevue/dialog'
 import InputSwitch from 'primevue/inputswitch'
 import { ArrowDownTrayIcon } from '@heroicons/vue/24/outline'
+import { SparklesIcon } from '@heroicons/vue/24/outline'
 import ToggleButton from 'primevue/togglebutton'
 
 const { t } = useI18n()
@@ -76,10 +78,99 @@ watch(
   }
 )
 
+const deleteAllAccesses = () => {
+  // Confirmar exclusão
+  const isDelete = confirm(t('global.delete_all_confirmation'))
+
+  memAccesses.value = []
+}
+
+const generateAccesses = (n: number) => {
+  const accesses: MemoryAccess[] = []
+  const writtenAddresses: string[] = [] // Armazenar endereços de escrita
+  let readCount = Math.floor(n * 0.45)
+  let writeCount = Math.floor(n * 0.25)
+  let dmaCount = Math.floor(n * 0.3)
+
+  readCount = Math.max(readCount, 1)
+  writeCount = Math.max(writeCount, 1)
+  dmaCount = Math.max(dmaCount, 1)
+
+  while (readCount + writeCount + dmaCount > n) {
+    if (dmaCount > 1) dmaCount--
+    else if (writeCount > 1) writeCount--
+    else readCount--
+  }
+
+  const dmaReadCount = Math.floor(dmaCount / 2)
+  const dmaWriteCount = dmaCount - dmaReadCount
+
+  for (let i = 0; i < writeCount; i++) {
+    const address = Math.floor(Math.random() * 2 ** props.properties.getAddressSize()).toString(2)
+    accesses.push({
+      id: accesses.length + 1,
+      address,
+      operation: Operation.WRITE,
+      isDma: false,
+      byte: Math.floor(Math.random() * 256).toString(16)
+    })
+    writtenAddresses.push(address) // Armazenando endereço utilizado
+  }
+
+  for (let i = 0; i < readCount; i++) {
+    let address
+    // Decidindo aleatoriamente se reutiliza um endereço de escrita
+    if (writtenAddresses.length > 0 && Math.random() < 0.5) {
+      address = writtenAddresses[Math.floor(Math.random() * writtenAddresses.length)]
+    } else {
+      address = Math.floor(Math.random() * 2 ** props.properties.getAddressSize()).toString(2)
+    }
+    accesses.push({
+      id: accesses.length + 1,
+      address,
+      operation: Operation.READ,
+      isDma: false
+    })
+  }
+
+  for (let i = 0; i < dmaReadCount; i++) {
+    accesses.push({
+      id: accesses.length + 1,
+      address: Math.floor(Math.random() * 2 ** props.properties.getAddressSize()).toString(2),
+      operation: Operation.READ,
+      isDma: true
+    })
+  }
+
+  for (let i = 0; i < dmaWriteCount; i++) {
+    const address = Math.floor(Math.random() * 2 ** props.properties.getAddressSize()).toString(2)
+    accesses.push({
+      id: accesses.length + 1,
+      address,
+      operation: Operation.WRITE,
+      isDma: true,
+      byte: Math.floor(Math.random() * 256).toString(16)
+    })
+    writtenAddresses.push(address) // Armazenando também endereços de DMA escrita
+  }
+
+  for (let i = accesses.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[accesses[i], accesses[j]] = [accesses[j], accesses[i]]
+  }
+
+  return accesses
+}
+
 const editingRows = ref([])
 const operationTypes = ref([
   { label: t('operation.WRITE'), value: Operation.WRITE, severity: 'success' },
   { label: t('operation.READ'), value: Operation.READ, severity: 'info' }
+])
+
+const dmaTypes = ref([
+  { label: t('global.yes'), value: true, severity: 'success' },
+  { label: t('global.no'), value: false, severity: 'info' }
 ])
 
 const onRowEditSave = (event: any) => {
@@ -233,12 +324,16 @@ const handleDialog = () => {
     :style="{ width: '25rem' }"
   >
     <div class="flex items-center gap-3 mb-3">
-      <label for="importInstructionsSwitch" class="font-semibold w-[6rem]">Instructions</label>
+      <label for="importInstructionsSwitch" class="font-semibold w-[6rem]">{{
+        t('configs.accesses')
+      }}</label>
       <InputSwitch id="importInstructionsSwitch" v-model="exportInstructionsSwitch" />
     </div>
 
     <div class="flex items-center gap-3 mb-3">
-      <label for="importPropertiesSwitch" class="font-semibold w-[6rem]">Properties</label>
+      <label for="importPropertiesSwitch" class="font-semibold w-[6rem]">
+        {{ t('configs.parameters') }}</label
+      >
       <InputSwitch id="importPropertiesSwitch" v-model="exportPropertiesSwitch" />
     </div>
 
@@ -249,21 +344,27 @@ const handleDialog = () => {
         severity="secondary"
         @click="showDialog = false"
       ></Button>
-      <Button type="button" label="Save" @click="handleDialog"></Button>
+      <Button type="button" :label="t('global.btn_export')" @click="handleDialog"></Button>
     </div>
   </Dialog>
 
   <div class="flex justify-end gap-3 mb-5">
-    <slot></slot>
+    <slot name="import"></slot>
 
     <Button @click="showDialog = true" class="font-medium !py-[0.3rem] !px-4">
       <ArrowDownTrayIcon class="mr-1.5 h-5 w-5" aria-hidden="true" />
       {{ t('global.btn_export') }}
     </Button>
+
+    <!-- botao para gerar acessos aleatorios -->
+    <Button @click="memAccesses = generateAccesses(9)" class="font-medium !py-[0.3rem] !px-4">
+      <SparklesIcon class="mr-1.5 h-5 w-5" aria-hidden="true" />
+      {{ t('mem_access.btn_generate') }}
+    </Button>
   </div>
-  <div class="mt-3">
+  <!-- <div class="mt-3">
     <h1 class="text-lg font-semibold text-center">{{ $t('mem_access.title') }}</h1>
-  </div>
+  </div> -->
   <div class="card p-fluid content-center mt-3">
     <DataTable
       v-model:editingRows="editingRows"
@@ -276,6 +377,19 @@ const handleDialog = () => {
       scrollable
       scrollHeight="300px"
     >
+      <template #header>
+        <div class="flex flex-wrap items-center justify-between w-full">
+          <span class="text-xl font-bold">{{ $t('mem_access.title') }}</span>
+          <Button
+            icon="pi pi-times"
+            rounded
+            severity="danger"
+            raised
+            class="justify-self-end"
+            @click="deleteAllAccesses"
+          />
+        </div>
+      </template>
       <Column rowReorder :reorderableColumn="false" headerStyle="width: 1rem" />
       <Column field="address" :header="$t('mem_access.header_address')" style="width: 20%">
         <template #editor="{ data, field }">
@@ -319,10 +433,11 @@ const handleDialog = () => {
       <!-- Coluna Byte visível apenas se a operação for WRITE -->
       <Column field="byte" :header="$t('mem_access.header_byte')" style="width: 20%">
         <template #editor="{ data, field }">
-          <InputText
+          <InputMask
             v-if="data.operation === Operation.WRITE"
             class="grid grid-flow-col justify-stretch"
             v-model="data[field]"
+            mask="**"
           />
         </template>
         <template #body="{ data, field }">
@@ -335,11 +450,22 @@ const handleDialog = () => {
       <Column field="isDma" :header="$t('mem_access.header_dma')" style="width: 20%">
         <template #editor="{ data, field }">
           <div>
-            <ToggleButton
+            <!-- <ToggleButton
               :onLabel="t('global.yes')"
               :offLabel="t('global.no')"
               v-model="data[field]"
-            />
+            /> -->
+
+            <Dropdown
+              v-model="data[field]"
+              :options="dmaTypes"
+              optionLabel="label"
+              optionValue="value"
+            >
+              <template #option="slotProps">
+                <Tag :severity="slotProps.option.severity" :value="slotProps.option.label" />
+              </template>
+            </Dropdown>
           </div>
         </template>
         <template #body="{ data }">
@@ -380,7 +506,8 @@ const handleDialog = () => {
     />
   </div>
 
-  <div class="gap-4 mt-2 mb-8" style="display: flex; justify-content: end">
+  <div class="gap-4 mt-2 mb-8 w-full justify-between flex">
+    <slot name="back"></slot>
     <Button :label="$t('global.btn_finish')" icon="pi pi-check" @click="handleSubmit()" />
   </div>
 </template>

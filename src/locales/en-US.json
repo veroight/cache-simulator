@@ -8,11 +8,13 @@
     "no": "No",
     "btn_view": "View",
     "btn_upload": "Upload",
+    "btn_library": "Library",
     "btn_export": "Export",
     "delete_confirmation": "Are you sure you want to delete?",
     "change_language_confirmation": "Are you sure you want to change the language? Some data may be lost.",
     "btn_restart": "Restart",
-    "cache_size": "Cache Size"
+    "cache_size": "Cache Size",
+    "delete_all_confirmation": "Are you sure you want to delete all?"
   },
   "toast": {
     "import_success": "Configurations imported successfully"
@@ -53,7 +55,8 @@
     "header_operation": "Operation",
     "btn_add_access": "Add access",
     "header_byte": "Byte (hex)",
-    "header_dma": "DMA"
+    "header_dma": "DMA",
+    "btn_generate": "Generate"
   },
   "instructions": {
     "title": "Accesses",

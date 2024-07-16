@@ -45,11 +45,11 @@ const writeMissOptions = ref([
   { text: t('property.write_no_allocate'), value: 'WriteNoAllocate' }
 ])
 
-const addressSize = ref(6)
+const addressSize = ref(10)
 const blockSize = ref(blockSizeOptions[3])
 const blockNumber = ref(blockNumberOptions[3])
 const associativity = ref(2)
-const replacement = ref('FIFO')
+const replacement = ref('LRU')
 const writeHit = ref('WriteBack')
 const writeMiss = ref('WriteAllocate')
 
@@ -103,6 +103,10 @@ console.log('props', props.fileProperties)
 //todo usar enum para associativity
 
 const update = () => {
+  //validate
+
+  if (addressSize.value < 1 || addressSize.value > 20) return alert('invalid address (1-20)')
+
   const properties = new PropertiesDTO(
     addressSize.value,
     blockSize.value.value,
@@ -154,10 +158,9 @@ const update = () => {
         <div>
           <div class="flex flex-col gap-2">
             <label for="address_size" class="font-bold">{{ $t('property.address_width') }}:</label>
-            <InputNumber v-model="addressSize" inputId="integeronly" :min="1" :max="20" />
+            <InputNumber v-model="addressSize" inputId="integeronly" />
           </div>
         </div>
-
         <div>
           <div class="flex flex-col gap-2">
             <label class="font-bold" for="block_size">{{ $t('property.block_size') }}:</label>
@@ -238,7 +241,7 @@ const update = () => {
       </div>
     </div>
   </div>
-  <div class="flex justify-center mb-3">
+  <div class="flex justify-end mb-5 mr-10">
     <Button @click="update()" :label="t('global.btn_confirm')" class="mt-10" icon="pi pi-check" />
   </div>
 </template>
