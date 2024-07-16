@@ -3,6 +3,7 @@ import { ref, computed, watch } from 'vue'
 import Column from 'primevue/column'
 import DataTable from 'primevue/datatable'
 import InputText from 'primevue/inputtext'
+import InputMask from 'primevue/inputmask'
 import Dropdown from 'primevue/dropdown'
 import Button from 'primevue/button'
 import Checkbox from 'primevue/checkbox'
@@ -80,6 +81,11 @@ const editingRows = ref([])
 const operationTypes = ref([
   { label: t('operation.WRITE'), value: Operation.WRITE, severity: 'success' },
   { label: t('operation.READ'), value: Operation.READ, severity: 'info' }
+])
+
+const dmaTypes = ref([
+  { label: t('global.yes'), value: true, severity: 'success' },
+  { label: t('global.no'), value: false, severity: 'info' }
 ])
 
 const onRowEditSave = (event: any) => {
@@ -319,10 +325,11 @@ const handleDialog = () => {
       <!-- Coluna Byte visível apenas se a operação for WRITE -->
       <Column field="byte" :header="$t('mem_access.header_byte')" style="width: 20%">
         <template #editor="{ data, field }">
-          <InputText
+          <InputMask
             v-if="data.operation === Operation.WRITE"
             class="grid grid-flow-col justify-stretch"
             v-model="data[field]"
+            mask="aa"
           />
         </template>
         <template #body="{ data, field }">
@@ -335,11 +342,22 @@ const handleDialog = () => {
       <Column field="isDma" :header="$t('mem_access.header_dma')" style="width: 20%">
         <template #editor="{ data, field }">
           <div>
-            <ToggleButton
+            <!-- <ToggleButton
               :onLabel="t('global.yes')"
               :offLabel="t('global.no')"
               v-model="data[field]"
-            />
+            /> -->
+
+            <Dropdown
+              v-model="data[field]"
+              :options="dmaTypes"
+              optionLabel="label"
+              optionValue="value"
+            >
+              <template #option="slotProps">
+                <Tag :severity="slotProps.option.severity" :value="slotProps.option.label" />
+              </template>
+            </Dropdown>
           </div>
         </template>
         <template #body="{ data }">

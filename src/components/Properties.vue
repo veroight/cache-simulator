@@ -157,7 +157,6 @@ const update = () => {
             <InputNumber v-model="addressSize" inputId="integeronly" :min="1" :max="20" />
           </div>
         </div>
-
         <div>
           <div class="flex flex-col gap-2">
             <label class="font-bold" for="block_size">{{ $t('property.block_size') }}:</label>
