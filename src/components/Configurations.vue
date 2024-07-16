@@ -162,7 +162,7 @@ const handleDialog = () => {
                         ></Button>
                         <Button
                           type="button"
-                          label="Save"
+                          :label="t('global.btn_upload')"
                           @click="handleDialog"
                           :disabled="!importPropertiesSwitch && !importInstructionsSwitch"
                         ></Button>

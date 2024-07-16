@@ -239,12 +239,16 @@ const handleDialog = () => {
     :style="{ width: '25rem' }"
   >
     <div class="flex items-center gap-3 mb-3">
-      <label for="importInstructionsSwitch" class="font-semibold w-[6rem]">Instructions</label>
+      <label for="importInstructionsSwitch" class="font-semibold w-[6rem]">{{
+        t('configs.accesses')
+      }}</label>
       <InputSwitch id="importInstructionsSwitch" v-model="exportInstructionsSwitch" />
     </div>
 
     <div class="flex items-center gap-3 mb-3">
-      <label for="importPropertiesSwitch" class="font-semibold w-[6rem]">Properties</label>
+      <label for="importPropertiesSwitch" class="font-semibold w-[6rem]">
+        {{ t('configs.parameters') }}</label
+      >
       <InputSwitch id="importPropertiesSwitch" v-model="exportPropertiesSwitch" />
     </div>
 
@@ -255,7 +259,7 @@ const handleDialog = () => {
         severity="secondary"
         @click="showDialog = false"
       ></Button>
-      <Button type="button" label="Save" @click="handleDialog"></Button>
+      <Button type="button" :label="t('global.btn_export')" @click="handleDialog"></Button>
     </div>
   </Dialog>
 
@@ -329,7 +333,7 @@ const handleDialog = () => {
             v-if="data.operation === Operation.WRITE"
             class="grid grid-flow-col justify-stretch"
             v-model="data[field]"
-            mask="aa"
+            mask="**"
           />
         </template>
         <template #body="{ data, field }">

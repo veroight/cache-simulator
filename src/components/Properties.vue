@@ -103,6 +103,10 @@ console.log('props', props.fileProperties)
 //todo usar enum para associativity
 
 const update = () => {
+  //validate
+
+  if (addressSize.value < 1 || addressSize.value > 20) return alert('invalid address (1-20)')
+
   const properties = new PropertiesDTO(
     addressSize.value,
     blockSize.value.value,
@@ -154,7 +158,7 @@ const update = () => {
         <div>
           <div class="flex flex-col gap-2">
             <label for="address_size" class="font-bold">{{ $t('property.address_width') }}:</label>
-            <InputNumber v-model="addressSize" inputId="integeronly" :min="1" :max="20" />
+            <InputNumber v-model="addressSize" inputId="integeronly" />
           </div>
         </div>
         <div>
