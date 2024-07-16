@@ -45,11 +45,11 @@ const writeMissOptions = ref([
   { text: t('property.write_no_allocate'), value: 'WriteNoAllocate' }
 ])
 
-const addressSize = ref(6)
+const addressSize = ref(10)
 const blockSize = ref(blockSizeOptions[3])
 const blockNumber = ref(blockNumberOptions[3])
 const associativity = ref(2)
-const replacement = ref('FIFO')
+const replacement = ref('LRU')
 const writeHit = ref('WriteBack')
 const writeMiss = ref('WriteAllocate')
 

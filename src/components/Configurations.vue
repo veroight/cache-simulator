@@ -68,7 +68,7 @@ const handleFileUpload = async (event: any) => {
   }
 }
 
-const openGoogleDrive = () =>
+const openOneDrive = () =>
   window.open(
     'https://myipleiria-my.sharepoint.com/:f:/r/personal/nuno_veiga_ipleiria_pt/Documents/Projetos/SC-CacheSim?csf=1&web=1&e=aknHXK'
   )
@@ -123,7 +123,7 @@ const handleDialog = () => {
                     <Button
                       class="ml-3"
                       icon="pi pi-external-link"
-                      @click="openGoogleDrive"
+                      @click="openOneDrive"
                       aria-label="Search"
                       :label="$t('global.btn_library')"
                     />
