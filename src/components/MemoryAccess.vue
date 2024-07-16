@@ -502,6 +502,7 @@ const handleDialog = () => {
     <Button
       :label="$t('mem_access.btn_add_access')"
       icon="pi pi-plus"
+      severity="info"
       @click="addNewMemoryAccess()"
     />
   </div>
