@@ -1,6 +1,14 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 import Toast from 'primevue/toast'
+
+//quero prevenir que o utilizador faca refresh na pagina
+window.addEventListener('beforeunload', function (e) {
+  // Cancel the event
+  e.preventDefault() // If you prevent default behavior in Mozilla Firefox prompt will always be shown
+  // Chrome requires returnValue to be set
+  e.returnValue = ''
+})
 </script>
 
 <template>
