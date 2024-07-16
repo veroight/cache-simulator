@@ -15,7 +15,23 @@ const props = defineProps<{
 }>()
 
 const showData = (block: MemoryBlock) => {
-  alert(block.getData()?.map((data) => data.toString(16)))
+  // alert(block.getData()?.map((data) => data.toString(16)))
+
+  // dividir o bloco em 8 partes iguaus
+  const data = block.getData()
+  const dataLength = data?.length ?? 0
+  const dataParts = dataLength / 8
+  const dataPartsArray = Array.from({ length: dataParts }, (_, i) => {
+    return data?.slice(i * 8, (i + 1) * 8)
+  })
+
+  console.log(dataPartsArray)
+  // mudar de linha a cada 8 elementos no alerta
+  alert(
+    dataPartsArray
+      .map((dataPart) => dataPart?.map((data) => data.toString(16)).join(','))
+      .join('\n')
+  )
 }
 
 const blockAddress = (block: MemoryBlock) => {
