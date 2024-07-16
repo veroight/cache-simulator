@@ -3,6 +3,7 @@ import { ref, computed, watch } from 'vue'
 import Column from 'primevue/column'
 import DataTable from 'primevue/datatable'
 import InputText from 'primevue/inputtext'
+import InputMask from 'primevue/inputmask'
 import Dropdown from 'primevue/dropdown'
 import Button from 'primevue/button'
 import Checkbox from 'primevue/checkbox'
@@ -80,6 +81,11 @@ const editingRows = ref([])
 const operationTypes = ref([
   { label: t('operation.WRITE'), value: Operation.WRITE, severity: 'success' },
   { label: t('operation.READ'), value: Operation.READ, severity: 'info' }
+])
+
+const dmaTypes = ref([
+  { label: t('global.yes'), value: true, severity: 'success' },
+  { label: t('global.no'), value: false, severity: 'info' }
 ])
 
 const onRowEditSave = (event: any) => {
@@ -233,12 +239,16 @@ const handleDialog = () => {
     :style="{ width: '25rem' }"
   >
     <div class="flex items-center gap-3 mb-3">
-      <label for="importInstructionsSwitch" class="font-semibold w-[6rem]">Instructions</label>
+      <label for="importInstructionsSwitch" class="font-semibold w-[6rem]">{{
+        t('configs.accesses')
+      }}</label>
       <InputSwitch id="importInstructionsSwitch" v-model="exportInstructionsSwitch" />
     </div>
 
     <div class="flex items-center gap-3 mb-3">
-      <label for="importPropertiesSwitch" class="font-semibold w-[6rem]">Properties</label>
+      <label for="importPropertiesSwitch" class="font-semibold w-[6rem]">
+        {{ t('configs.parameters') }}</label
+      >
       <InputSwitch id="importPropertiesSwitch" v-model="exportPropertiesSwitch" />
     </div>
 
@@ -249,12 +259,12 @@ const handleDialog = () => {
         severity="secondary"
         @click="showDialog = false"
       ></Button>
-      <Button type="button" label="Save" @click="handleDialog"></Button>
+      <Button type="button" :label="t('global.btn_export')" @click="handleDialog"></Button>
     </div>
   </Dialog>
 
   <div class="flex justify-end gap-3 mb-5">
-    <slot></slot>
+    <slot name="import"></slot>
 
     <Button @click="showDialog = true" class="font-medium !py-[0.3rem] !px-4">
       <ArrowDownTrayIcon class="mr-1.5 h-5 w-5" aria-hidden="true" />
@@ -319,10 +329,11 @@ const handleDialog = () => {
       <!-- Coluna Byte visível apenas se a operação for WRITE -->
       <Column field="byte" :header="$t('mem_access.header_byte')" style="width: 20%">
         <template #editor="{ data, field }">
-          <InputText
+          <InputMask
             v-if="data.operation === Operation.WRITE"
             class="grid grid-flow-col justify-stretch"
             v-model="data[field]"
+            mask="**"
           />
         </template>
         <template #body="{ data, field }">
@@ -335,11 +346,22 @@ const handleDialog = () => {
       <Column field="isDma" :header="$t('mem_access.header_dma')" style="width: 20%">
         <template #editor="{ data, field }">
           <div>
-            <ToggleButton
+            <!-- <ToggleButton
               :onLabel="t('global.yes')"
               :offLabel="t('global.no')"
               v-model="data[field]"
-            />
+            /> -->
+
+            <Dropdown
+              v-model="data[field]"
+              :options="dmaTypes"
+              optionLabel="label"
+              optionValue="value"
+            >
+              <template #option="slotProps">
+                <Tag :severity="slotProps.option.severity" :value="slotProps.option.label" />
+              </template>
+            </Dropdown>
           </div>
         </template>
         <template #body="{ data }">
@@ -380,7 +402,8 @@ const handleDialog = () => {
     />
   </div>
 
-  <div class="gap-4 mt-2 mb-8" style="display: flex; justify-content: end">
+  <div class="gap-4 mt-2 mb-8 w-full justify-between flex">
+    <slot name="back"></slot>
     <Button :label="$t('global.btn_finish')" icon="pi pi-check" @click="handleSubmit()" />
   </div>
 </template>

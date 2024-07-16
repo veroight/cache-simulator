@@ -68,6 +68,11 @@ const handleFileUpload = async (event: any) => {
   }
 }
 
+const openOneDrive = () =>
+  window.open(
+    'https://myipleiria-my.sharepoint.com/:f:/r/personal/nuno_veiga_ipleiria_pt/Documents/Projetos/SC-CacheSim?csf=1&web=1&e=aknHXK'
+  )
+
 const handleDialog = () => {
   if (importFile.value) {
     if (importInstructionsSwitch.value) {
@@ -115,6 +120,14 @@ const handleDialog = () => {
                       @uploader="handleFileUpload"
                       customUpload
                     />
+                    <Button
+                      class="ml-3"
+                      icon="pi pi-external-link"
+                      @click="openOneDrive"
+                      aria-label="Search"
+                      :label="$t('global.btn_library')"
+                    />
+
                     <Dialog
                       v-model:visible="showDialog"
                       :header="$t('global.btn_upload')"
@@ -149,7 +162,7 @@ const handleDialog = () => {
                         ></Button>
                         <Button
                           type="button"
-                          label="Save"
+                          :label="t('global.btn_upload')"
                           @click="handleDialog"
                           :disabled="!importPropertiesSwitch && !importInstructionsSwitch"
                         ></Button>
@@ -176,46 +189,49 @@ const handleDialog = () => {
             <template #content="{ prevCallback, nextCallback }">
               <div class="flex flex-col">
                 <div
-                  class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950 flex-auto flex justify-center items-center font-medium"
+                  class="border-2 border-dashed border-surface-200 dark:border-surface-700 rounded-md bg-surface-0 dark:bg-surface-950 flex-auto flex flex-col justify-center items-center font-medium"
                 >
-                  <div class="mt-3">
-                    <AdressDivision
-                      :addressSize="properties?.getAddressSize()"
-                      :blockBits="properties?.getBlockAddressBits()"
-                      :tagBits="properties?.getTagBits()"
-                      :offsetBits="properties?.getOffsetBits()"
-                      :indexBits="properties?.getIndexBits()"
-                    />
+                  <div>
+                    <div class="mt-3">
+                      <AdressDivision
+                        :addressSize="properties?.getAddressSize()"
+                        :blockBits="properties?.getBlockAddressBits()"
+                        :tagBits="properties?.getTagBits()"
+                        :offsetBits="properties?.getOffsetBits()"
+                        :indexBits="properties?.getIndexBits()"
+                      />
 
-                    <ul class="list-disc list-inside">
-                      <!-- tamanho da cache -->
-                      <li>
-                        {{ $t('global.cache_size') }}:
-                        {{
-                          (properties?.getCacheSize() || 0) >= 1024
-                            ? (properties?.getCacheSize() || 0) / 1024 + 'kB'
-                            : properties?.getCacheSize() + 'B'
-                        }}
-                        ({{ properties?.getBlockNumber() }} <span>blocos *</span>
-                        {{ properties?.getBlockSize() }}B)
-                      </li>
-                    </ul>
+                      <ul class="list-disc list-inside">
+                        <!-- tamanho da cache -->
+                        <li>
+                          {{ $t('global.cache_size') }}:
+                          {{
+                            (properties?.getCacheSize() || 0) >= 1024
+                              ? (properties?.getCacheSize() || 0) / 1024 + 'kB'
+                              : properties?.getCacheSize() + 'B'
+                          }}
+                          ({{ properties?.getBlockNumber() }} <span>blocos *</span>
+                          {{ properties?.getBlockSize() }}B)
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="flex pt-4 justify-between w-full pl-10 pr-10 mb-5">
+                    <Button
+                      :label="$t('global.btn_back')"
+                      severity="secondary"
+                      icon="pi pi-arrow-left"
+                      @click="prevCallback"
+                    />
+                    <Button
+                      :label="$t('global.btn_next')"
+                      icon="pi pi-arrow-right"
+                      iconPos="right"
+                      @click="nextCallback"
+                    />
                   </div>
                 </div>
-              </div>
-              <div class="flex pt-4 justify-between">
-                <Button
-                  :label="$t('global.btn_back')"
-                  severity="secondary"
-                  icon="pi pi-arrow-left"
-                  @click="prevCallback"
-                />
-                <Button
-                  :label="$t('global.btn_next')"
-                  icon="pi pi-arrow-right"
-                  iconPos="right"
-                  @click="nextCallback"
-                />
               </div>
             </template>
           </StepperPanel>
@@ -231,33 +247,45 @@ const handleDialog = () => {
                     :operations="operations as MemoryAccessDTO"
                     @operations="(() => handleOperations(handleSuccess))()"
                   >
-                    <FileUpload
-                      mode="basic"
-                      name="properties"
-                      accept=".json"
-                      :maxFileSize="1000000"
-                      :chooseLabel="$t('global.btn_upload')"
-                      :auto="true"
-                      @uploader="handleFileUpload"
-                      customUpload
-                    />
+                    <template v-slot:import>
+                      <FileUpload
+                        mode="basic"
+                        name="properties"
+                        accept=".json"
+                        :maxFileSize="1000000"
+                        :chooseLabel="$t('global.btn_upload')"
+                        :auto="true"
+                        @uploader="handleFileUpload"
+                        customUpload
+                      />
+                    </template>
+
+                    <template v-slot:back>
+                      <Button
+                        :label="$t('global.btn_back')"
+                        severity="secondary"
+                        icon="pi pi-arrow-left"
+                        @click="prevCallback"
+                      />
+                    </template>
                   </MemoryAccess>
-                </div>
-              </div>
-              <div class="flex pt-4 justify-between">
-                <Button
-                  :label="$t('global.btn_back')"
-                  severity="secondary"
-                  icon="pi pi-arrow-left"
-                  @click="prevCallback"
-                />
-                <!-- <Button
+
+                  <!-- <div class="flex pt-4 justify-between pb-20">
+                    <Button
+                      :label="$t('global.btn_back')"
+                      severity="secondary"
+                      icon="pi pi-arrow-left"
+                      @click="prevCallback"
+                    />
+                  <Button
                 v-if="properties"
                 :label="$t('global.btn_finish')"
                 icon="pi pi-arrow-right"
                 iconPos="right"
                 @click="handleSuccess"
-              /> -->
+              /> 
+               </div>  -->
+                </div>
               </div>
             </template>
           </StepperPanel>
