@@ -118,3 +118,7 @@ a,
 html {
   font-size: 13px;
 }
+
+button[role='tab'] {
+  pointer-events: none; /* Desativa o clique no botão específico com role="tab" */
+}

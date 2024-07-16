@@ -8,6 +8,7 @@
     "no": "No",
     "btn_view": "View",
     "btn_upload": "Upload",
+    "btn_library": "Library",
     "btn_export": "Export",
     "delete_confirmation": "Are you sure you want to delete?",
     "change_language_confirmation": "Are you sure you want to change the language? Some data may be lost.",
