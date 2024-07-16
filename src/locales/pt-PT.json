@@ -13,7 +13,8 @@
     "delete_confirmation": "Tem a certeza que deseja eliminar?",
     "change_language_confirmation": "Tem a certeza que deseja mudar a língua? Algumas alterações podem ser perdidas.",
     "btn_restart": "Reiniciar",
-    "cache_size": "Tamanho da cache"
+    "cache_size": "Tamanho da cache",
+    "delete_all_confirmation": "Tem a certeza que deseja eliminar tudo?"
   },
   "toast": {
     "import_success": "Configurações importadas com sucesso"
@@ -42,13 +43,14 @@
     "replacement_policy": "Política de Substituição"
   },
   "mem_access": {
-    "title": "Acessos a Memória",
+    "title": "Acessos à Memória",
     "header_num": "Accesso",
     "header_address": "Endereço (bin)",
     "header_operation": "Operação",
     "btn_add_access": "Adicionar Acesso",
     "header_byte": "Byte (hex)",
-    "header_dma": "DMA"
+    "header_dma": "DMA",
+    "btn_generate": "Gerar"
   },
   "instructions": {
     "title": "Acessos",
