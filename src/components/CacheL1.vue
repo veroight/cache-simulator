@@ -22,7 +22,7 @@ const showData = (block: CacheBlock) => {
   // mudar de linha a cada 8 elementos no alerta
   alert(
     dataPartsArray
-      .map((dataPart) => dataPart?.map((data) => data.toString(16)).join(','))
+      .map((dataPart) => dataPart?.map((data) => data.toString(16)).join(', '))
       .join('\n')
   )
 }
